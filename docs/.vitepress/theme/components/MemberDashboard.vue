@@ -760,6 +760,16 @@ function getWordDownloadUrl(fileBase) {
               </p>
             </div>
 
+            <!-- STATUT TRAVAIL NON RENDU -->
+            <div v-if="!getFileForExercise(ex.id)" style="margin-bottom: 0.85rem; padding: 8px 12px; background: #fff5f5; border-radius: 8px; border: 1px solid #fed7d7; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+              <span style="font-size: 0.85rem; color: #991b1b; font-weight: 600;">
+                ⏳ Devoir non encore remis • Cote automatique actuelle : 0 / {{ ex.maxPoints }} pts
+              </span>
+              <span style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; background: #fee2e2; color: #991b1b;">
+                0 / {{ ex.maxPoints }} pts
+              </span>
+            </div>
+
             <!-- FICHIER DÉJÀ DÉPOSÉ -->
             <div v-if="getFileForExercise(ex.id)" style="margin-bottom: 1rem; padding: 10px 14px; background: var(--vp-c-bg); border-radius: 8px; border: 1px solid var(--vp-c-divider); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
               <div>
@@ -779,10 +789,12 @@ function getWordDownloadUrl(fileBase) {
                   🤖 Diagnostic IA ({{ getFileForExercise(ex.id).aiCorrection.suggestedScore }}/20)
                 </button>
                 <button 
+                <button 
                   type="button"
-                  @click="downloadFile(getFileForExercise(ex.id))" 
+                  @click="userStore.downloadSubmittedFile(getFileForExercise(ex.id))" 
                   style="padding: 4px 10px; background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; color: inherit;"
-                  title="Télécharger le fichier déposé"
+                  title="Télécharger le fichier original remis"
+                >
                 >
                   📥 Télécharger
                 </button>
@@ -891,16 +903,21 @@ function getWordDownloadUrl(fileBase) {
                       {{ it.completed ? '✓ Rendu' : (it.isOverdue ? '⚠️ En retard' : '⏳ En attente') }}
                     </span>
                   </td>
-                  <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center; color: #0284c7; font-weight: 700;">
-                    {{ it.completed ? it.aiScore + ' / ' + it.maxPoints : '—' }}
+                  <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">
+                    <span v-if="it.completed" style="color: #0284c7; font-weight: 700;">
+                      {{ it.aiScore }} / {{ it.maxPoints }}
+                    </span>
+                    <span v-else style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; background: #fee2e2; color: #991b1b;" title="Exercice non rendu : 0 pt">
+                      0 / {{ it.maxPoints }}
+                    </span>
                   </td>
                   <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">
-                    <strong style="font-size: 1.05rem; color: var(--vp-c-brand-1);">
+                    <strong :style="{ fontSize: '1.05rem', color: it.completed || it.teacherScore > 0 ? 'var(--vp-c-brand-1)' : '#991b1b' }">
                       {{ it.teacherScore }} / {{ it.maxPoints }}
                     </strong>
                   </td>
                   <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); font-size: 0.85rem; color: var(--vp-c-text-2);">
-                    {{ it.feedback || it.aiSummary || 'En attente' }}
+                    {{ it.feedback || it.aiSummary || (!it.completed ? 'Exercice non rendu (0 pt)' : 'En attente') }}
                   </td>
                 </tr>
               </tbody>

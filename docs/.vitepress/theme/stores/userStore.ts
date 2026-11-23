@@ -615,12 +615,139 @@ function getStorage<T>(key: string, defaultValue: T): T {
   }
 }
 
-function setStorage<T>(key: string, value: T): void {
-  if (typeof window === 'undefined') return
+// ==========================================
+// PERSISTENCE INDEXEDDB DES FICHIERS BINAIRES
+// ==========================================
+const DB_NAME = 'hech_prepa_platform_db'
+const DB_VERSION = 1
+const STORE_FILES = 'files'
+
+function openFilesDb(): Promise<IDBDatabase | null> {
+  if (typeof window === 'undefined' || !window.indexedDB) return Promise.resolve(null)
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(DB_NAME, DB_VERSION)
+      req.onupgradeneeded = () => {
+        const db = req.result
+        if (!db.objectStoreNames.contains(STORE_FILES)) {
+          db.createObjectStore(STORE_FILES, { keyPath: 'id' })
+        }
+      }
+      req.onsuccess = () => resolve(req.result)
+      req.onerror = () => resolve(null)
+    } catch {
+      resolve(null)
+    }
+  })
+}
+
+export async function saveFileToIndexedDb(file: SubmittedFile): Promise<boolean> {
+  if (typeof window === 'undefined') return false
+  const db = await openFilesDb()
+  if (!db) return false
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_FILES, 'readwrite')
+      const store = tx.objectStore(STORE_FILES)
+      store.put({
+        id: file.id,
+        userId: file.userId,
+        userName: file.userName,
+        userEmail: (file.userEmail || '').toLowerCase().trim(),
+        exerciseId: file.exerciseId,
+        exerciseTitle: file.exerciseTitle,
+        originalFileName: file.originalFileName,
+        formattedFileName: file.formattedFileName,
+        fileType: file.fileType,
+        fileSize: file.fileSize,
+        dataUrl: file.dataUrl || '',
+        extractedText: (file as any).extractedText || '',
+        submittedAt: file.submittedAt,
+        driveSynced: file.driveSynced,
+        driveUrl: file.driveUrl,
+        aiCorrection: file.aiCorrection,
+        teacherGrade: file.teacherGrade,
+        updatedAt: Date.now()
+      })
+      tx.oncomplete = () => resolve(true)
+      tx.onerror = () => resolve(false)
+    } catch {
+      resolve(false)
+    }
+  })
+}
+
+export async function getFileFromIndexedDb(fileId: string): Promise<any | null> {
+  if (typeof window === 'undefined') return null
+  const db = await openFilesDb()
+  if (!db) return null
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_FILES, 'readonly')
+      const store = tx.objectStore(STORE_FILES)
+      const req = store.get(fileId)
+      req.onsuccess = () => resolve(req.result || null)
+      req.onerror = () => resolve(null)
+    } catch {
+      resolve(null)
+    }
+  })
+}
+
+export async function getAllFilesFromIndexedDb(): Promise<any[]> {
+  if (typeof window === 'undefined') return []
+  const db = await openFilesDb()
+  if (!db) return []
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_FILES, 'readonly')
+      const store = tx.objectStore(STORE_FILES)
+      const req = store.getAll()
+      req.onsuccess = () => resolve(req.result || [])
+      req.onerror = () => resolve([])
+    } catch {
+      resolve([])
+    }
+  })
+}
+
+function setStorage<T>(key: string, value: T): boolean {
+  if (typeof window === 'undefined') return false
   try {
+    if (key === STORAGE_KEY_FILES && Array.isArray(value)) {
+      // Pour éviter QuotaExceededError dans localStorage (limite de 5 Mo), on n'écrit pas les dataUrls volumineux (>500 o) dans localStorage.
+      // Le contenu binaire intégral est conservé en mémoire vive (state.submittedFiles) et persisté dans IndexedDB.
+      const lightweightFiles = (value as any[]).map(f => {
+        const copy = { ...f }
+        if (copy.dataUrl && copy.dataUrl.length > 500) {
+          copy.dataUrl = ''
+        }
+        return copy
+      })
+      localStorage.setItem(key, JSON.stringify(lightweightFiles))
+      return true
+    }
     localStorage.setItem(key, JSON.stringify(value))
-  } catch (e) {
+    return true
+  } catch (e: any) {
+    if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+      console.warn(`[userStore] Quota localStorage dépassé pour la clé ${key}. Tentative de sauvegarde allégée.`)
+      if (key === STORAGE_KEY_FILES && Array.isArray(value)) {
+        try {
+          const lightweightFiles = (value as any[]).map(f => {
+            const copy = { ...f }
+            delete copy.dataUrl
+            return copy
+          })
+          localStorage.setItem(key, JSON.stringify(lightweightFiles))
+          return true
+        } catch {
+          return false
+        }
+      }
+    }
     console.error(`Erreur d'écriture dans localStorage pour la clé ${key}:`, e)
+    return false
   }
 }
 
@@ -836,6 +963,28 @@ export async function extractTextFromFile(file: File): Promise<string> {
         console.warn('Erreur lecture xlsx:', e)
       }
     }
+    if (name.endsWith('.pdf')) {
+      try {
+        const buffer = await file.arrayBuffer()
+        const uint8 = new Uint8Array(buffer)
+        const binaryStr = Array.from(uint8.subarray(0, Math.min(uint8.length, 600000)))
+          .map(b => String.fromCharCode(b))
+          .join('')
+        
+        // Extraction des mots utiles dans le flux PDF
+        const words = binaryStr.match(/[A-Za-zÀ-ÿ0-9\-\']{3,}/g) || []
+        const pdfNoise = new Set(['obj', 'endobj', 'stream', 'endstream', 'xref', 'trailer', 'startxref', 'flatedecode', 'font', 'type', 'subtype', 'catalog', 'pages', 'parent', 'kids', 'count', 'mediabox', 'contents', 'resources'])
+        const cleanWords = words.filter(w => !pdfNoise.has(w.toLowerCase()))
+        
+        const commonFrench = new Set(['le', 'la', 'les', 'de', 'du', 'des', 'et', 'en', 'un', 'une', 'pour', 'dans', 'sur', 'avec', 'par', 'est', 'sont', 'qui', 'que', 'pas', 'plus', 'ce', 'cette', 'au', 'aux', 'sport', 'capteur', 'charge', 'puissance', 'seance', 'entrainement', 'vitesse', 'force', 'cardio', 'frequence', 'coeur', 'fatigue', 'joueur', 'mesure', 'donnees', 'cardiaque'])
+        const frenchCount = cleanWords.filter(w => commonFrench.has(w.toLowerCase())).length
+        if (cleanWords.length >= 10 && (frenchCount >= 3 || (cleanWords.length > 0 && frenchCount / cleanWords.length > 0.04))) {
+          return cleanWords.join(' ')
+        }
+      } catch (e) {
+        console.warn('Erreur lecture PDF:', e)
+      }
+    }
   } catch (err) {
     console.warn("Erreur d'extraction de texte:", err)
   }
@@ -890,6 +1039,20 @@ export async function extractTextFromDataUrl(dataUrl: string, fileName: string):
         console.warn('Erreur lecture xlsx depuis base64:', e)
       }
     }
+    if (lower.endsWith('.pdf')) {
+      try {
+        const words = binaryStr.match(/[A-Za-zÀ-ÿ0-9\-\']{3,}/g) || []
+        const pdfNoise = new Set(['obj', 'endobj', 'stream', 'endstream', 'xref', 'trailer', 'startxref', 'flatedecode', 'font', 'type', 'subtype', 'catalog', 'pages', 'parent', 'kids', 'count', 'mediabox', 'contents', 'resources'])
+        const cleanWords = words.filter(w => !pdfNoise.has(w.toLowerCase()))
+        const commonFrench = new Set(['le', 'la', 'les', 'de', 'du', 'des', 'et', 'en', 'un', 'une', 'pour', 'dans', 'sur', 'avec', 'par', 'est', 'sont', 'qui', 'que', 'pas', 'plus', 'ce', 'cette', 'au', 'aux', 'sport', 'capteur', 'charge', 'puissance', 'seance', 'entrainement', 'vitesse', 'force', 'cardio', 'frequence', 'coeur', 'fatigue', 'joueur', 'mesure', 'donnees', 'cardiaque'])
+        const frenchCount = cleanWords.filter(w => commonFrench.has(w.toLowerCase())).length
+        if (cleanWords.length >= 10 && (frenchCount >= 3 || (cleanWords.length > 0 && frenchCount / cleanWords.length > 0.04))) {
+          return cleanWords.join(' ')
+        }
+      } catch (e) {
+        console.warn('Erreur lecture PDF depuis base64:', e)
+      }
+    }
   } catch (err) {
     console.warn('Erreur décodage base64 pour texte:', err)
   }
@@ -910,9 +1073,16 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   // Texte global incluant le nom de fichier pour contextes additionnels (ex: tags de nommage)
   const fullText = `${file?.originalFileName || ''} ${file?.formattedFileName || ''} ${studentContent}`.toLowerCase()
 
+  const isBinaryDoc = !!file && (
+    (file.originalFileName?.toLowerCase().endsWith('.pdf') || (file.fileType || '').includes('pdf')) ||
+    (file.originalFileName?.toLowerCase().endsWith('.docx') || (file.fileType || '').includes('word')) ||
+    (file.originalFileName?.toLowerCase().endsWith('.xlsx') || (file.fileType || '').includes('excel') || (file.fileType || '').includes('sheet'))
+  )
+  const hasSubstantialSize = !!file && (file.fileSize || 0) >= 1000
+
   // 1. RÈGLE STRICTE : AUCUN POINT SI TRAVAIL NON RENDU OU DOCUMENT VIDE
-  // Un document est considéré vide s'il compte moins de 15 mots rédigés et aucun fichier exploitable
-  const isDocumentEmpty = contentWordCount < 15 || (!file && contentWordCount < 15) || ((file?.fileSize || 0) < 50 && contentWordCount < 15)
+  // Un document est considéré vide s'il compte moins de 15 mots rédigés ET n'est pas un fichier binaire substantiel (> 1 Ko)
+  const isDocumentEmpty = (!hasSubstantialSize && contentWordCount < 15) || (!file && contentWordCount < 15) || ((file?.fileSize || 0) < 50 && contentWordCount < 15)
 
   if (isDocumentEmpty) {
     const zeroCriteria: AiCriterion[] = [
@@ -923,7 +1093,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
         levelLabel: "Niveau 0 – Non rendu / Document vide",
         score: 0.0,
         maxScore: 15,
-        comment: "Document vide ou inexploitable : aucun contenu rédigé significatif extrait. Aucun point n'est attribué."
+        comment: "Document vide ou non rendu : aucun travail exploitable remis. Aucun point attribué (0 pt)."
       },
       {
         name: "Critère 2 – Exactitude des contenus",
@@ -932,7 +1102,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
         levelLabel: "Niveau 0 – Non rendu / Document vide",
         score: 0.0,
         maxScore: 25,
-        comment: "Aucun concept scientifique ou physiologique mobilisé dans le document remis."
+        comment: "Aucun concept scientifique ou physiologique mobilisé."
       },
       {
         name: "Critère 3 – Maîtrise de la méthode",
@@ -968,11 +1138,11 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
         levelLabel: "Niveau 0 – Non rendu / Document vide",
         score: 0.0,
         maxScore: 5,
-        comment: "Fichier vide ou inexploitable (volume textuel inférieur au seuil minimal)."
+        comment: "Fichier non remis ou vide."
       }
     ]
 
-    const emptySummary = `❌ AUCUN POINT ATTRIBUÉ (0.0/20) : Le document remis ("${file?.originalFileName || 'fichier'}") est vide ou inexploitable (${contentWordCount} mot(s) rédigé(s)). Conformément aux critères d'évaluation, un travail vide ou non rendu reçoit strictement 0/20.`
+    const emptySummary = `❌ AUCUN POINT ATTRIBUÉ (0.0/20) : ${!file ? 'Exercice non rendu.' : 'Document vide ou inexploitable (' + contentWordCount + ' mot(s)).'} Conformément au barème académique officiel, un travail non rendu reçoit strictement 0/20.`
 
     return {
       status: 'analyzed',
@@ -984,7 +1154,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
       strengths: [],
       improvements: [
         `Déposer un document complété contenant l'intégralité du travail rédigé pour ${rubric.title}.`,
-        "Vérifier le contenu effectif du fichier (.docx ou .xlsx) avant soumission.",
+        "Vérifier le contenu effectif du fichier (.docx, .xlsx ou .pdf) avant soumission.",
         "Consulter les consignes et le document modèle sur la plateforme."
       ],
       nextSteps: [
@@ -994,7 +1164,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
       ],
       detailedFeedback: emptySummary,
       correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Barème Strict Non Rendu)'
+      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Barème Strict Non Rendu 0 pt)'
     }
   }
 
@@ -1578,6 +1748,27 @@ export const userStore = {
     state.exerciseFeedbacks = getStorage(STORAGE_KEY_EXERCISE_FEEDBACKS, [])
     state.deadlines = getStorage(STORAGE_KEY_DEADLINES, {})
     state.evaluations = getStorage(STORAGE_KEY_EVALUATIONS, {})
+
+    // Hydratation asynchrone des fichiers binaires depuis IndexedDB
+    if (typeof window !== 'undefined') {
+      getAllFilesFromIndexedDb().then(idbFiles => {
+        if (idbFiles && idbFiles.length > 0) {
+          idbFiles.forEach(idf => {
+            const existing = state.submittedFiles.find(f => f.id === idf.id)
+            if (existing) {
+              if (!existing.dataUrl && idf.dataUrl) {
+                existing.dataUrl = idf.dataUrl
+              }
+              if (!(existing as any).extractedText && idf.extractedText) {
+                (existing as any).extractedText = idf.extractedText
+              }
+            } else {
+              state.submittedFiles.push(idf)
+            }
+          })
+        }
+      }).catch(() => {})
+    }
   },
 
   forceRestoreCertifiedData() {
@@ -1742,7 +1933,7 @@ export const userStore = {
 
   login(email: string): { success: boolean; user?: User; message?: string } {
     const cleanEmail = email.trim().toLowerCase()
-    const u = state.users.find(x => (x?.email || '').toLowerCase().trim() === cleanEmail)
+    const u = findUserByQuery(cleanEmail)
     if (!u) {
       return { success: false, message: 'Adresse email non trouvée. Veuillez vous inscrire.' }
     }
@@ -2186,7 +2377,7 @@ export const userStore = {
     return new Promise((resolve) => {
       const reader = new FileReader()
       reader.onload = async (e) => {
-        const dataUrl = e.target?.result as string
+        const dataUrl = (e.target?.result as string) || ''
         const newFile: SubmittedFile = {
           id: 'file-' + Date.now(),
           userId: state.currentUser!.id,
@@ -2203,20 +2394,40 @@ export const userStore = {
           driveSynced: false
         }
 
-        // Extraction du contenu textuel du fichier (DOCX, XLSX, CSV, TXT)
+        // Extraction du contenu textuel du fichier (DOCX, XLSX, PDF, CSV, TXT)
         const extractedText = await extractTextFromFile(file)
         newFile.extractedText = extractedText
 
-        const userSub = state.submissions.find(s => (s?.userEmail || '').toLowerCase() === state.currentUser?.email.toLowerCase() && s.exerciseId === exerciseId)
+        const user = findUserByQuery(state.currentUser!.email)
+        const allowed = new Set<string>([state.currentUser!.email.trim().toLowerCase()])
+        if (user?.email) allowed.add(user.email.trim().toLowerCase())
+        if ((user as any)?.aliases && Array.isArray((user as any).aliases)) {
+          for (const a of (user as any).aliases) if (a) allowed.add(a.trim().toLowerCase())
+        }
+
+        const userSub = state.submissions.find(s => s && s.userEmail && allowed.has(s.userEmail.trim().toLowerCase()) && s.exerciseId === exerciseId)
 
         // Évaluation IA objective immédiate (analyse de pertinence et grille critériée à 6 critères)
         newFile.aiCorrection = generateCriteriaBasedAiCorrection(newFile, extractedText, userSub?.answer || '')
 
         // Remplacement ou ajout
-        const idx = state.submittedFiles.findIndex(f => (f?.userEmail || '').toLowerCase() === state.currentUser?.email.toLowerCase() && f.exerciseId === exerciseId)
-        if (idx >= 0) state.submittedFiles[idx] = newFile
-        else state.submittedFiles.push(newFile)
+        const idx = state.submittedFiles.findIndex(f => 
+          f && f.userEmail && allowed.has(f.userEmail.trim().toLowerCase()) && f.exerciseId === exerciseId
+        )
+        if (idx >= 0) {
+          state.submittedFiles.splice(idx, 1, newFile)
+        } else {
+          state.submittedFiles.push(newFile)
+        }
 
+        // Sauvegarde immédiate dans IndexedDB (binaire complet)
+        try {
+          await saveFileToIndexedDb(newFile)
+        } catch (dbErr) {
+          console.warn('Erreur sauvegarde IndexedDB:', dbErr)
+        }
+
+        // Sauvegarde allégée dans localStorage (évite le dépassement de quota 5 Mo)
         setStorage(STORAGE_KEY_FILES, state.submittedFiles)
         this.markCompleted(exerciseId)
 
@@ -2234,6 +2445,7 @@ export const userStore = {
               newFile.driveSynced = true
               newFile.driveUrl = driveRes.fileUrl
               setStorage(STORAGE_KEY_FILES, state.submittedFiles)
+              saveFileToIndexedDb(newFile).catch(() => {})
             }
           }).catch(() => {})
         }
@@ -2536,7 +2748,7 @@ export const userStore = {
     return { success: false }
   },
 
-  downloadSubmittedFile(file: SubmittedFile) {
+  async downloadSubmittedFile(file: SubmittedFile) {
     if (!file) return
     const fileName = file.formattedFileName || file.originalFileName || 'document'
     const targetFileUrl = (file as any).fileUrl || ''
@@ -2565,6 +2777,16 @@ export const userStore = {
         }
         if (!file.fileSize && realMatch.fileSize) file.fileSize = realMatch.fileSize
       }
+    }
+
+    if (!dataUrl && typeof window !== 'undefined') {
+      try {
+        const idbRecord = await getFileFromIndexedDb(file.id)
+        if (idbRecord && idbRecord.dataUrl) {
+          dataUrl = idbRecord.dataUrl
+          file.dataUrl = dataUrl
+        }
+      } catch {}
     }
 
     if (dataUrl) {
@@ -3010,7 +3232,7 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
       
       const fileText = `${file?.extractedText || ''} ${submission?.answer || ''}`.trim()
       const fileWords = fileText.toLowerCase().match(/[a-zà-ÿ0-9_-]+/g) || []
-      const hasRealFile = !!file && (fileWords.length >= 15 || (file.aiCorrection && file.aiCorrection.suggestedScore > 0))
+      const hasRealFile = !!file && ((file.fileSize || 0) >= 500 || fileWords.length >= 15 || (file.aiCorrection && file.aiCorrection.suggestedScore > 0))
       const hasRealSubmission = !!submission && !!submission.answer && submission.answer.trim().length > 15
       const isDone = hasRealFile || hasRealSubmission
 
@@ -3025,7 +3247,7 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
       let aiSummary = ''
       if (!isDone) {
         aiScore = 0
-        aiSummary = (!file && !submission) ? 'Exercice non rendu (0 pt)' : 'Document déposé vide ou inexploitable (0 pt)'
+        aiSummary = (!file && !submission) ? `Exercice non rendu (0 / ${def.maxPoints} pts)` : `Document déposé vide ou inexploitable (0 / ${def.maxPoints} pts)`
       } else if (file?.aiCorrection?.suggestedScore !== undefined) {
         const rawOutOf20 = Number(file.aiCorrection.suggestedScore) || 0
         aiScore = Math.round(((rawOutOf20 / 20) * def.maxPoints) * 10) / 10
@@ -3037,25 +3259,27 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
         aiScore = Math.round(((rawOutOf20 / 20) * def.maxPoints) * 10) / 10
         aiSummary = directCorrection.summary || 'Devoir analysé par l\'IA'
       } else if (submission) {
-        const directCorrection = generateCriteriaBasedAiCorrection({ exerciseId: def.id, userEmail: targetEmail, fileName: 'submission' } as any, submission.answer || '', '')
+        const directCorrection = generateCriteriaBasedAiCorrection({ exerciseId: def.id, userEmail: targetEmail, originalFileName: 'submission' } as any, submission.answer || '', '')
         const rawOutOf20 = Number(directCorrection.suggestedScore) || 0
         aiScore = Math.round(((rawOutOf20 / 20) * def.maxPoints) * 10) / 10
         aiSummary = directCorrection.summary || 'Réponse analysée par l\'IA'
       } else {
         aiScore = 0
-        aiSummary = 'Exercice non rendu (0 pt)'
+        aiSummary = `Exercice non rendu (0 / ${def.maxPoints} pts)`
       }
 
       // Cote enseignant enregistrée (0 si non rendu ou vide sauf saisie manuelle)
       let teacherScore: number
       if (evalRec.itemsScores && evalRec.itemsScores[def.id] !== undefined) {
         teacherScore = evalRec.itemsScores[def.id]
+      } else if (!isDone) {
+        teacherScore = 0
       } else if (feedback && typeof feedback.score === 'number') {
         // Si feedback ancien était sur 20, convertir vers le barème max de l'item
         teacherScore = Math.round(((feedback.score / 20) * def.maxPoints) * 10) / 10
       } else if (file?.teacherGrade && typeof file.teacherGrade.score === 'number') {
         teacherScore = Math.round(((file.teacherGrade.score / 20) * def.maxPoints) * 10) / 10
-      } else if (!isDone || aiScore === 0) {
+      } else if (aiScore === 0) {
         teacherScore = 0
       } else {
         teacherScore = aiScore
