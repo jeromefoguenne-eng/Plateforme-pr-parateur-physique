@@ -838,11 +838,18 @@ const state = reactive({
   driveWebhook: DEFAULT_CLOUD_URL
 })
 
+export interface ConceptCluster {
+  id: string
+  label: string
+  keywords: string[]
+}
+
 export interface ExerciseRubricConfig {
   title: string
   expectedDeliverable: string
+  conceptClusters: ConceptCluster[]
   coreTopics: string[]
-  keySituations: string[]
+  keySituations?: string[]
   requiresLimits: boolean
   minExpectedWords: number
 }
@@ -851,66 +858,124 @@ export const EXERCISE_RUBRICS: Record<string, ExerciseRubricConfig> = {
   'exercice-01': {
     title: "Exercice 01 — Quel capteur choisir ?",
     expectedDeliverable: "10 études de cas professionnelles avec sélection de capteurs, justifications et limites de mesure.",
-    coreTopics: ['gps', 'gnss', 'accelerometre', 'cellule', 'photoelectrique', 'puissance', 'filiere', 'vbt', 'encodeur', 'lineaire', 'cardiofrequencemetre', 'hrv', 'variabilite', 'cardiaque', 'rpe', 'cmj', 'sprint', 'vitesse', 'plateforme', 'force', 'capteur', 'inertiel', 'imu', 'charge', 'foster', 'borg', 'rmssd'],
-    keySituations: ['football', 'sprint', 'rugby', 'basket', 'musculation', 'cyclisme', 'nutrition', 'sommeil', 'recuperation', 'demi-fond'],
+    conceptClusters: [
+      { id: 'gps', label: 'GPS / GNSS Outdoor (Catapult, Statsports, WIMU)', keywords: ['gps', 'gnss', 'catapult', 'statsports', 'polar', 'wimu', 'apex', 'geolocalisation', 'openfield', '10hz', '15hz', '18hz'] },
+      { id: 'imu', label: 'Accéléromètre / IMU inertiel (Rugby, chocs, orientation)', keywords: ['imu', 'accelerometre', 'inertiel', 'gyroscope', 'triaxial', 'choc', 'rugby'] },
+      { id: 'cellules', label: 'Cellules photoélectriques (Sprint, vitesse Witty)', keywords: ['cellule', 'cellules', 'photoelectrique', 'witty', 'microgate', 'brower', 'chrono', 'photocelle', 'sprint'] },
+      { id: 'vbt', label: 'VBT / Encodeur linéaire (Vitruve, vitesse de barre)', keywords: ['vbt', 'vitruve', 'lpt', 'encodeur', 'lineaire', 'transducteur', 'gymaware', 'speed4lifts', 'repone', 'musculation'] },
+      { id: 'plateformes', label: 'Plateformes de force / CMJ (ForceDecks, Kistler)', keywords: ['plateforme', 'force', 'forcedecks', 'kistler', 'cmj', 'saut', 'detente', 'countermovement', 'squat jump'] },
+      { id: 'puissance', label: 'Capteur de puissance cyclisme (Favero Assioma, SRM)', keywords: ['puissance', 'favero', 'assioma', 'srm', 'stages', 'quarq', 'pedales', 'w/kg', 'watts', 'cyclisme'] },
+      { id: 'cardio', label: 'Cardiofréquencemètre & VRC/HRV (Polar H10, rMSSD)', keywords: ['cardio', 'frequence cardiaque', 'fc', 'polar h10', 'hrv', 'variabilite', 'rmssd', 'ceinture', 'sommeil', 'recuperation'] },
+      { id: 'lactate', label: 'Analyseur de lactate (Lactate Scout, filière anaérobie)', keywords: ['lactate', 'lactatemie', 'lactate scout', 'lactate pro', 'mmol', 'seuil', 'demi fond', 'endurance'] },
+      { id: 'isocinetisme', label: 'Dynamomètre isocinétique (Biodex, force maximale)', keywords: ['isocinetisme', 'isocinetique', 'biodex', 'dynamometre', 'force max'] },
+      { id: 'impedancemetrie', label: 'Impédancemétrie / Composition corporelle (InBody, plis)', keywords: ['impedancemetre', 'inbody', 'tanita', 'composition corporelle', 'dexa', 'plis cutanes', 'nutrition', 'poids'] }
+    ],
+    coreTopics: ['gps', 'gnss', 'accelerometre', 'cellule', 'photoelectrique', 'puissance', 'vbt', 'encodeur', 'lineaire', 'cardiofrequencemetre', 'hrv', 'variabilite', 'cardiaque', 'rpe', 'cmj', 'sprint', 'vitesse', 'plateforme', 'force', 'capteur', 'inertiel', 'imu', 'charge', 'foster', 'borg', 'rmssd'],
     requiresLimits: true,
-    minExpectedWords: 250
+    minExpectedWords: 120
   },
   'exercice-02a': {
     title: "Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation)",
     expectedDeliverable: "Requête Power Query active avec typage, colonnes relatives (Glucides_g_kg, Proteines_g_kg), règle d'alerte et analyse décisionnelle des risques (RED-S, glycogène, hydratation).",
+    conceptClusters: [
+      { id: 'pq', label: 'Requête Power Query & Étapes de transformation', keywords: ['power query', 'powerquery', 'requete', 'nettoyage', 'etapes', 'depivoter', 'transformer', 'typage', '12 nageurs'] },
+      { id: 'nutrition', label: 'Monitoring nutritionnel glucides & protéines', keywords: ['nutrition', 'glucides', 'proteines', 'lipides', 'g/kg', 'g kg', 'apports', 'ration', 'calories', 'cible'] },
+      { id: 'ratios', label: 'Colonnes calculées relatives (Glucides_g_kg, Proteines_g_kg)', keywords: ['glucides_g_kg', 'proteines_g_kg', 'colonnes', 'calculees', 'ratio', 'formule', '1 8 g kg', '7 10 g kg'] },
+      { id: 'reds', label: 'Détection du risque de déficit énergétique (RED-S)', keywords: ['deficit', 'energetique', 'chronique', 'red-s', 'red s', 'biquotidien', 'glycogene', 'recuperation', 'mercredi', 'jeudi'] },
+      { id: 'natation', label: 'Contextualisation sportive natation', keywords: ['natation', 'nageur', 'nageurs', 'bassin', 'volume', 'seance', 'entrainement'] }
+    ],
     coreTopics: ['power query', 'requete', 'excel', 'nutrition', 'natation', 'glucides', 'proteines', 'lipides', 'g/kg', 'calories', 'hydratation', 'rpe', 'red-s', 'glycogene', 'recuperation', 'staff'],
-    keySituations: ['power query', 'nutrition', 'glucides', 'proteines', 'hydratation', 'natation'],
     requiresLimits: false,
-    minExpectedWords: 150
+    minExpectedWords: 80
   },
   'exercice-02': {
     title: "Exercice 02.b — Quel outil pour quelle situation ?",
     expectedDeliverable: "10 cas décisionnels avec sélection de logiciel adapté (Nolio, WKO5, Kinovea, TrainingPeaks...), alternative et limites.",
+    conceptClusters: [
+      { id: 'ams', label: 'Plateforme centralisée AMS (Kitman Labs, Athlete Monitoring)', keywords: ['kitman', 'kitman labs', 'athlete monitoring', 'smartabase', 'coachmeplus', 'ams'] },
+      { id: 'video', label: 'Analyse vidéo cinématique (Kinovea, Dartfish)', keywords: ['kinovea', 'video', 'dartfish', 'hudl', 'analyse video', 'angle'] },
+      { id: 'muscu_soft', label: 'Planification musculation (TeamBuildr, BridgeBuildr)', keywords: ['teambuildr', 'bridgebuildr', 'trainheroic', 'musculation', 'charge'] },
+      { id: 'cyclisme_soft', label: 'Analyse puissance cyclisme (WKO5, GoldenCheetah, TrainingPeaks)', keywords: ['wko5', 'wko', 'goldencheetah', 'trainingpeaks', 'intervals', 'cyclisme', 'ftp', 'puissance'] },
+      { id: 'tableur_etl', label: 'Tableur & ETL (Excel, Power Query)', keywords: ['excel', 'power query', 'google sheets', 'tableur', 'automatisation'] },
+      { id: 'mobile_tests', label: 'Applications de tests terrain (MyJump Lab, MySprint)', keywords: ['myjump', 'myjump lab', 'mysprint', 'applications', 'smartphone'] },
+      { id: 'wellness_forms', label: 'Questionnaires bien-être (Google Forms, Hooper)', keywords: ['google forms', 'forms', 'hooper', 'questionnaire', 'sommeil'] },
+      { id: 'vbt_soft', label: 'Logiciel VBT / Vitesse de barre (GymAware, Vitruve)', keywords: ['gymaware', 'vitruve', 'vbt', 'speed4lifts', 'encodeur'] },
+      { id: 'gps_soft', label: 'Logiciel GPS club (Catapult OpenField, Sonra)', keywords: ['catapult', 'openfield', 'statsports', 'sonra', 'gps'] },
+      { id: 'ia_scripts', label: 'Agents IA & Scripts d’aide (Python, Antigravity)', keywords: ['ia', 'agent', 'python', 'antigravity', 'chatgpt', 'notebooklm'] }
+    ],
     coreTopics: ['excel', 'strava', 'garmin', 'nolio', 'trainingpeaks', 'intervals', 'wko5', 'kinovea', 'myjumplab', 'mysprint', 'myfitnesspal', 'csv', 'fit', 'tcx', 'gpx', 'charge', 'puissance', 'video', 'force-vitesse'],
-    keySituations: ['puissance', 'cinematique', 'video', 'detente', 'force-vitesse', 'endurance', 'planification', 'charge', 'nutrition'],
     requiresLimits: true,
-    minExpectedWords: 250
+    minExpectedWords: 120
   },
   'exercice-03': {
     title: "Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste",
-    expectedDeliverable: "Transformation Power Query du dataset cyclisme, calculs de puissance relative (W/kg sur 5s, 5min, FTP), ratios nutritionnels (g/kg/j), identification des profils Grimpeur vs Sprinteur et réponses argumentées aux 4 questions d'interprétation pour le staff.",
+    expectedDeliverable: "Transformation Power Query du dataset cyclisme, calculs de puissance relative (W/kg sur 5s, 5min, FTP), ratios nutritionnels (g/kg/j), identification des profils Grimpeur vs Sprinteur et réponses argumentées aux questions d'interprétation pour le staff.",
+    conceptClusters: [
+      { id: 'tidy_structure', label: 'Structuration des données & relations (Tidy Data)', keywords: ['tidy data', 'structure', 'relationnelle', 'standardisee', 'date', 'id_joueur', 'cycliste', 'dataset'] },
+      { id: 'puissance_wkg', label: 'Calculs de puissance relative (W/kg)', keywords: ['w/kg', 'w kg', 'watt/kg', 'watts/kg', 'puissance relative', 'watts', 'poids puissance'] },
+      { id: 'profils_ftp', label: 'Identification des profils (FTP, Pmax, 5s, 5min)', keywords: ['5s', '5 min', '5min', 'ftp', 'pmax', 'profil de puissance', 'ppr', 'cp'] },
+      { id: 'grimpeur_sprinteur', label: 'Typologie Grimpeur vs Sprinteur', keywords: ['grimpeur', 'sprinteur', 'rouleur', 'puncheur', 'profil', 'typologie'] },
+      { id: 'nutrition_reds', label: 'Recommandations nutritionnelles & RED-S', keywords: ['nutrition', 'glucides', 'proteines', 'red-s', 'red s', 'deficit', 'balance energetique'] }
+    ],
     coreTopics: ['cyclisme', 'cycliste', 'w/kg', 'watts', 'poids', 'puissance', 'power query', 'grimpeur', 'sprinteur', 'ftp', 'pmax', 'glucides', 'proteines', 'nutrition', 'red-s', 'interpretation', 'denivele', 'entrainement'],
-    keySituations: ['grimpeur', 'sprinteur', 'red-s', 'w/kg', 'glucides', 'entrainement'],
     requiresLimits: false,
-    minExpectedWords: 150
+    minExpectedWords: 80
   },
   'exercice-04': {
     title: "Exercice 04 — Concevoir ses propres outils numériques de suivi",
     expectedDeliverable: "Conception de 4 outils sous tableur : suivi Hooper, RPE Foster, carnet d'entraînement et batterie de tests physiques automatisée.",
+    conceptClusters: [
+      { id: 'hooper_dash', label: 'Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures)', keywords: ['hooper', 'sommeil', 'stress', 'fatigue', 'courbature', 'courbatures', 'score total'] },
+      { id: 'rpe_acwr', label: 'Quantification de la charge interne & ACWR (Foster, RPE)', keywords: ['rpe', 'foster', 'duree x rpe', 'charge aigue', 'charge chronique', 'acwr', 'ratio'] },
+      { id: 'alertes_format', label: 'Alertes conditionnelles de risque blessure (> 1.5)', keywords: ['alertes conditionnelles', 'vert', 'orange', 'rouge', 'danger blessure', 'seuil 1 5', 'format conditionnel'] },
+      { id: 'interactivite', label: 'Formules Excel & Interactivité (Segments Slicers, validation)', keywords: ['segments', 'slicers', 'graphiques', 'interactifs', 'validation de donnees', 'formule', 'recherche'] }
+    ],
     coreTopics: ['hooper', 'sommeil', 'stress', 'fatigue', 'courbature', 'rpe', 'foster', 'carnet', 'batterie', 'test', 'vma', 'cmj', 'sprint', 'formule', 'si', 'recherche', 'validation', 'conditionnelle', 'alerte'],
-    keySituations: ['hooper', 'foster', 'carnet', 'batterie'],
     requiresLimits: false,
-    minExpectedWords: 200
+    minExpectedWords: 80
   },
   'exercice-05': {
     title: "Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement",
     expectedDeliverable: "Analyse du cas Thomas, questions scientifiques, corpus NotebookLM, validation critique et plan d'ajustement de charge argumenté.",
+    conceptClusters: [
+      { id: 'surcharge_acwr', label: 'Identification de la surcharge ACWR (Ratio 1.62)', keywords: ['surcharge', 'acwr', '1 62', 'acwr 1 62', 'danger', 'blessure', 'gabbett'] },
+      { id: 'chute_cmj', label: 'Fatigue neuromusculaire & Dégradation CMJ (-14%)', keywords: ['baisse cmj', 'cmj 14', 'perte de detente', 'chute cmj', 'neuromusculaire'] },
+      { id: 'hooper_score', label: 'Altération du bien-être Hooper (18/20)', keywords: ['hooper 18', 'hooper', 'sommeil', 'recuperation alteree', 'score hooper'] },
+      { id: 'plan_decharge', label: 'Plan d’action de décharge & Tapering (Vélo, repos, reprise)', keywords: ['plan d action', 'decharge', 'velo mardi', 'repos mercredi', 'reprise adaptee jeudi', 'tapering'] },
+      { id: 'decision_staff', label: 'Ajustement opérationnel du temps de jeu staff (30 min)', keywords: ['limitation temps de jeu', '30 min samedi', 'staff', 'entraineur', 'decision'] }
+    ],
     coreTopics: ['thomas', 'acwr', 'aigu', 'chronique', 'charge', 'fatigue', 'surmenage', 'notebooklm', 'corpus', 'scientifique', 'peer-reviewed', 'ajustement', 'decharge', 'tapering', 'decision', 'puissance', 'vitesse'],
-    keySituations: ['thomas', 'acwr', 'fatigue', 'ajustement', 'notebooklm'],
     requiresLimits: true,
-    minExpectedWords: 250
+    minExpectedWords: 100
   },
   'exercice-06': {
     title: "Exercice 06 — Créer une application et un agent IA pour le préparateur physique",
     expectedDeliverable: "Prototype d'application avec agent IA sous Antigravity : prompt système, distinction stricte Données/Analyse/Recommandation, tests de cohérence.",
+    conceptClusters: [
+      { id: 'prompt_system', label: 'Prompt système & Instructions méthodologiques', keywords: ['antigravity', 'agent', 'ia', 'intelligence artificielle', 'prompt', 'prompt systeme', 'instructions'] },
+      { id: 'tripartition', label: 'Tripartition stricte Données / Analyse / Recommandation', keywords: ['donnees', 'analyse', 'recommandation', 'tripartition', 'separation', 'structure'] },
+      { id: 'coherence_test', label: 'Tests de cohérence & Contrôle des hallucinations', keywords: ['test', 'coherence', 'fiabilite', 'hallucination', 'validation', 'metrologique'] },
+      { id: 'interface_staff', label: 'Interface & Tableau de bord terrain pour le staff', keywords: ['interface', 'dashboard', 'utilisateur', 'staff', 'smartphone', 'cockpit'] }
+    ],
     coreTopics: ['antigravity', 'agent', 'ia', 'intelligence artificielle', 'prompt', 'system', 'donnees', 'analyse', 'recommandation', 'decision', 'prototype', 'coherence', 'dashboard', 'interface'],
-    keySituations: ['agent', 'prompt', 'donnees', 'analyse', 'recommandation'],
     requiresLimits: true,
-    minExpectedWords: 200
+    minExpectedWords: 100
   },
   'exercice-07': {
     title: "Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football",
     expectedDeliverable: "Modèle algorithmique anti-surentraînement sur une équipe de football (20 joueurs, 6 semaines) : GPS, FC, RPE, Hooper, CMJ, Cockpit staff et prototype mobile.",
+    conceptClusters: [
+      { id: 'modele_global', label: 'Modèle algorithmique 20 joueurs & Surentraînement FOR/NFOR', keywords: ['surentrainement', 'overtraining', '20 joueurs', '6 semaines', 'effectif', 'surmenage', 'non fonctionnel', 'for', 'nfor'] },
+      { id: 'gps_acwr_hsr', label: 'GPS, ACWR Distance, HSR & Sprints', keywords: ['gps', 'acwr', 'hsr', 'sprint', 'acceleration', 'deceleration', 'distance', 'catapult'] },
+      { id: 'decouplage_derive', label: 'Découplage charge externe/interne & Dérive cardiaque FC', keywords: ['decouplage', 'derive cardiaque', 'fc', 'rpe', 'charge externe', 'charge interne', 'bpm', '12 km h'] },
+      { id: 'hooper_cmj_score', label: 'Score composite de vulnérabilité, Hooper & CMJ', keywords: ['hooper', 'sommeil', 'cmj', 'detente', 'perte neuromusculaire', 'score de vulnerabilite'] },
+      { id: 'cas_critiques', label: 'Matrice des cas critiques (Koulibaly, Claes, etc.)', keywords: ['koulibaly', 'claes', 'ibrahima', 'romain', 'alerte rouge', 'cas critique'] },
+      { id: 'cockpit_staff', label: 'Cockpit staff interactif & Préconisations Semaine 7', keywords: ['cockpit', 'staff', 'semaine 7', 'plan d action', 'tapering', 'titularisation', 'entraineur'] },
+      { id: 'proto_mobile', label: 'Prototypage de l’application mobile terrain', keywords: ['mobile', 'application', 'smartphone', 'check in', 'notification', 'ecran athlete', 'ecran preparateur'] }
+    ],
     coreTopics: ['football', 'surentrainement', 'overtraining', 'gps', 'acwr', 'hsr', 'sprint', 'deceleration', 'acceleration', 'hooper', 'sommeil', 'rpe', 'foster', 'cmj', 'cockpit', 'dashboard', 'staff', 'entraineur', 'decouplage', 'derive', 'tapering', 'koulibaly', 'claes', 'mobile'],
-    keySituations: ['surentrainement', 'gps', 'acwr', 'hooper', 'cockpit', 'mobile'],
     requiresLimits: true,
-    minExpectedWords: 350
+    minExpectedWords: 150
   }
 }
 
@@ -1065,23 +1130,25 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   // Extraire le texte réel rédigé par l'étudiant (notes + contenu extrait du document)
   const studentNotes = (userNotes || '').trim()
   const studentExtracted = (extractedText || '').trim()
-  const studentContent = `${studentNotes} ${studentExtracted}`.trim().toLowerCase()
+  const rawCombined = `${studentNotes} ${studentExtracted} ${file?.originalFileName || ''} ${file?.formattedFileName || ''}`.trim()
   
-  const contentWords = studentContent.match(/[a-zà-ÿ0-9_-]+/g) || []
+  const contentWords = (studentNotes + ' ' + studentExtracted).trim().match(/[a-zà-ÿ0-9_-]+/g) || []
   const contentWordCount = contentWords.length
 
-  // Texte global incluant le nom de fichier pour contextes additionnels (ex: tags de nommage)
-  const fullText = `${file?.originalFileName || ''} ${file?.formattedFileName || ''} ${studentContent}`.toLowerCase()
+  const isXlsx = (file?.originalFileName || '').toLowerCase().endsWith('.xlsx') || 
+                 (file?.originalFileName || '').toLowerCase().endsWith('.xls') || 
+                 (file?.fileType || '').includes('sheet') || 
+                 (file?.fileType || '').includes('excel')
 
   const isBinaryDoc = !!file && (
     (file.originalFileName?.toLowerCase().endsWith('.pdf') || (file.fileType || '').includes('pdf')) ||
     (file.originalFileName?.toLowerCase().endsWith('.docx') || (file.fileType || '').includes('word')) ||
-    (file.originalFileName?.toLowerCase().endsWith('.xlsx') || (file.fileType || '').includes('excel') || (file.fileType || '').includes('sheet'))
+    isXlsx
   )
-  const hasSubstantialSize = !!file && (file.fileSize || 0) >= 1000
+  const hasSubstantialSize = !!file && (file.fileSize || 0) >= 500
 
   // 1. RÈGLE STRICTE : AUCUN POINT SI TRAVAIL NON RENDU OU DOCUMENT VIDE
-  // Un document est considéré vide s'il compte moins de 15 mots rédigés ET n'est pas un fichier binaire substantiel (> 1 Ko)
+  // Un document est considéré vide s'il compte moins de 15 mots rédigés ET n'est pas un fichier binaire substantiel (> 500 o)
   const isDocumentEmpty = (!hasSubstantialSize && contentWordCount < 15) || (!file && contentWordCount < 15) || ((file?.fileSize || 0) < 50 && contentWordCount < 15)
 
   if (isDocumentEmpty) {
@@ -1168,62 +1235,66 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     }
   }
 
-  // 2. ÉVALUATION FORMANTE CONTINUE, NUANCÉE ET NON POLARISÉE
-  const matchedCore = rubric.coreTopics.filter(t => fullText.includes(t))
-  const matchedSituations = rubric.keySituations.filter(s => fullText.includes(s))
-  const matchedGeneric = GENERIC_SPORT_TERMS.filter(g => fullText.includes(g))
+  // 2. EXTRACTION NORMALISÉE & ANALYSE PAR CLUSTERS CONCEPTUELS
+  const normalizedFull = normalizeTextForAi(rawCombined)
 
-  const sitRatio = Math.min(1.0, matchedSituations.length / Math.max(1, rubric.keySituations.length))
-  const coreRatio = Math.min(1.0, matchedCore.length / Math.max(1, rubric.coreTopics.length * 0.85))
-  const genericRatio = Math.min(1.0, matchedGeneric.length / 10.0)
+  const matchedClusters: ConceptCluster[] = []
+  const missingClusters: ConceptCluster[] = []
 
-  // Objectif de mots pondéré selon la consigne
-  const wordTarget = Math.max(90, rubric.minExpectedWords * 0.75)
-  const lengthRatio = Math.min(1.0, contentWordCount / wordTarget)
+  const clusters = rubric.conceptClusters || []
+  clusters.forEach(cl => {
+    const isMatched = cl.keywords.some(kw => normalizedFull.includes(normalizeTextForAi(kw)))
+    if (isMatched) {
+      matchedClusters.push(cl)
+    } else {
+      missingClusters.push(cl)
+    }
+  })
 
-  const hasLimits = /limite|biais|inconvenient|imprecision|derivation|estimation|fiabilite|validite|artefact|deriver|recul|bruit|perte|decrochage|derive/i.test(fullText)
-  const hasJustifications = /parce que|justification|permet de|en raison|car|objectif|protocole|afin de|pour mesurer|choisi|pertinent|justifie|argument/i.test(fullText)
-  const hasHzOrMath = /hz|hertz|ms|milliseconde|km\/h|m\/s|w\/kg|watt|joule|echantillonnage|formule|ratio|ecart-type|moyenne|z-score|acwr|rpe/i.test(fullText)
+  // Concepts généraux du sport / physiologie
+  const matchedDomain = GENERIC_SPORT_TERMS.filter(term => normalizedFull.includes(normalizeTextForAi(term)))
 
-  // Hors-sujet : si le document contient des mots mais 0 concept sportif et 0 concept du cours
-  const isOffTopic = matchedCore.length === 0 && matchedSituations.length === 0 && matchedGeneric.length <= 1
+  // Ratios de couverture
+  const totalClusters = Math.max(1, clusters.length)
+  const r_concept = matchedClusters.length / totalClusters
+  const r_domain = Math.min(1.0, matchedDomain.length / 8.0)
+
+  // Détection des marqueurs techniques et méthodologiques
+  const hasLimits = /limite|biais|inconvenient|imprecision|derivation|estimation|fiabilite|validite|artefact|deriver|recul|bruit|perte|decrochage|derive/i.test(rawCombined)
+  const hasJustifications = /parce que|justification|permet de|en raison|car|objectif|protocole|afin de|pour mesurer|choisi|pertinent|justifie|argument|recommandation/i.test(rawCombined)
+  const hasHzOrMath = /hz|hertz|ms|milliseconde|km\/h|m\/s|w\/kg|watt|joule|echantillonnage|formule|ratio|ecart-type|moyenne|z-score|acwr|rpe|1rm|vma|cmj|g\/kg|ftp|pmax/i.test(rawCombined)
+  const r_tech = 0.5 * (hasHzOrMath ? 0.95 : 0.25) + 0.5 * (hasJustifications ? 0.95 : (rubric.requiresLimits ? 0.25 : 0.65))
+
+  // Ratio de profondeur et densité (ajusté pour tableurs Excel vs rapports Word/PDF)
+  const r_depth = isXlsx
+    ? Math.max(0.65, Math.min(1.0, contentWordCount / 40.0))
+    : Math.min(1.0, contentWordCount / Math.max(50, rubric.minExpectedWords * 0.65))
+
+  // Détection du hors-sujet strict : uniquement si texte intelligible substantiel (>= 40 mots) mais 0 concept du cours et 0 terme sportif
+  const isOffTopic = !isBinaryDoc && contentWordCount >= 40 && matchedClusters.length === 0 && matchedDomain.length === 0
 
   const criteriaTable: AiCriterion[] = []
 
-  // 1. CRITÈRE 1 – COMPRÉHENSION ET RESPECT DE LA CONSIGNE (15 %)
-  let c1_score: number
-  let c1_level: number
-  let c1_label: string
-  let c1_comment: string
-
-  if (isOffTopic) {
-    c1_score = 2.5
-    c1_level = 1
-    c1_label = "Niveau 1 – Maîtrise insuffisante (Hors-Sujet)"
-    c1_comment = `Hors-sujet : Le document ne traite pas de la thématique demandée (${rubric.title}).`
-  } else {
-    const c1_comp = 0.55 * sitRatio + 0.35 * lengthRatio + 0.10 * genericRatio
-    c1_score = Math.min(14.8, Number((3.0 + c1_comp * 11.5).toFixed(1)))
-    const ratio = c1_score / 15.0
-    if (ratio < 0.50) {
-      c1_level = 1
-      c1_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-      c1_comment = `Consigne partiellement abordée : ${matchedSituations.length}/${rubric.keySituations.length} situation(s) identifiée(s), volume rédigé (${contentWordCount} mots) encore succinct.`
-    } else if (ratio < 0.65) {
-      c1_level = 2
-      c1_label = "Niveau 2 – Maîtrise partielle (En cours)"
-      c1_comment = `Consigne globalement comprise : ${matchedSituations.length}/${rubric.keySituations.length} situation(s) traitée(s). Le périmètre attendu commence à être couvert mais demande à être approfondi.`
-    } else if (ratio < 0.85) {
-      c1_level = 3
-      c1_label = "Niveau 3 – Maîtrise satisfaisante"
-      c1_comment = `Consigne bien respectée : la quasi-totalité des situations professionnelles (${matchedSituations.length}/${rubric.keySituations.length}) sont traitées avec cohérence et structure.`
-    } else {
-      c1_level = 4
-      c1_label = "Niveau 4 – Maîtrise excellente"
-      c1_comment = `Excellente maîtrise de la consigne : l'ensemble des ${matchedSituations.length} situations professionnelles sont explorées et contextualisées.`
-    }
+  // CRITÈRE 1 – COMPRÉHENSION ET RESPECT DE LA CONSIGNE (15 %)
+  const q1 = isOffTopic ? 0.15 : (0.70 * r_concept + 0.18 * r_depth + 0.12 * r_domain)
+  const c1_score = Math.min(15.0, Math.round(15.0 * (0.15 + 0.82 * q1) * 10) / 10)
+  const c1_ratio = c1_score / 15.0
+  let c1_level = 1
+  let c1_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
+  let c1_comment = `Consigne partiellement abordée : ${matchedClusters.length}/${totalClusters} composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce.`
+  if (c1_ratio >= 0.85) {
+    c1_level = 4
+    c1_label = "Niveau 4 – Maîtrise excellente"
+    c1_comment = `Excellente maîtrise de la consigne : ${matchedClusters.length}/${totalClusters} composantes attendues sont rigoureusement explorées et contextualisées.`
+  } else if (c1_ratio >= 0.70) {
+    c1_level = 3
+    c1_label = "Niveau 3 – Maîtrise satisfaisante"
+    c1_comment = `Consigne bien respectée : ${matchedClusters.length}/${totalClusters} composantes sont traitées avec cohérence et structure.`
+  } else if (c1_ratio >= 0.52) {
+    c1_level = 2
+    c1_label = "Niveau 2 – Maîtrise partielle (En cours)"
+    c1_comment = `Consigne globalement comprise : ${matchedClusters.length}/${totalClusters} composantes abordées. Plusieurs aspects clés demandent à être complétés.`
   }
-
   criteriaTable.push({
     name: "Critère 1 – Compréhension et respect de la consigne",
     weightPct: 15,
@@ -1234,40 +1305,26 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     comment: c1_comment
   })
 
-  // 2. CRITÈRE 2 – EXACTITUDE DES CONTENUS (25 %)
-  let c2_score: number
-  let c2_level: number
-  let c2_label: string
-  let c2_comment: string
-
-  if (isOffTopic) {
-    c2_score = 3.5
-    c2_level = 1
-    c2_label = "Niveau 1 – Maîtrise insuffisante"
-    c2_comment = "Aucun concept scientifique ou technologique lié à la préparation physique n'est mobilisé."
-  } else {
-    const c2_comp = 0.55 * coreRatio + 0.25 * genericRatio + 0.20 * lengthRatio
-    c2_score = Math.min(24.5, Number((5.0 + c2_comp * 18.5).toFixed(1)))
-    const ratio = c2_score / 25.0
-    if (ratio < 0.50) {
-      c2_level = 1
-      c2_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-      c2_comment = `Vocabulaire scientifique encore restreint (${matchedCore.length} concept(s) clé(s)). Approfondir les grandeurs physiques et physiologiques du cours.`
-    } else if (ratio < 0.65) {
-      c2_level = 2
-      c2_label = "Niveau 2 – Maîtrise partielle (En cours)"
-      c2_comment = `Notions de base présentes (${matchedCore.length} concepts identifiés), exactitude correcte mais plusieurs principes physiologiques ou métrologiques méritent d'être précisés.`
-    } else if (ratio < 0.85) {
-      c2_level = 3
-      c2_label = "Niveau 3 – Maîtrise satisfaisante"
-      c2_comment = `Bonne exactitude scientifique (${matchedCore.length} concepts mobilisés avec justesse). Vocabulaire de préparation physique bien maîtrisé.`
-    } else {
-      c2_level = 4
-      c2_label = "Niveau 4 – Maîtrise excellente"
-      c2_comment = `Richesse terminologique et exactitude remarquable : ${matchedCore.length} concepts clés mobilisés avec rigueur académique.`
-    }
+  // CRITÈRE 2 – EXACTITUDE DES CONTENUS (25 %)
+  const q2 = isOffTopic ? 0.15 : (0.65 * r_concept + 0.20 * r_domain + 0.15 * r_tech)
+  const c2_score = Math.min(25.0, Math.round(25.0 * (0.15 + 0.82 * q2) * 10) / 10)
+  const c2_ratio = c2_score / 25.0
+  let c2_level = 1
+  let c2_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
+  let c2_comment = `Vocabulaire scientifique initial (${matchedClusters.length} composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques.`
+  if (c2_ratio >= 0.85) {
+    c2_level = 4
+    c2_label = "Niveau 4 – Maîtrise excellente"
+    c2_comment = `Richesse terminologique et exactitude remarquable : notions mobilisées avec justesse et rigueur scientifique.`
+  } else if (c2_ratio >= 0.70) {
+    c2_level = 3
+    c2_label = "Niveau 3 – Maîtrise satisfaisante"
+    c2_comment = `Bonne exactitude scientifique (${matchedClusters.length} composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé.`
+  } else if (c2_ratio >= 0.52) {
+    c2_level = 2
+    c2_label = "Niveau 2 – Maîtrise partielle (En cours)"
+    c2_comment = `Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider.`
   }
-
   criteriaTable.push({
     name: "Critère 2 – Exactitude des contenus",
     weightPct: 25,
@@ -1278,42 +1335,26 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     comment: c2_comment
   })
 
-  // 3. CRITÈRE 3 – MAÎTRISE DE LA MÉTHODE (20 %)
-  let c3_score: number
-  let c3_level: number
-  let c3_label: string
-  let c3_comment: string
-
-  if (isOffTopic) {
-    c3_score = 2.5
-    c3_level = 1
-    c3_label = "Niveau 1 – Maîtrise insuffisante"
-    c3_comment = "Démarche méthodologique absente ou non applicable à la problématique sportive demandée."
-  } else {
-    const justifScore = hasJustifications ? 1.0 : 0.25
-    const limitsScore = hasLimits ? 1.0 : (rubric.requiresLimits ? 0.20 : 0.60)
-    const c3_comp = 0.45 * sitRatio + 0.30 * justifScore + 0.25 * limitsScore
-    c3_score = Math.min(19.5, Number((4.0 + c3_comp * 14.5).toFixed(1)))
-    const ratio = c3_score / 20.0
-    if (ratio < 0.50) {
-      c3_level = 1
-      c3_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-      c3_comment = "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique (besoin athlétique -> variable -> outil -> protocole)."
-    } else if (ratio < 0.65) {
-      c3_level = 2
-      c3_label = "Niveau 2 – Maîtrise partielle (En cours)"
-      c3_comment = "Démarche cohérente mais perfectible : les étapes de validation et l'examen critique des protocoles méritent d'être approfondis."
-    } else if (ratio < 0.85) {
-      c3_level = 3
-      c3_label = "Niveau 3 – Maîtrise satisfaisante"
-      c3_comment = "Bonne démarche de terrain : progression logique et structurée sur la quasi-totalité des situations analysées."
-    } else {
-      c3_level = 4
-      c3_label = "Niveau 4 – Maîtrise excellente"
-      c3_comment = "Excellente maîtrise méthodologique : démarche scientifique éprouvée, justifications étayées et recul professionnel."
-    }
+  // CRITÈRE 3 – MAÎTRISE DE LA MÉTHODE (20 %)
+  const q3 = isOffTopic ? 0.15 : (0.55 * r_concept + 0.25 * r_tech + 0.20 * r_depth)
+  const c3_score = Math.min(20.0, Math.round(20.0 * (0.15 + 0.82 * q3) * 10) / 10)
+  const c3_ratio = c3_score / 20.0
+  let c3_level = 1
+  let c3_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
+  let c3_comment = "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
+  if (c3_ratio >= 0.85) {
+    c3_level = 4
+    c3_label = "Niveau 4 – Maîtrise excellente"
+    c3_comment = "Excellente démarche méthodologique : articulation logique éprouvée, justifications étayées et recul professionnel."
+  } else if (c3_ratio >= 0.70) {
+    c3_level = 3
+    c3_label = "Niveau 3 – Maîtrise satisfaisante"
+    c3_comment = "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
+  } else if (c3_ratio >= 0.52) {
+    c3_level = 2
+    c3_label = "Niveau 2 – Maîtrise partielle (En cours)"
+    c3_comment = "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
   }
-
   criteriaTable.push({
     name: "Critère 3 – Maîtrise de la méthode",
     weightPct: 20,
@@ -1324,41 +1365,26 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     comment: c3_comment
   })
 
-  // 4. CRITÈRE 4 – MAÎTRISE TECHNIQUE ET NUMÉRIQUE (20 %)
-  let c4_score: number
-  let c4_level: number
-  let c4_label: string
-  let c4_comment: string
-
-  if (isOffTopic) {
-    c4_score = 2.5
-    c4_level = 1
-    c4_label = "Niveau 1 – Maîtrise insuffisante"
-    c4_comment = "Aucun outil numérique ni dispositif technique pertinent n'est exploité."
-  } else {
-    const hzScore = hasHzOrMath ? 1.0 : 0.35
-    const c4_comp = 0.45 * coreRatio + 0.30 * hzScore + 0.25 * lengthRatio
-    c4_score = Math.min(19.5, Number((4.0 + c4_comp * 14.5).toFixed(1)))
-    const ratio = c4_score / 20.0
-    if (ratio < 0.50) {
-      c4_level = 1
-      c4_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-      c4_comment = "Maîtrise technique initiale : outils nommés sans précision sur les paramètres de mesure ou d'acquisition."
-    } else if (ratio < 0.65) {
-      c4_level = 2
-      c4_label = "Niveau 2 – Maîtrise partielle (En cours)"
-      c4_comment = "Outils techniques adéquats mais les fonctionnalités avancées (fréquence Hz, capteurs intégrés, formats, formules) manquent d'exploitation."
-    } else if (ratio < 0.85) {
-      c4_level = 3
-      c4_label = "Niveau 3 – Maîtrise satisfaisante"
-      c4_comment = "Bonne appropriation technique des capteurs, logiciels et outils de traitement sportif."
-    } else {
-      c4_level = 4
-      c4_label = "Niveau 4 – Maîtrise excellente"
-      c4_comment = "Maîtrise technologique remarquable : précision sur les fréquences d'acquisition, protocoles d'étalonnage et formats d'export."
-    }
+  // CRITÈRE 4 – MAÎTRISE TECHNIQUE ET NUMÉRIQUE (20 %)
+  const q4 = isOffTopic ? 0.15 : (0.50 * r_concept + 0.30 * r_tech + 0.20 * (isXlsx ? 0.95 : 0.75))
+  const c4_score = Math.min(20.0, Math.round(20.0 * (0.15 + 0.82 * q4) * 10) / 10)
+  const c4_ratio = c4_score / 20.0
+  let c4_level = 1
+  let c4_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
+  let c4_comment = "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+  if (c4_ratio >= 0.85) {
+    c4_level = 4
+    c4_label = "Niveau 4 – Maîtrise excellente"
+    c4_comment = "Maîtrise technologique remarquable : grande précision sur les outils numériques, formats et protocoles d'acquisition."
+  } else if (c4_ratio >= 0.70) {
+    c4_level = 3
+    c4_label = "Niveau 3 – Maîtrise satisfaisante"
+    c4_comment = "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+  } else if (c4_ratio >= 0.52) {
+    c4_level = 2
+    c4_label = "Niveau 2 – Maîtrise partielle (En cours)"
+    c4_comment = "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
   }
-
   criteriaTable.push({
     name: "Critère 4 – Maîtrise technique et numérique",
     weightPct: 20,
@@ -1369,42 +1395,26 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     comment: c4_comment
   })
 
-  // 5. CRITÈRE 5 – ANALYSE, INTERPRÉTATION ET JUSTIFICATION (15 %)
-  let c5_score: number
-  let c5_level: number
-  let c5_label: string
-  let c5_comment: string
-
-  if (isOffTopic) {
-    c5_score = 2.0
-    c5_level = 1
-    c5_label = "Niveau 1 – Maîtrise insuffisante"
-    c5_comment = "Aucune analyse critique ni justification athlétique observable."
-  } else {
-    const justifScore = hasJustifications ? 1.0 : 0.25
-    const limitsScore = hasLimits ? 1.0 : (rubric.requiresLimits ? 0.20 : 0.50)
-    const c5_comp = 0.40 * justifScore + 0.40 * limitsScore + 0.20 * coreRatio
-    c5_score = Math.min(14.6, Number((2.5 + c5_comp * 11.5).toFixed(1)))
-    const ratio = c5_score / 15.0
-    if (ratio < 0.50) {
-      c5_level = 1
-      c5_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-      c5_comment = "Absence d'argumentation développée : préconisations affirmées sans justification physiologique suffisante ni recul critique."
-    } else if (ratio < 0.65) {
-      c5_level = 2
-      c5_label = "Niveau 2 – Maîtrise partielle (En cours)"
-      c5_comment = "Justification présente mais unilatérale : les biais métrologiques, dérives ou contraintes écologiques méritent d'être approfondis."
-    } else if (ratio < 0.85) {
-      c5_level = 3
-      c5_label = "Niveau 3 – Maîtrise satisfaisante"
-      c5_comment = "Bonne capacité d'analyse et recul critique manifeste sur la plupart des situations étudiées."
-    } else {
-      c5_level = 4
-      c5_label = "Niveau 4 – Maîtrise excellente"
-      c5_comment = "Lucidité critique exemplaire : distinction claire entre mesure brute, estimation dérivée et décision humaine concertée."
-    }
+  // CRITÈRE 5 – ANALYSE, INTERPRÉTATION ET JUSTIFICATION (15 %)
+  const q5 = isOffTopic ? 0.15 : (0.50 * r_concept + 0.30 * r_tech + 0.20 * r_domain)
+  const c5_score = Math.min(15.0, Math.round(15.0 * (0.15 + 0.82 * q5) * 10) / 10)
+  const c5_ratio = c5_score / 15.0
+  let c5_level = 1
+  let c5_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
+  let c5_comment = "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+  if (c5_ratio >= 0.85) {
+    c5_level = 4
+    c5_label = "Niveau 4 – Maîtrise excellente"
+    c5_comment = "Lucidité critique exemplaire : distinction claire entre signaux bruts, calculs dérivés et décisions d'ajustement du staff."
+  } else if (c5_ratio >= 0.70) {
+    c5_level = 3
+    c5_label = "Niveau 3 – Maîtrise satisfaisante"
+    c5_comment = "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+  } else if (c5_ratio >= 0.52) {
+    c5_level = 2
+    c5_label = "Niveau 2 – Maîtrise partielle (En cours)"
+    c5_comment = "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
   }
-
   criteriaTable.push({
     name: "Critère 5 – Analyse, interprétation et justification",
     weightPct: 15,
@@ -1415,40 +1425,26 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     comment: c5_comment
   })
 
-  // 6. CRITÈRE 6 – QUALITÉ ET CLARTÉ DE LA PRODUCTION (5 %)
-  let c6_score: number
-  let c6_level: number
-  let c6_label: string
-  let c6_comment: string
-
-  if (isOffTopic) {
-    c6_score = 2.0
-    c6_level = 1
-    c6_label = "Niveau 1 – Maîtrise insuffisante"
-    c6_comment = "Document structuré en soi mais totalement non avenu dans le cadre de ce cours."
-  } else {
-    const c6_comp = 0.50 * lengthRatio + 0.30 * (contentWordCount >= 70 ? 1.0 : contentWordCount / 70.0) + 0.20 * genericRatio
-    c6_score = Math.min(4.9, Number((1.0 + c6_comp * 3.8).toFixed(1)))
-    const ratio = c6_score / 5.0
-    if (ratio < 0.50) {
-      c6_level = 1
-      c6_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-      c6_comment = `Présentation minimale (${contentWordCount} mots), manque de mise en forme et de structuration visuelle.`
-    } else if (ratio < 0.65) {
-      c6_level = 2
-      c6_label = "Niveau 2 – Maîtrise partielle (En cours)"
-      c6_comment = "Document lisible et compréhensible, structure générale correcte avec des axes de progression sur la clarté."
-    } else if (ratio < 0.85) {
-      c6_level = 3
-      c6_label = "Niveau 3 – Maîtrise satisfaisante"
-      c6_comment = "Bonne lisibilité globale, document clair, soigné et bien organisé."
-    } else {
-      c6_level = 4
-      c6_label = "Niveau 4 – Maîtrise excellente"
-      c6_comment = "Structure professionnelle soignée, hiérarchie visuelle irréprochable prête pour transmission au staff."
-    }
+  // CRITÈRE 6 – QUALITÉ ET CLARTÉ DE LA PRODUCTION (5 %)
+  const q6 = isOffTopic ? 0.20 : (0.45 * r_depth + 0.35 * r_concept + 0.20 * r_domain)
+  const c6_score = Math.min(5.0, Math.round(5.0 * (0.20 + 0.78 * q6) * 10) / 10)
+  const c6_ratio = c6_score / 5.0
+  let c6_level = 1
+  let c6_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
+  let c6_comment = "Document minimal, manque de lisibilité et de structuration visuelle."
+  if (c6_ratio >= 0.85) {
+    c6_level = 4
+    c6_label = "Niveau 4 – Maîtrise excellente"
+    c6_comment = "Structure professionnelle soignée, hiérarchie visuelle irréprochable prête pour transmission au staff."
+  } else if (c6_ratio >= 0.70) {
+    c6_level = 3
+    c6_label = "Niveau 3 – Maîtrise satisfaisante"
+    c6_comment = "Bonne lisibilité globale, document clair, bien organisé et exploitable."
+  } else if (c6_ratio >= 0.52) {
+    c6_level = 2
+    c6_label = "Niveau 2 – Maîtrise partielle (En cours)"
+    c6_comment = "Document lisible et compréhensible, structure générale correcte."
   }
-
   criteriaTable.push({
     name: "Critère 6 – Qualité et clarté de la production",
     weightPct: 5,
@@ -1459,8 +1455,12 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     comment: c6_comment
   })
 
-  const totalPoints100 = criteriaTable.reduce((acc, c) => acc + c.score, 0)
-  const suggestedScore = Number(((totalPoints100 / 100) * 20).toFixed(1))
+  const totalPoints100 = Math.round(criteriaTable.reduce((acc, c) => acc + c.score, 0) * 10) / 10
+  const suggestedScore = Math.round((totalPoints100 / 5) * 10) / 10
+
+  // Construction dynamique des points forts et axes d'amélioration contextualisés
+  const matchedLabels = matchedClusters.map(c => c.label)
+  const missingLabels = missingClusters.map(c => c.label)
 
   let summary = ''
   let strengths: string[] = []
@@ -1468,87 +1468,84 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   let nextSteps: string[] = []
 
   if (isOffTopic) {
-    summary = `⚠️ ALERTE HORS-SUJET : Le document déposé ("${file?.originalFileName || 'fichier'}") ne correspond pas aux objectifs de ${rubric.title}. Aucun concept de préparation physique, de mesure ou de données sportives n'a pu être validé. La note formative attribuée (${suggestedScore}/20) reflète l'absence de livrable conforme aux consignes de terrain.`
+    summary = `⚠️ ALERTE HORS-SUJET : Le document remis ne correspond pas aux attendus de ${rubric.title}. Aucun concept spécifique n'a pu être validé.`
     strengths = [
-      "Le fichier a été correctement transmis via la plateforme (aspect technique du dépôt validé)."
+      "Le fichier a été correctement transmis via la plateforme."
     ]
     improvements = [
-      `Vérifier impérativement le sujet de l'exercice avant le dépôt : le travail doit porter sur ${rubric.title}.`,
+      `Vérifier le sujet de l'exercice : ${rubric.title}.`,
       `Produire le livrable attendu : ${rubric.expectedDeliverable}`,
-      "Consulter les consignes officielles et le document modèle sur la plateforme avant de déposer à nouveau."
+      "Consulter les consignes officielles avant un nouveau dépôt."
     ]
     nextSteps = [
-      "Télécharger le modèle de travail officiel (.docx ou Google Docs).",
-      "Compléter les cas d'application du cours en mobilisant les notions du syllabus.",
-      "Déposer à nouveau le fichier complété pour une nouvelle analyse formative."
+      "Consulter la fiche d'exercice sur la plateforme.",
+      "Télécharger le document modèle et compléter votre analyse."
     ]
-  } else if (suggestedScore < 10) {
-    summary = `Travail amorcé pour ${rubric.title} (note formative : ${suggestedScore}/20). Le travail déposé aborde le sujet mais reste trop succinct (${contentWordCount} mots) pour valider l'ensemble des compétences professionnelles visées.`
+  } else if (suggestedScore >= 16.0) {
+    summary = `🌟 Devoir remarquable et d'une grande rigueur professionnelle pour ${rubric.title} (${suggestedScore}/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.`
     strengths = [
-      `${matchedSituations.length} situation(s) ou thématique(s) sportive(s) identifiée(s).`,
-      `Présence de ${matchedCore.length} notion(s) technique(s) liée(s) aux données sportives.`,
-      "Volonté d'aborder les outils informatiques de préparation physique."
+      `Validation de ${matchedClusters.length}/${totalClusters} composantes clés : ${matchedLabels.slice(0, 3).join(', ')}${matchedLabels.length > 3 ? ' et autres' : ''}.`,
+      "Rigueur dans la sélection des outils et l'argumentation physiologique.",
+      "Livrable propre et directement exploitable par le staff technique."
+    ]
+    improvements = missingLabels.length > 0 ? [
+      `Affiner encore la précision sur : ${missingLabels.slice(0, 2).join(', ')}.`,
+      "Consolider le croisement longitudinal avec les autres indicateurs de charge."
+    ] : [
+      "Poursuivre cette même rigueur méthodologique dans la mission finale intégratrice.",
+      "Enrichir avec des retours d'expérience vécus de club."
+    ]
+    nextSteps = [
+      "Intégrer ces protocoles dans votre boîte à outils décisionnelle personnelle.",
+      "Partager cette méthodologie avec le staff technique en situation réelle."
+    ]
+  } else if (suggestedScore >= 13.0) {
+    summary = `✅ Travail satisfaisant et opérationnel pour ${rubric.title} (${suggestedScore}/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.`
+    strengths = [
+      `Bonne couverture des attendus (${matchedClusters.length}/${totalClusters} composantes identifiées) : ${matchedLabels.slice(0, 3).join(', ')}.`,
+      "Choix technologiques adaptés aux contraintes des athlètes.",
+      "Document lisible et cohérent."
+    ]
+    improvements = missingLabels.length > 0 ? [
+      `Compléter les composantes suivantes : ${missingLabels.slice(0, 3).join(', ')}.`,
+      "Expliciter davantage les limites métrologiques et les dérives de mesure."
+    ] : [
+      "Affiner la distinction entre mesure directe et indice dérivé d'algorithme.",
+      "Préciser les fréquences d'échantillonnage (Hz) et protocoles d'étalonnage."
+    ]
+    nextSteps = [
+      "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
+      "Consolider le reporting vers le tableau de bord de charge."
+    ]
+  } else if (suggestedScore >= 10.0) {
+    summary = `⏳ Travail en cours d'acquisition pour ${rubric.title} (${suggestedScore}/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.`
+    strengths = [
+      `${matchedClusters.length}/${totalClusters} composante(s) traitée(s) : ${matchedLabels.slice(0, 2).join(', ')}.`,
+      "Compréhension générale de la problématique athlétique abordée."
     ]
     improvements = [
-      `Compléter l'ensemble des ${rubric.keySituations.length} situations professionnelles demandées dans la consigne.`,
-      "Développer systématiquement une justification physiologique ou biomécanique pour chaque choix d'outil.",
-      "Expliciter les limites de mesure et les contraintes de terrain spécifiques."
+      missingLabels.length > 0 ? `Traiter impérativement : ${missingLabels.slice(0, 3).join(', ')}.` : "Développer l'argumentation scientifique.",
+      "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
+      "Préciser les protocoles de passation et les conditions de validité des mesures."
     ]
     nextSteps = [
-      "Relire attentivement la consigne détaillée de l'exercice sur la page du cours.",
-      "Consulter le module théorique correspondant sur les capteurs et logiciels sportifs.",
-      "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
-    ]
-  } else if (suggestedScore < 13.0) {
-    summary = `Travail en cours d'acquisition pour ${rubric.title} (note formative : ${suggestedScore}/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique sur les protocoles de mesure méritent d'être approfondis.`
-    strengths = [
-      `Sélection globalement cohérente des capteurs/logiciels sur ${matchedSituations.length} situation(s).`,
-      "Bonne contextualisation des exigences physiques et athlétiques des disciplines abordées.",
-      "Structure de document lisible."
-    ]
-    improvements = [
-      "Approfondir la distinction essentielle entre mesure directe brute et variable calculée par algorithme.",
-      "Préciser les fréquences d'échantillonnage (Hz) et les protocoles de placement indispensables à la fiabilité.",
-      "Développer les biais de mesure (dérive GPS, artefacts de mouvement, latence cardiaque)."
-    ]
-    nextSteps = [
-      "Intégrer une section ou un paragraphe explicitant les limites opérationnelles de chaque outil.",
-      "Structurer vos recommandations sous forme de fiches protocolaires directement exploitables par le staff.",
-      "Prendre en compte les consignes de calibration avant test de terrain."
-    ]
-  } else if (suggestedScore < 16.0) {
-    summary = `Travail satisfaisant et opérationnel pour ${rubric.title} (note formative : ${suggestedScore}/20). La démarche professionnelle est maîtrisée, le vocabulaire scientifique est pertinent et les choix technologiques répondent aux besoins du terrain.`
-    strengths = [
-      `Rigueur dans la sélection des outils sur ${matchedSituations.length} cas professionnels.`,
-      `Maîtrise confirmée du vocabulaire technique et des concepts clés (${matchedCore.length} concepts mobilisés).`,
-      "Prise en compte pertinente des contraintes pratiques et logistiques de l'entraînement.",
-      "Clarté d'expression et mise en page professionnelle."
-    ]
-    improvements = [
-      "Affiner la précision sur certains protocoles de calibration et conditions écologiques de passation.",
-      "Nuancer davantage l'interprétation des indices de fatigue dérivés d'accéléromètres ou GPS (éviter toute approche trop déterministe).",
-      "Approfondir le croisement entre charge externe mécanique et charge interne physiologique."
-    ]
-    nextSteps = [
-      "Consolider le transfert de ces choix vers le tableau de bord global de suivi longitudinal.",
-      "Formuler des préconisations d'ajustement encore plus opérationnelles pour l'entraîneur principal."
+      "Relire attentivement les consignes détaillées de l'exercice.",
+      "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
     ]
   } else {
-    summary = `Devoir remarquable et d'une grande rigueur professionnelle pour ${rubric.title} (note formative : ${suggestedScore}/20). L'analyse critique est d'un excellent niveau académique et opérationnel, digne d'un préparateur physique de haut niveau.`
+    summary = `⚠️ Travail amorcé pour ${rubric.title} (${suggestedScore}/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.`
     strengths = [
-      `Analyse exhaustive et contextualisée des ${matchedSituations.length} situations professionnelles demandées.`,
-      `Richesse conceptuelle exemplaire (${matchedCore.length} notions techniques mobilisées avec exactitude).`,
-      "Distinction rigoureuse entre signaux bruts, calculs algorithmiques et interprétation humaine.",
-      "Lucidité critique remarquable sur la validité, la fidélité et les limites de chaque instrument.",
-      "Présentation et structuration d'une clarté professionnelle irréprochable."
+      matchedClusters.length > 0 ? `Début de réflexion amorcé sur : ${matchedLabels.slice(0, 2).join(', ')}.` : "Dépôt effectif enregistré.",
+      "Volonté d'aborder les outils numériques de préparation physique."
     ]
     improvements = [
-      "Poursuivre cette même rigueur méthodologique lors de l'intégration dans le projet intégrateur final.",
-      "Enrichir éventuellement avec des retours d'expérience vécus ou des références bibliographiques récentes."
+      `Traiter l'ensemble des ${totalClusters} composantes requises : ${missingLabels.slice(0, 3).join(', ')}.`,
+      "Étoffer le contenu rédactionnel et les justifications physiologiques.",
+      "Consulter les ressources et documents modèles sur la plateforme."
     ]
     nextSteps = [
-      "Transférer cette démarche d'arbitrage dans votre boîte à outils décisionnelle personnelle.",
-      "Partager cette méthodologie d'analyse avec le staff technique en situation réelle de club."
+      "Consulter le module théorique correspondant sur la plateforme.",
+      "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
     ]
   }
 
@@ -1564,7 +1561,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     nextSteps,
     detailedFeedback: summary,
     correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-    modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères)'
+    modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)'
   }
 }
 
@@ -1680,9 +1677,9 @@ export const userStore = {
       }
     })
 
-    // Recalcul objectif automatique des devoirs évalués avec l'ancienne note arbitraire de 17.6
+    // Recalcul objectif automatique et précis de tous les devoirs avec la grille équilibrée
     state.submittedFiles.forEach(f => {
-      if (!f.aiCorrection || f.aiCorrection.suggestedScore === 17.6 || !f.aiCorrection.modelUsed?.includes('Grille 6 Critères')) {
+      if (!f.aiCorrection || !f.aiCorrection.modelUsed?.includes('Grille 6 Critères Équilibrée')) {
         f.aiCorrection = generateCriteriaBasedAiCorrection(f, f.extractedText || '', '')
         filesChanged = true
       }
