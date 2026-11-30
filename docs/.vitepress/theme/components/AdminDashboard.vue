@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { withBase } from 'vitepress'
 import { INITIAL_REAL_FILES } from '../stores/prepaStudentSubmissionsData'
-import { userStore, OFFICIAL_EVALUATION_ITEMS, formatDeadlineDisplay, getAlarmLevelInfo, parseDeadline, isQuizMatch } from '../stores/userStore'
+import { userStore, OFFICIAL_EVALUATION_ITEMS, formatDeadlineDisplay, getAlarmLevelInfo, parseDeadline, isQuizMatch, getFileFromIndexedDb } from '../stores/userStore'
 import { DEFAULT_CLOUD_URL, cloudSync } from '../stores/cloudSync'
 
 const enteredPin = ref('')
@@ -232,7 +232,8 @@ const cloudSyncTimeText = computed(() => {
 
 // DOSSIER COMPLET ÉTUDIANT (MODAL PLEIN ÉCRAN)
 const selectedDossierEmail = ref('')
-const activeDocPreview = ref(null) // { fileId, fileName, type: 'pdf'|'docx'|'other', dataUrl, htmlContent, loading, error }
+const activeDocPreview = ref(null) // { fileId, fileName, type: 'pdf'|'docx'|'xlsx'|'other', dataUrl, htmlContent, loading, error }
+const isDocFullscreen = ref(false)
 const dossierFilter = ref('all') // 'all' | 'quiz' | 'exercises' | 'submitted_only'
 const expandedTexts = ref({})
 const saveGridStatus = ref('')
@@ -364,6 +365,17 @@ function closeDocPreview() {
     try { URL.revokeObjectURL(activeDocPreview.value.blobUrl) } catch (e) {}
   }
   activeDocPreview.value = null
+  isDocFullscreen.value = false
+}
+
+async function openDocumentFullscreen(file) {
+  if (!file) return
+  if (!activeDocPreview.value || activeDocPreview.value.fileId !== file.id) {
+    await toggleDocumentPreview(file)
+  }
+  if (activeDocPreview.value) {
+    isDocFullscreen.value = true
+  }
 }
 
 function getAdminDocumentPublicUrl(file) {
@@ -428,8 +440,14 @@ function closeStudentDossier() {
 }
 
 function handleDossierKeyDown(e) {
-  if (e.key === 'Escape' && selectedDossierEmail.value) {
-    closeStudentDossier()
+  if (e.key === 'Escape') {
+    if (isDocFullscreen.value) {
+      isDocFullscreen.value = false
+      return
+    }
+    if (selectedDossierEmail.value) {
+      closeStudentDossier()
+    }
   }
 }
 
@@ -477,10 +495,20 @@ async function toggleDocumentPreview(file) {
   }
   closeDocPreview()
 
-  // 1. Récupération des données du fichier (cache ou référentiel certifié)
+  // 1. Récupération des données du fichier (mémoire, IndexedDB ou référentiel certifié)
   let fileDataUrl = file.dataUrl || ''
   let fileExtractedText = file.extractedText || ''
   let fileUrl = getAdminDocumentPublicUrl(file)
+
+  if (!fileDataUrl && file.id) {
+    try {
+      const idbRecord = await getFileFromIndexedDb(file.id)
+      if (idbRecord) {
+        if (idbRecord.dataUrl) fileDataUrl = idbRecord.dataUrl
+        if (!fileExtractedText && idbRecord.extractedText) fileExtractedText = idbRecord.extractedText
+      }
+    } catch {}
+  }
 
   const realMatch = INITIAL_REAL_FILES.find((rf) => 
     rf.id === file.id || 
@@ -518,19 +546,20 @@ async function toggleDocumentPreview(file) {
 
   activeDocPreview.value = {
     fileId: file.id,
+    fileRef: file,
     fileName,
     type: isPdf ? 'pdf' : (isDocx ? 'docx' : (isXlsx ? 'xlsx' : 'other')),
     fileUrl,
     dataUrl: fileDataUrl,
     blobUrl,
     extractedText: fileExtractedText,
-    viewMode: isPdf ? 'pdf' : (isDocx && (fileDataUrl || fileUrl) ? 'docx' : 'text'),
+    viewMode: isPdf ? 'pdf' : ((isDocx || isXlsx) && (fileDataUrl || fileUrl) ? (isDocx ? 'docx' : 'xlsx') : 'text'),
     htmlContent: '',
-    loading: isDocx && (fileDataUrl || fileUrl),
+    loading: (isDocx || isXlsx) && !!(fileDataUrl || fileUrl),
     error: ''
   }
 
-  if (isDocx) {
+  if (isDocx || isXlsx) {
     try {
       let arrayBuffer = null
       if (fileUrl) {
@@ -540,7 +569,7 @@ async function toggleDocumentPreview(file) {
             arrayBuffer = await resp.arrayBuffer()
           }
         } catch (fetchErr) {
-          console.warn('Fetch Word direct échoué, essai fallback:', fetchErr)
+          console.warn('Fetch direct échoué, essai fallback:', fetchErr)
         }
       }
 
@@ -555,11 +584,22 @@ async function toggleDocumentPreview(file) {
         arrayBuffer = bytes.buffer
       }
 
-      if (arrayBuffer) {
+      if (arrayBuffer && isDocx) {
         const mammothModule = await import('mammoth/mammoth.browser.js')
         const mammoth = mammothModule.default || mammothModule
         const res = await mammoth.convertToHtml({ arrayBuffer })
         activeDocPreview.value.htmlContent = userStore.sanitizeDocxHtml(res.value || '')
+        activeDocPreview.value.loading = false
+      } else if (arrayBuffer && isXlsx) {
+        const XLSX = await import('xlsx')
+        const wb = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' })
+        let sheetsHtml = ''
+        wb.SheetNames.forEach((sheetName) => {
+          const ws = wb.Sheets[sheetName]
+          const tblHtml = XLSX.utils.sheet_to_html(ws, { editable: false })
+          sheetsHtml += `<h3 style="margin: 1rem 0 0.5rem; color: #0284c7;">📊 Feuille : ${sheetName}</h3>` + tblHtml
+        })
+        activeDocPreview.value.htmlContent = userStore.sanitizeDocxHtml(sheetsHtml)
         activeDocPreview.value.loading = false
       } else {
         if (fileExtractedText) {
@@ -571,11 +611,11 @@ async function toggleDocumentPreview(file) {
         }
       }
     } catch (e) {
-      console.warn('Erreur conversion Word:', e)
+      console.warn('Erreur conversion document:', e)
       if (fileExtractedText) {
         activeDocPreview.value.viewMode = 'text'
       } else {
-        activeDocPreview.value.error = "Impossible de convertir ce document Word en aperçu web. Veuillez le télécharger pour le lire dans Microsoft Word."
+        activeDocPreview.value.error = "Impossible de convertir ce document en aperçu web. Veuillez le télécharger."
       }
       activeDocPreview.value.loading = false
     }
@@ -1417,10 +1457,18 @@ function handleForceRestoreCertifiedData() {
                               v-if="activeDocPreview.extractedText" 
                               class="idv-mode-btn"
                               :class="{ active: activeDocPreview.viewMode === 'text' }"
-                              @click="activeDocPreview.viewMode = activeDocPreview.viewMode === 'text' ? (activeDocPreview.type === 'pdf' ? 'pdf' : (activeDocPreview.type === 'docx' ? 'docx' : 'text')) : 'text'"
+                              @click="activeDocPreview.viewMode = activeDocPreview.viewMode === 'text' ? (activeDocPreview.type === 'pdf' ? 'pdf' : (activeDocPreview.type === 'docx' ? 'docx' : (activeDocPreview.type === 'xlsx' ? 'xlsx' : 'text'))) : 'text'"
                               :title="activeDocPreview.viewMode === 'text' ? 'Afficher la mise en page originale' : 'Afficher le texte brut intégral'"
                             >
                               {{ activeDocPreview.viewMode === 'text' ? '📄 Page Originale' : '📝 Texte Intégral' }}
+                            </button>
+                            <button
+                              type="button"
+                              @click="isDocFullscreen = true"
+                              class="btn-idv-action"
+                              title="Agrandir le lecteur en plein écran"
+                            >
+                              ⛶ Plein écran
                             </button>
                             <a 
                               v-if="activeDocPreview.fileUrl" 
@@ -1750,6 +1798,14 @@ function handleForceRestoreCertifiedData() {
               <span v-else-if="f.aiCorrection" style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;">
                 IA : {{ f.aiCorrection.suggestedScore }}/20
               </span>
+              <button 
+                type="button" 
+                @click="openDocumentFullscreen(f)" 
+                style="padding: 4px 10px; background: #0284c7; color: #fff; border: none; border-radius: 4px; font-size: 0.8rem; font-weight: 600; cursor: pointer;"
+                title="Visualiser ce travail en plein écran"
+              >
+                📖 Lire / Plein écran
+              </button>
               <button 
                 type="button" 
                 @click="downloadFile(f)" 
@@ -2082,10 +2138,18 @@ function handleForceRestoreCertifiedData() {
                         v-if="activeDocPreview.extractedText" 
                         class="idv-mode-btn"
                         :class="{ active: activeDocPreview.viewMode === 'text' }"
-                        @click="activeDocPreview.viewMode = activeDocPreview.viewMode === 'text' ? (activeDocPreview.type === 'pdf' ? 'pdf' : (activeDocPreview.type === 'docx' ? 'docx' : 'text')) : 'text'"
+                        @click="activeDocPreview.viewMode = activeDocPreview.viewMode === 'text' ? (activeDocPreview.type === 'pdf' ? 'pdf' : (activeDocPreview.type === 'docx' ? 'docx' : (activeDocPreview.type === 'xlsx' ? 'xlsx' : 'text'))) : 'text'"
                         :title="activeDocPreview.viewMode === 'text' ? 'Afficher la mise en page originale' : 'Afficher le texte brut intégral'"
                       >
                         {{ activeDocPreview.viewMode === 'text' ? '📄 Page Originale' : '📝 Texte Intégral' }}
+                      </button>
+                      <button
+                        type="button"
+                        @click="isDocFullscreen = true"
+                        class="btn-idv-action"
+                        title="Agrandir le lecteur en plein écran"
+                      >
+                        ⛶ Plein écran
                       </button>
                       <a 
                         v-if="activeDocPreview.fileUrl" 
@@ -2139,8 +2203,8 @@ function handleForceRestoreCertifiedData() {
                     ></iframe>
                   </div>
 
-                  <!-- Aperçu Word converti en HTML via Mammoth -->
-                  <div v-else-if="activeDocPreview.type === 'docx'" class="idv-docx-box">
+                  <!-- Aperçu Word ou Excel converti en HTML -->
+                  <div v-else-if="activeDocPreview.type === 'docx' || activeDocPreview.type === 'xlsx'" class="idv-docx-box">
                     <div v-if="activeDocPreview.htmlContent" class="docx-paper-sheet" v-html="activeDocPreview.htmlContent"></div>
                     <div v-else-if="activeDocPreview.extractedText" class="docx-paper-sheet extracted-text-view">
                       <pre class="extracted-raw-text">{{ activeDocPreview.extractedText }}</pre>
@@ -2240,6 +2304,82 @@ function handleForceRestoreCertifiedData() {
                   style="width: 100%; padding: 8px 12px; border: 1px solid var(--vp-c-divider); border-radius: 6px; font-size: 0.9rem; resize: vertical;"
                 ></textarea>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL LECTEUR PLEIN ÉCRAN POUR TRAVAUX ÉTUDIANTS -->
+    <div
+      v-if="isDocFullscreen && activeDocPreview"
+      @click.self="isDocFullscreen = false"
+      style="position: fixed; inset: 0; z-index: 10000; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1rem;"
+    >
+      <div style="width: 96vw; height: 94vh; background: var(--vp-c-bg); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); border: 1px solid var(--vp-c-divider);">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: var(--vp-c-bg-soft); border-bottom: 1px solid var(--vp-c-divider); flex-wrap: wrap; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <strong style="font-size: 1rem; color: var(--vp-c-text-1);">📖 {{ activeDocPreview.fileName }}</strong>
+            <span class="idv-tag">{{ activeDocPreview.type.toUpperCase() }}</span>
+            <span v-if="activeDocPreview.dataUrl || activeDocPreview.fileUrl" style="background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">
+              📎 Fichier original
+            </span>
+            <span v-else style="background: #f3f4f6; color: #4b5563; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">
+              📝 Texte extrait
+            </span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button
+              v-if="activeDocPreview.extractedText && (activeDocPreview.htmlContent || activeDocPreview.type === 'pdf')"
+              type="button"
+              @click="activeDocPreview.viewMode = activeDocPreview.viewMode === 'text' ? (activeDocPreview.type === 'pdf' ? 'pdf' : (activeDocPreview.type === 'docx' ? 'docx' : 'xlsx')) : 'text'"
+              class="btn-idv-action"
+            >
+              {{ activeDocPreview.viewMode === 'text' ? '📄 Page Originale' : '📝 Texte Intégral' }}
+            </button>
+            <button
+              v-if="activeDocPreview.fileRef"
+              type="button"
+              @click="downloadFile(activeDocPreview.fileRef)"
+              style="padding: 6px 12px; background: #0284c7; color: #fff; border: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer;"
+            >
+              📥 Télécharger
+            </button>
+            <button
+              type="button"
+              @click="isDocFullscreen = false"
+              style="padding: 6px 14px; background: #ef4444; color: #fff; border: none; border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer;"
+            >
+              ✕ Fermer (Échap)
+            </button>
+          </div>
+        </div>
+
+        <div style="flex: 1; overflow: auto; padding: 1.5rem; background: #f1f5f9;">
+          <div v-if="activeDocPreview.loading" class="idv-loading" style="padding: 3rem; text-align: center;">
+            <span class="spinner">⏳</span> Chargement du document en cours...
+          </div>
+          <div v-else-if="activeDocPreview.error && !activeDocPreview.extractedText" class="idv-error" style="padding: 2rem; text-align: center;">
+            ⚠️ {{ activeDocPreview.error }}
+          </div>
+          <div v-else-if="activeDocPreview.viewMode === 'text' && activeDocPreview.extractedText" style="max-width: 1100px; margin: 0 auto;">
+            <div class="docx-paper-sheet extracted-text-view" style="min-height: 75vh;">
+              <pre class="extracted-raw-text" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.65;">{{ activeDocPreview.extractedText }}</pre>
+            </div>
+          </div>
+          <div v-else-if="activeDocPreview.type === 'pdf'" style="height: 100%;">
+            <iframe
+              :src="activeDocPreview.fileUrl || activeDocPreview.blobUrl || activeDocPreview.dataUrl"
+              style="width: 100%; height: 100%; min-height: 78vh; border: none; border-radius: 8px; background: #fff;"
+              title="Lecteur PDF plein écran"
+            ></iframe>
+          </div>
+          <div v-else-if="activeDocPreview.htmlContent" style="max-width: 1200px; margin: 0 auto;">
+            <div class="docx-paper-sheet" style="overflow-x: auto; min-height: 75vh;" v-html="activeDocPreview.htmlContent"></div>
+          </div>
+          <div v-else-if="activeDocPreview.extractedText" style="max-width: 1100px; margin: 0 auto;">
+            <div class="docx-paper-sheet extracted-text-view" style="min-height: 75vh;">
+              <pre class="extracted-raw-text" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.65;">{{ activeDocPreview.extractedText }}</pre>
             </div>
           </div>
         </div>
