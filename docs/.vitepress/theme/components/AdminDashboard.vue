@@ -389,6 +389,21 @@ function getAdminDocumentPublicUrl(file) {
   return ''
 }
 
+function handlePurgePlaceholders() {
+  if (confirm("Voulez-vous supprimer les entrées qui ne contiennent qu'un résumé texte (sans vrai fichier Word/Excel) ?\nLes vrais fichiers déposés seront conservés.")) {
+    const res = userStore.purgePlaceholderTextFiles()
+    importFeedback.value = `🧹 ${res.removed} entrée(s) sans fichier binaire supprimée(s).`
+    setTimeout(() => { importFeedback.value = '' }, 4000)
+  }
+}
+
+function handleDeleteFile(file) {
+  if (!file) return
+  if (confirm(`Supprimer l'entrée "${file.formattedFileName}" (${file.userName}) ?`)) {
+    userStore.deleteStudentFile(file.id)
+  }
+}
+
 function downloadFile(file) {
   if (!file) return
   userStore.downloadSubmittedFile(file)
@@ -1339,7 +1354,12 @@ function handleForceRestoreCertifiedData() {
                             {{ item.title }}
                           </strong>
                           <div v-if="item.file" class="item-file-link">
-                            📎 Document remis : <code>{{ item.file.formattedFileName }}</code>
+                            <span v-if="item.file.dataUrl || item.file.driveUrl || item.file.fileUrl">
+                              📎 Document remis : <code>{{ item.file.formattedFileName }}</code>
+                            </span>
+                            <span v-else style="color: #b45309; font-weight: 600;">
+                              ⚠️ Archive texte sans fichier réel : <code>{{ item.file.formattedFileName }}</code>
+                            </span>
                             <div class="grid-file-actions">
                               <button 
                                 type="button" 
@@ -1709,6 +1729,15 @@ function handleForceRestoreCertifiedData() {
             <h3 style="margin: 0;">Fichiers remis par les préparateurs physiques ({{ submittedFiles.length }})</h3>
             <small style="color: var(--vp-c-text-2);">Tous les fichiers déposés sur la plateforme ou importés manuellement</small>
           </div>
+          <button
+            v-if="submittedFiles.some(f => !f.dataUrl && !f.driveUrl && !f.fileUrl)"
+            type="button"
+            @click="handlePurgePlaceholders"
+            style="padding: 6px 12px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer;"
+            title="Supprimer les résumés texte qui n'ont pas de vrai fichier Word/Excel"
+          >
+            🧹 Purger les entrées sans fichier réel
+          </button>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button 
               @click="triggerFileInput" 
@@ -1812,6 +1841,14 @@ function handleForceRestoreCertifiedData() {
                 title="Télécharger ce document"
               >
                 📥 Télécharger
+              </button>
+              <button 
+                type="button" 
+                @click="handleDeleteFile(f)" 
+                style="padding: 4px 8px; background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 4px; font-size: 0.8rem; cursor: pointer;"
+                title="Supprimer cette entrée"
+              >
+                🗑️
               </button>
             </div>
           </div>

@@ -1691,9 +1691,11 @@ export const userStore = {
     state.submissions = getStorage(STORAGE_KEY_SUBMISSIONS, [])
     state.submittedFiles = getStorage(STORAGE_KEY_FILES, [])
 
-    // Fusion et initialisation automatique des devoirs et fichiers réels certifiés
+    // Fusion et initialisation automatique des devoirs et fichiers réels certifiés (sauf si purgés par l'admin)
+    const placeholdersPurged = typeof window !== 'undefined' && localStorage.getItem('hech_prepa_purged_placeholders_v1') === 'true'
     let filesChanged = false
-    INITIAL_REAL_FILES.forEach(rf => {
+    if (!placeholdersPurged) {
+      INITIAL_REAL_FILES.forEach(rf => {
       if (!rf || !rf.userEmail || !rf.exerciseId) return
       const em = rf.userEmail.trim().toLowerCase()
       if (state.deletedUsers.includes(em)) return
@@ -1726,7 +1728,8 @@ export const userStore = {
           filesChanged = true
         }
       }
-    })
+      })
+    }
 
     // Recalcul objectif automatique et précis de tous les devoirs avec la grille équilibrée
     state.submittedFiles.forEach(f => {
@@ -2848,6 +2851,37 @@ export const userStore = {
       return { success: true }
     }
     return { success: false }
+  },
+
+  purgePlaceholderTextFiles() {
+    const before = state.submittedFiles.length
+    state.submittedFiles = state.submittedFiles.filter(f =>
+      !!(f && (f.dataUrl || f.driveUrl || (f as any).fileUrl))
+    )
+    const removed = before - state.submittedFiles.length
+    setStorage(STORAGE_KEY_FILES, state.submittedFiles)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('hech_prepa_purged_placeholders_v1', 'true')
+    }
+    // Recalculer progress pour ne garder que les exercices réellement remis (fichier réel, soumission texte ou quiz)
+    const nextProgress: Record<string, string[]> = {}
+    state.submittedFiles.forEach(f => {
+      if (f && f.userEmail && f.exerciseId) {
+        const em = f.userEmail.trim().toLowerCase()
+        if (!nextProgress[em]) nextProgress[em] = []
+        if (!nextProgress[em].includes(f.exerciseId)) nextProgress[em].push(f.exerciseId)
+      }
+    })
+    state.submissions.forEach(s => {
+      if (s && s.userEmail && s.exerciseId && (s.answer || '').trim().length > 10) {
+        const em = s.userEmail.trim().toLowerCase()
+        if (!nextProgress[em]) nextProgress[em] = []
+        if (!nextProgress[em].includes(s.exerciseId)) nextProgress[em].push(s.exerciseId)
+      }
+    })
+    state.progress = nextProgress
+    setStorage(STORAGE_KEY_PROGRESS, state.progress)
+    return { success: true, removed }
   },
 
   async downloadSubmittedFile(file: SubmittedFile) {

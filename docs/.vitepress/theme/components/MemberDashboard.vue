@@ -779,8 +779,11 @@ function getWordDownloadUrl(fileBase) {
             <!-- FICHIER DÉJÀ DÉPOSÉ -->
             <div v-if="getFileForExercise(ex.id)" style="margin-bottom: 1rem; padding: 10px 14px; background: var(--vp-c-bg); border-radius: 8px; border: 1px solid var(--vp-c-divider); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
               <div>
-                <div style="font-weight: 700; color: var(--vp-c-brand-1);">
+                <div v-if="getFileForExercise(ex.id).dataUrl || getFileForExercise(ex.id).driveUrl || getFileForExercise(ex.id).fileUrl" style="font-weight: 700; color: var(--vp-c-brand-1);">
                   ✓ Fichier remis : {{ getFileForExercise(ex.id).formattedFileName }}
+                </div>
+                <div v-else style="font-weight: 700; color: #b45309;">
+                  ⚠️ Aucun fichier binaire déposé ({{ getFileForExercise(ex.id).formattedFileName }} — archive texte uniquement)
                 </div>
                 <small style="color: var(--vp-c-text-2);">
                   Déposé le {{ getFileForExercise(ex.id).submittedAt }} • {{ Math.round(getFileForExercise(ex.id).fileSize / 1024) }} Ko

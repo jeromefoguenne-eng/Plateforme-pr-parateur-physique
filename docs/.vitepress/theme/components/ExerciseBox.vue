@@ -152,7 +152,8 @@ function getCompanionUrl(fileBase) {
         <span v-else class="bds-date-empty">⚪ Non fixée par l'enseignant (dépôt libre)</span>
       </div>
       <div class="bds-right">
-        <span v-if="attachedFile" class="bds-badge-ok">✓ Document remis ({{ attachedFile.formattedFileName }})</span>
+        <span v-if="attachedFile && (attachedFile.dataUrl || attachedFile.driveUrl || attachedFile.fileUrl)" class="bds-badge-ok">✓ Document remis ({{ attachedFile.formattedFileName }})</span>
+        <span v-else-if="attachedFile" class="bds-badge-pending">⚠️ Archive texte uniquement (redéposez votre fichier Word/Excel dans l'Espace Membre)</span>
         <span v-else-if="lateAlert" class="bds-badge-late" :style="{ backgroundColor: lateAlert.alarmInfo.color }">
           {{ lateAlert.alarmInfo.icon }} {{ lateAlert.alarmInfo.label }} (+{{ lateAlert.daysLate }}j)
         </span>
