@@ -182,7 +182,7 @@ function initSheetTabs(ss) {
 function setupSheetHeader(sheet, sheetName) {
   var headers = [];
   if (sheetName === "Étudiants") {
-    headers = ["ID", "Prénom", "Nom", "Email", "Rôle", "Date Inscription", "Mot de passe hash/flag", "Code Récupération", "Mot de passe clair"];
+    headers = ["ID", "Prénom", "Nom", "Email", "Rôle", "Date Inscription", "Mot de passe hash/flag", "Code Récupération", "Mot de passe hash (SHA-256)"];
   } else if (sheetName === "Soumissions") {
     headers = ["ID", "Email Étudiant", "Nom Étudiant", "Exercice ID", "Titre Exercice", "Réponse / Document", "Date de remise"];
   } else if (sheetName === "Quiz") {
@@ -209,6 +209,25 @@ function setupSheetHeader(sheet, sheetName) {
 // RECHERCHE & GESTION DES ÉTUDIANTS
 // -------------------------------------------------------------------------
 
+function sha256HexGas(str) {
+  if (!str) return '';
+  var raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str, Utilities.Charset.UTF_8);
+  var hex = '';
+  for (var i = 0; i < raw.length; i++) {
+    var b = raw[i];
+    if (b < 0) b += 256;
+    var s = b.toString(16);
+    if (s.length === 1) s = '0' + s;
+    hex += s;
+  }
+  return hex;
+}
+
+function normalizeEmailForMatchGas(email) {
+  return (email || '').toString().trim().toLowerCase()
+    .replace('@hech.be', '@student.hech.be');
+}
+
 function getStudentByEmail(email) {
   if (!email) return null;
   var ss = getOrCreateSpreadsheet();
@@ -218,10 +237,20 @@ function getStudentByEmail(email) {
   var data = sheet.getDataRange().getValues();
   if (data.length <= 1) return null;
 
+  var target = email.toString().trim().toLowerCase();
+  var targetNorm = normalizeEmailForMatchGas(target);
+
   for (var i = 1; i < data.length; i++) {
     var row = data[i];
     var rowEmail = (row[3] || '').toString().trim().toLowerCase();
-    if (rowEmail === email.toLowerCase()) {
+    var rowNorm = normalizeEmailForMatchGas(rowEmail);
+    var firstLast = ((row[1] || '') + '.' + (row[2] || '')).toString().trim().toLowerCase();
+    var targetLocal = target.split('@')[0];
+
+    if (rowEmail === target || rowNorm === targetNorm || (firstLast && targetLocal === firstLast)) {
+      var storedSecret = (row[8] || '').toString().trim();
+      var isSha256 = /^[a-f0-9]{64}$/i.test(storedSecret);
+      var passwordHash = storedSecret ? (isSha256 ? storedSecret.toLowerCase() : sha256HexGas(storedSecret)) : '';
       return {
         id: row[0],
         firstName: row[1],
@@ -229,9 +258,8 @@ function getStudentByEmail(email) {
         email: row[3],
         role: row[4] || 'student',
         registeredAt: row[5],
-        passwordSet: row[6] === true || row[6] === 'true' || row[6] === 'YES',
-        recoveryCode: row[7] || '',
-        password: row[8] || ''
+        passwordSet: row[6] === true || row[6] === 'true' || row[6] === 'YES' || !!passwordHash,
+        passwordHash: passwordHash
       };
     }
   }
@@ -258,19 +286,26 @@ function saveOrUpdateStudent(user) {
     }
   }
 
-  var pwdFlag = (user.passwordSet === true || user.passwordSet === 'true' || !!user.password) ? 'YES' : 'NO';
+  var secretHash = '';
+  if (user.passwordHash && /^[a-f0-9]{64}$/i.test(user.passwordHash)) {
+    secretHash = user.passwordHash.toLowerCase();
+  } else if (user.password) {
+    secretHash = /^[a-f0-9]{64}$/i.test(user.password) ? user.password.toLowerCase() : sha256HexGas(user.password.toString().trim());
+  }
+
+  var pwdFlag = (user.passwordSet === true || user.passwordSet === 'true' || !!secretHash) ? 'YES' : 'NO';
 
   if (rowIndex > 0) {
     sheet.getRange(rowIndex, 2).setValue(user.firstName || '');
     sheet.getRange(rowIndex, 3).setValue(user.lastName || '');
-    if (user.passwordSet !== undefined || user.password) {
+    if (user.passwordSet !== undefined || secretHash) {
       sheet.getRange(rowIndex, 7).setValue(pwdFlag);
     }
     if (user.recoveryCode) {
       sheet.getRange(rowIndex, 8).setValue(user.recoveryCode);
     }
-    if (user.password) {
-      sheet.getRange(rowIndex, 9).setValue(user.password);
+    if (secretHash) {
+      sheet.getRange(rowIndex, 9).setValue(secretHash);
     }
     return user;
   } else {
@@ -284,7 +319,7 @@ function saveOrUpdateStudent(user) {
       user.registeredAt || new Date().toISOString(),
       pwdFlag,
       user.recoveryCode || '',
-      user.password || ''
+      secretHash
     ]);
     return user;
   }
@@ -619,9 +654,7 @@ function getFullDataFromSheet() {
           email: r[3],
           role: r[4] || 'student',
           registeredAt: r[5],
-          passwordSet: r[6] === true || r[6] === 'true' || r[6] === 'YES',
-          recoveryCode: r[7] || '',
-          password: r[8] || ''
+          passwordSet: r[6] === true || r[6] === 'true' || r[6] === 'YES'
         });
       }
     }
@@ -802,8 +835,9 @@ function mergeAndSyncAll(incomingState) {
   }
 
   // 6. Fusionner les métadonnées de fichiers entrants
-  if (Array.isArray(incomingState.submittedFiles)) {
-    incomingState.submittedFiles.forEach(function(f) {
+  var incomingFiles = Array.isArray(incomingState.files) ? incomingState.files : incomingState.submittedFiles;
+  if (Array.isArray(incomingFiles)) {
+    incomingFiles.forEach(function(f) {
       if (f && f.userEmail && (f.formattedFileName || f.originalFileName)) {
         saveFileMetadataToSheet(f);
       }

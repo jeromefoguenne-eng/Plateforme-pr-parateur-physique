@@ -13,7 +13,7 @@ export const INITIAL_REAL_USERS: User[] = [
     "role": "student",
     "registeredAt": "2026-09-15 09:00",
     "status": "active",
-    "password": "etudiant2026",
+    "passwordHash": "0a9b858a7ceba0d0c4a7c44de830fa72d6cc9b6ef8f582aa18d6baf2c5dc5a24",
     "passwordSet": true,
     "aliases": [
       "legentil.maxim@student.hech.be",
@@ -29,7 +29,7 @@ export const INITIAL_REAL_USERS: User[] = [
     "role": "student",
     "registeredAt": "2026-09-15 09:00",
     "status": "active",
-    "password": "etudiant2026",
+    "passwordHash": "0a9b858a7ceba0d0c4a7c44de830fa72d6cc9b6ef8f582aa18d6baf2c5dc5a24",
     "passwordSet": true,
     "aliases": [
       "lemaire.emma@student.hech.be",
@@ -45,7 +45,7 @@ export const INITIAL_REAL_USERS: User[] = [
     "role": "student",
     "registeredAt": "2026-09-15 09:00",
     "status": "active",
-    "password": "etudiant2026",
+    "passwordHash": "0a9b858a7ceba0d0c4a7c44de830fa72d6cc9b6ef8f582aa18d6baf2c5dc5a24",
     "passwordSet": true,
     "aliases": [
       "daltin.antoine@student.hech.be",
@@ -61,7 +61,7 @@ export const INITIAL_REAL_USERS: User[] = [
     "role": "student",
     "registeredAt": "2026-09-15 09:00",
     "status": "active",
-    "password": "etudiant2026",
+    "passwordHash": "0a9b858a7ceba0d0c4a7c44de830fa72d6cc9b6ef8f582aa18d6baf2c5dc5a24",
     "passwordSet": true,
     "aliases": [
       "manno.matteo@student.hech.be",
@@ -77,7 +77,7 @@ export const INITIAL_REAL_USERS: User[] = [
     "role": "student",
     "registeredAt": "2026-09-15 09:00",
     "status": "active",
-    "password": "etudiant2026",
+    "passwordHash": "0a9b858a7ceba0d0c4a7c44de830fa72d6cc9b6ef8f582aa18d6baf2c5dc5a24",
     "passwordSet": true,
     "aliases": [
       "capitaine.achile@student.hech.be",
@@ -95,7 +95,7 @@ export const INITIAL_REAL_USERS: User[] = [
     "role": "student",
     "registeredAt": "2026-11-09 09:00",
     "status": "active",
-    "password": "etudiant2026",
+    "passwordHash": "0a9b858a7ceba0d0c4a7c44de830fa72d6cc9b6ef8f582aa18d6baf2c5dc5a24",
     "passwordSet": true,
     "aliases": [
       "laurent.melissa@student.hech.be",

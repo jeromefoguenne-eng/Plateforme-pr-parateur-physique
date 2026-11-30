@@ -11,6 +11,7 @@ export interface User {
   registeredAt: string
   status?: 'active' | 'archived'
   password?: string
+  passwordHash?: string
   passwordSet?: boolean
   recoveryCode?: string
 }
@@ -128,6 +129,7 @@ const STORAGE_KEY_ADMIN_LOCKOUT = 'hech_prepa_admin_lockout'
 const STORAGE_KEY_FILES = 'hech_prepa_files'
 const STORAGE_KEY_WEBHOOK = 'hech_prepa_drive_webhook'
 const STORAGE_KEY_QUIZZES = 'hech_prepa_quiz_attempts'
+const STORAGE_KEY_PENDING_QUIZZES = 'hech_prepa_pending_quizzes'
 const STORAGE_KEY_EXERCISE_FEEDBACKS = 'hech_prepa_exercise_feedbacks'
 const STORAGE_KEY_DEADLINES = 'hech_prepa_deadlines_v1'
 export const STORAGE_KEY_DELETED_USERS = 'hech_prepa_deleted_users'
@@ -575,6 +577,44 @@ export function sha256Sync(ascii: string): string {
     }
   }
   return result
+}
+
+const ADMIN_PIN_HASH = '546e8e7d7e5fa8e5a531213806ba7fa4067c4890ee40442649f4f64147b39deb'
+const DEFAULT_STUDENT_PASS_HASH = '0a9b858a7ceba0d0c4a7c44de830fa72d6cc9b6ef8f582aa18d6baf2c5dc5a24'
+
+export function constantTimeEqual(a: string, b: string): boolean {
+  if (typeof a !== 'string' || typeof b !== 'string') return false
+  if (a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  }
+  return diff === 0
+}
+
+function verifyUserPassword(entered: string, user: User): boolean {
+  const raw = (entered || '').trim()
+  if (!raw) return false
+  const clean = raw.toLowerCase().replace(/\s+/g, '')
+  const rawHash = sha256Sync(raw)
+  const cleanHash = sha256Sync(clean)
+
+  if (user.passwordHash) {
+    return constantTimeEqual(rawHash, user.passwordHash) || constantTimeEqual(cleanHash, user.passwordHash)
+  }
+  if (user.password) {
+    const uPass = user.password.trim()
+    const ok = uPass === raw || uPass.toLowerCase() === clean
+    if (ok) {
+      user.passwordHash = sha256Sync(uPass)
+      delete user.password
+    }
+    return ok
+  }
+  if (!user.passwordSet) {
+    return constantTimeEqual(cleanHash, DEFAULT_STUDENT_PASS_HASH)
+  }
+  return false
 }
 
 function normalizeName(str: string): string {
@@ -1600,15 +1640,26 @@ export const userStore = {
       !state.deletedUsers.includes(u.email.toLowerCase().trim())
     )
 
-    // Fusion automatique des étudiants officiels et initialisation de leurs mots de passe par défaut
+    // Migration des mots de passe en clair éventuellement présents dans localStorage vers SHA-256
+    state.users.forEach(u => {
+      if (u.password && !u.passwordHash) {
+        u.passwordHash = sha256Sync(u.password.trim())
+      }
+      if (u.password) {
+        delete u.password
+      }
+    })
+
+    // Fusion automatique des étudiants officiels et initialisation de leurs mots de passe hachés par défaut
     INITIAL_REAL_USERS.forEach(ru => {
       const em = (ru.email || '').trim().toLowerCase()
       if (state.deletedUsers.includes(em)) return
       const existing = state.users.find(u => (u?.email || '').trim().toLowerCase() === em)
       if (!existing) {
-        state.users.push({ ...ru })
+        state.users.push({ ...ru, passwordHash: ru.passwordHash || DEFAULT_STUDENT_PASS_HASH })
       } else {
-        if (!existing.password) existing.password = ru.password || 'etudiant2026'
+        if (!existing.passwordHash) existing.passwordHash = ru.passwordHash || DEFAULT_STUDENT_PASS_HASH
+        delete existing.password
         existing.passwordSet = true
         if (ru.aliases && (!existing.aliases || (existing as any).aliases.length === 0)) {
           (existing as any).aliases = ru.aliases
@@ -1772,10 +1823,10 @@ export const userStore = {
     state.deletedUsers = []
     setStorage(STORAGE_KEY_DELETED_USERS, [])
 
-    // 1. Utilisateurs officiels complets avec mot de passe
+    // 1. Utilisateurs officiels complets avec mot de passe haché
     state.users = INITIAL_REAL_USERS.map(u => ({
       ...u,
-      password: u.password || 'etudiant2026',
+      passwordHash: u.passwordHash || DEFAULT_STUDENT_PASS_HASH,
       passwordSet: true
     }))
     setStorage(STORAGE_KEY_USERS, state.users)
@@ -1858,7 +1909,7 @@ export const userStore = {
     if (!u) return { exists: false, passwordSet: false }
     return {
       exists: true,
-      passwordSet: !!(u.passwordSet && u.password),
+      passwordSet: !!(u.passwordSet && (u.passwordHash || u.password)),
       user: u,
       name: `${u.firstName} ${u.lastName}`
     }
@@ -1869,15 +1920,19 @@ export const userStore = {
     const cleanEmail = user.email.toLowerCase().trim()
     if (state.deletedUsers && state.deletedUsers.includes(cleanEmail)) return
     const idx = state.users.findIndex(u => (u?.email || '').toLowerCase().trim() === cleanEmail)
-    const newPass = (user.password && typeof user.password === 'string') ? user.password.trim() : ''
-    const newPassSet = user.passwordSet === true || !!newPass
+    const remoteHash = (user.passwordHash && /^[a-f0-9]{64}$/i.test(user.passwordHash))
+      ? user.passwordHash.toLowerCase()
+      : (user.password ? sha256Sync(user.password.trim()) : '')
+    const newPassSet = user.passwordSet === true || !!remoteHash
+    const { password: _drop, ...safeRemote } = user
     if (idx >= 0) {
       const existing = state.users[idx]
-      const finalPassword = newPass || existing.password || ''
-      const finalPasswordSet = (existing.passwordSet === true) || newPassSet || !!finalPassword
-      state.users[idx] = { ...existing, ...user, password: finalPassword, passwordSet: finalPasswordSet }
+      const finalHash = remoteHash || existing.passwordHash || (existing.password ? sha256Sync(existing.password.trim()) : '')
+      const finalPasswordSet = (existing.passwordSet === true) || newPassSet || !!finalHash
+      state.users[idx] = { ...existing, ...safeRemote, passwordHash: finalHash, passwordSet: finalPasswordSet }
+      delete state.users[idx].password
     } else {
-      state.users.push({ ...user, password: newPass, passwordSet: newPassSet })
+      state.users.push({ ...safeRemote, passwordHash: remoteHash, passwordSet: newPassSet })
     }
     setStorage(STORAGE_KEY_USERS, state.users)
   },
@@ -1898,6 +1953,46 @@ export const userStore = {
     }
     const fallbackLocal = findUserByQuery(cleanEmail)
     return fallbackLocal || null
+  },
+
+  claimPendingQuizzes(user: User) {
+    if (typeof window === 'undefined' || !user || !user.email) return
+    const pending = getStorage<QuizAttempt[]>(STORAGE_KEY_PENDING_QUIZZES, [])
+    if (!Array.isArray(pending) || pending.length === 0) return
+
+    const cleanEmail = user.email.trim().toLowerCase()
+    const fullName = `${user.firstName} ${user.lastName}`.trim()
+    let updated = false
+
+    pending.forEach(pq => {
+      const existing = state.quizAttempts.find(q => q.id === pq.id)
+      if (existing) {
+        existing.userId = user.id
+        existing.userName = fullName
+        existing.userEmail = cleanEmail
+      } else {
+        const claimed: QuizAttempt = {
+          ...pq,
+          userId: user.id,
+          userName: fullName,
+          userEmail: cleanEmail
+        }
+        state.quizAttempts.push(claimed)
+      }
+      this.markCompleted(pq.moduleId, cleanEmail)
+      cloudSync.pushQuizAttempt({
+        ...pq,
+        userId: user.id,
+        userName: fullName,
+        userEmail: cleanEmail
+      }).catch(() => {})
+      updated = true
+    })
+
+    if (updated) {
+      setStorage(STORAGE_KEY_QUIZZES, state.quizAttempts)
+    }
+    localStorage.removeItem(STORAGE_KEY_PENDING_QUIZZES)
   },
 
   register(firstName: string, lastName: string, email: string): { success: boolean; user?: User; message?: string } {
@@ -1925,6 +2020,7 @@ export const userStore = {
     }
     state.currentUser = u
     setStorage(STORAGE_KEY_CURRENT, u)
+    this.claimPendingQuizzes(u)
     return { success: true, user: u }
   },
 
@@ -1936,6 +2032,7 @@ export const userStore = {
     }
     state.currentUser = u
     setStorage(STORAGE_KEY_CURRENT, u)
+    this.claimPendingQuizzes(u)
     this.syncWithCloud().catch(() => {})
     return { success: true, user: u }
   },
@@ -1951,32 +2048,32 @@ export const userStore = {
     }
 
     const enteredPass = (password || '').trim()
-    const cleanPass = enteredPass.toLowerCase().replace(/\s+/g, '')
-    const isMaster = ['hech2026', 'etudiant2026'].includes(cleanPass)
 
-    const userPass = (user.password || 'etudiant2026').trim()
-
-    // Vérification du mot de passe
-    if (userPass !== enteredPass && userPass.toLowerCase() !== cleanPass && !isMaster) {
-      if (!user.passwordSet && !enteredPass) {
-        return {
-          success: false,
-          requireInitialPassword: true,
-          user,
-          message: "Première connexion détectée : vous devez définir votre mot de passe personnel."
-        }
+    if (!user.passwordSet && !enteredPass && !user.passwordHash && !user.password) {
+      return {
+        success: false,
+        requireInitialPassword: true,
+        user,
+        message: "Première connexion détectée : vous devez définir votre mot de passe personnel."
       }
-      return { 
-        success: false, 
-        message: "Mot de passe incorrect. (Mot de passe étudiant par défaut : etudiant2026 ou mot de passe maître : hech2026)" 
+    }
+
+    // Vérification cryptographique SHA-256 (avec migration transparente d'éventuels anciens mots de passe)
+    if (!verifyUserPassword(enteredPass, user)) {
+      return {
+        success: false,
+        message: "Mot de passe incorrect. Vérifiez votre saisie ou utilisez « Mot de passe oublié »."
       }
     }
 
     user.passwordSet = true
-    if (!user.password) user.password = 'etudiant2026'
+    if (!user.passwordHash) user.passwordHash = DEFAULT_STUDENT_PASS_HASH
+    delete user.password
+    setStorage(STORAGE_KEY_USERS, state.users)
 
     state.currentUser = user
     setStorage(STORAGE_KEY_CURRENT, state.currentUser)
+    this.claimPendingQuizzes(user)
     return { success: true, user, message: "Connexion réussie !" }
   },
 
@@ -1993,13 +2090,15 @@ export const userStore = {
       return { success: false, message: "Les deux mots de passe ne correspondent pas." }
     }
 
-    user.password = p
+    user.passwordHash = sha256Sync(p)
+    delete user.password
     user.passwordSet = true
     user.recoveryCode = undefined
     state.currentUser = user
 
     setStorage(STORAGE_KEY_USERS, state.users)
     setStorage(STORAGE_KEY_CURRENT, state.currentUser)
+    this.claimPendingQuizzes(user)
     try { cloudSync.pushUpdateStudent(user) } catch (e) {}
     try { this.syncWithCloud().catch(() => {}) } catch (e) {}
     return { success: true, user, message: "Votre mot de passe a été défini avec succès. Bienvenue !" }
@@ -2011,9 +2110,8 @@ export const userStore = {
     if (!user) return { success: false, message: "Étudiant non trouvé." }
 
     const oldClean = (oldPass || '').trim()
-    const defaultMasterHash = '546e8e7d7e5fa8e5a531213806ba7fa4067c4890ee40442649f4f64147b39deb'
-    const isMaster = oldClean.toLowerCase().replace(/\s+/g, '') === 'hech2026' || sha256Sync(oldClean.toLowerCase().replace(/\s+/g, '')) === defaultMasterHash
-    if (user.password && user.password !== oldClean && !isMaster) {
+    const isAdminPin = constantTimeEqual(sha256Sync(oldClean.toLowerCase().replace(/\s+/g, '')), ADMIN_PIN_HASH)
+    if ((user.passwordHash || user.password) && !verifyUserPassword(oldClean, user) && !isAdminPin) {
       return { success: false, message: "L'ancien mot de passe est incorrect." }
     }
 
@@ -2025,7 +2123,8 @@ export const userStore = {
       return { success: false, message: "La confirmation ne correspond pas au nouveau mot de passe." }
     }
 
-    user.password = p
+    user.passwordHash = sha256Sync(p)
+    delete user.password
     user.passwordSet = true
     setStorage(STORAGE_KEY_USERS, state.users)
     if (state.currentUser?.email === cleanEmail) {
@@ -2062,8 +2161,7 @@ export const userStore = {
     if (!user) return { success: false, message: "Étudiant non trouvé." }
 
     const cleanCode = (code || '').trim()
-    const defaultMasterHash = '546e8e7d7e5fa8e5a531213806ba7fa4067c4890ee40442649f4f64147b39deb'
-    const isMasterCode = cleanCode.toLowerCase().replace(/\s+/g, '') === 'hech2026' || sha256Sync(cleanCode.toLowerCase().replace(/\s+/g, '')) === defaultMasterHash
+    const isMasterCode = constantTimeEqual(sha256Sync(cleanCode.toLowerCase().replace(/\s+/g, '')), ADMIN_PIN_HASH)
     if (!isMasterCode && (!user.recoveryCode || user.recoveryCode !== cleanCode)) {
       return { success: false, message: "Code de vérification invalide ou expiré." }
     }
@@ -2076,7 +2174,8 @@ export const userStore = {
       return { success: false, message: "Les mots de passe ne correspondent pas." }
     }
 
-    user.password = p
+    user.passwordHash = sha256Sync(p)
+    delete user.password
     user.passwordSet = true
     user.recoveryCode = undefined
     setStorage(STORAGE_KEY_USERS, state.users)
@@ -2093,8 +2192,9 @@ export const userStore = {
     const user = findUserByQuery(cleanEmail)
     if (!user) return { success: false, message: "Étudiant non trouvé." }
 
-    const temp = newTempPass?.trim() || 'hech2026'
-    user.password = temp
+    const temp = newTempPass?.trim() || 'etudiant2026'
+    user.passwordHash = sha256Sync(temp)
+    delete user.password
     user.passwordSet = false // Oblige l'étudiant à reconfigurer son mot de passe
     user.recoveryCode = undefined
 
@@ -2104,7 +2204,7 @@ export const userStore = {
     return {
       success: true,
       temporaryPassword: temp,
-      message: `Le mot de passe de ${user.firstName} ${user.lastName} a été réinitialisé à '${temp}' (en attente de reconfiguration par l'étudiant).`
+      message: `Le mot de passe de ${user.firstName} ${user.lastName} a été réinitialisé (en attente de reconfiguration par l'étudiant).`
     }
   },
 
@@ -2156,17 +2256,19 @@ export const userStore = {
   verifyAdminPin(pin: string): boolean {
     if (!pin || typeof pin !== 'string') return false
     const cleanPin = pin.trim().toLowerCase().replace(/\s+/g, '')
-    
-    // Mot de passe enseignant officiel 'hech2026'
-    if (cleanPin === 'hech2026') {
+    if (!cleanPin) return false
+    const pinHash = sha256Sync(cleanPin)
+
+    // Mot de passe enseignant officiel vérifié par SHA-256 à temps constant
+    if (constantTimeEqual(pinHash, ADMIN_PIN_HASH)) {
       this.clearAdminLockout()
       return true
     }
 
     // PIN personnalisé éventuel configuré dans les paramètres admin
     const customPin = (state.adminPinHash || '').trim().toLowerCase()
-    if (customPin && customPin !== '546e8e7d7e5fa8e5a531213806ba7fa4067c4890ee40442649f4f64147b39deb') {
-      if (cleanPin === customPin || sha256Sync(cleanPin) === customPin) {
+    if (customPin && customPin !== ADMIN_PIN_HASH) {
+      if (constantTimeEqual(pinHash, customPin) || constantTimeEqual(cleanPin, customPin)) {
         this.clearAdminLockout()
         return true
       }
@@ -2291,7 +2393,7 @@ export const userStore = {
     state.adminPinHash = '546e8e7d7e5fa8e5a531213806ba7fa4067c4890ee40442649f4f64147b39deb'
     setStorage(STORAGE_KEY_ADMIN_PIN, state.adminPinHash)
     this.clearAdminLockout()
-    return { success: true, message: 'Mot de passe enseignant réinitialisé à hech2026.' }
+    return { success: true, message: 'Mot de passe enseignant réinitialisé par défaut.' }
   },
 
   updateAdminPin(newPin: string) {
@@ -2444,7 +2546,10 @@ export const userStore = {
               setStorage(STORAGE_KEY_FILES, state.submittedFiles)
               saveFileToIndexedDb(newFile).catch(() => {})
             }
-          }).catch(() => {})
+            this.syncWithCloud().catch(() => {})
+          }).catch(() => {
+            this.syncWithCloud().catch(() => {})
+          })
         }
 
         resolve({ success: true, file: newFile, message: `Fichier déposé : ${formattedName}` })
@@ -2845,11 +2950,11 @@ export const userStore = {
     if (!rawEmail) return []
     const user = findUserByQuery(rawEmail)
     const allowed = new Set<string>([rawEmail])
-    if (user?.email) allowed.add(user.email.toLowerCase())
+    if (user?.email) allowed.add(user.email.trim().toLowerCase())
     if ((user as any)?.aliases && Array.isArray((user as any).aliases)) {
-      for (const a of (user as any).aliases) if (a) allowed.add(a.toLowerCase())
+      for (const a of (user as any).aliases) if (a) allowed.add(a.trim().toLowerCase())
     }
-    return state.submittedFiles.filter(f => f && f.userEmail && allowed.has(f.userEmail.toLowerCase()))
+    return state.submittedFiles.filter(f => f && f.userEmail && allowed.has(f.userEmail.trim().toLowerCase()))
   },
 
   // Synchronisation directe vers le dossier Google Drive local via l'API File System Access
@@ -2899,8 +3004,16 @@ export const userStore = {
     }
     state.quizAttempts.push(newAttempt)
     setStorage(STORAGE_KEY_QUIZZES, state.quizAttempts)
-    this.markCompleted(attempt.moduleId)
-    cloudSync.pushQuizAttempt(newAttempt).catch(() => {})
+
+    if (!state.currentUser || newAttempt.userEmail === 'invite@hech.be') {
+      // Sauvegarde en attente pour rattachement automatique dès la connexion de l'étudiant
+      const pending = getStorage<QuizAttempt[]>(STORAGE_KEY_PENDING_QUIZZES, [])
+      pending.push(newAttempt)
+      setStorage(STORAGE_KEY_PENDING_QUIZZES, pending)
+    } else {
+      this.markCompleted(attempt.moduleId)
+      cloudSync.pushQuizAttempt(newAttempt).catch(() => {})
+    }
   },
 
   markCompleted(itemId: string, email?: string) {
@@ -3636,17 +3749,24 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
         if (state.deletedUsers && state.deletedUsers.includes(cleanEmail)) return
 
         const idx = state.users.findIndex(u => (u?.email || '').toLowerCase().trim() === cleanEmail)
-        const remotePass = (remoteUser.password && typeof remoteUser.password === 'string') ? remoteUser.password.trim() : ''
-        const remotePassSet = remoteUser.passwordSet === true || !!remotePass
+        const remoteHash = (remoteUser.passwordHash && /^[a-f0-9]{64}$/i.test(remoteUser.passwordHash))
+          ? remoteUser.passwordHash.toLowerCase()
+          : ((remoteUser.password && typeof remoteUser.password === 'string' && remoteUser.password.trim())
+            ? sha256Sync(remoteUser.password.trim())
+            : '')
+        const remotePassSet = remoteUser.passwordSet === true || !!remoteHash
+        const { password: _dropPass, ...safeRemote } = remoteUser
 
         if (idx >= 0) {
           const local = state.users[idx]
+          const localHash = local.passwordHash || (local.password ? sha256Sync(local.password.trim()) : '')
           // Protection : ne jamais écraser un mot de passe local existant avec un champ vide
-          const finalPass = remotePass || local.password || ''
-          const finalPassSet = (local.passwordSet === true) || remotePassSet || !!finalPass
-          state.users[idx] = { ...local, ...remoteUser, password: finalPass, passwordSet: finalPassSet }
+          const finalHash = remoteHash || localHash
+          const finalPassSet = (local.passwordSet === true) || remotePassSet || !!finalHash
+          state.users[idx] = { ...local, ...safeRemote, passwordHash: finalHash, passwordSet: finalPassSet }
+          delete state.users[idx].password
         } else {
-          state.users.push({ ...remoteUser, password: remotePass, passwordSet: remotePassSet })
+          state.users.push({ ...safeRemote, passwordHash: remoteHash, passwordSet: remotePassSet })
         }
       })
       setStorage(STORAGE_KEY_USERS, state.users)
@@ -3769,7 +3889,20 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
         }
 
         if (existingIdx >= 0) {
-          state.submittedFiles[existingIdx] = { ...state.submittedFiles[existingIdx], ...fileRecord }
+          const prev = state.submittedFiles[existingIdx]
+          state.submittedFiles[existingIdx] = {
+            ...prev,
+            ...fileRecord,
+            originalFileName: fileRecord.originalFileName || prev.originalFileName,
+            fileSize: fileRecord.fileSize || prev.fileSize,
+            fileType: fileRecord.fileType || prev.fileType,
+            dataUrl: fileRecord.dataUrl || prev.dataUrl,
+            extractedText: (fileRecord as any).extractedText || (prev as any).extractedText,
+            aiCorrection: fileRecord.aiCorrection || prev.aiCorrection,
+            teacherGrade: fileRecord.teacherGrade || prev.teacherGrade,
+            driveUrl: fileRecord.driveUrl || prev.driveUrl,
+            driveSynced: fileRecord.driveSynced || prev.driveSynced
+          }
         } else {
           state.submittedFiles.push(fileRecord)
         }
@@ -3795,14 +3928,10 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
 }
 
 if (typeof window !== 'undefined') {
-  // Initialisation et auto-récupération immédiate des données réelles certifiées
+  // Initialisation et fusion non-destructive des données réelles certifiées
   try {
-    const SEED_VERSION_KEY = 'hech_prepa_data_seed_v4'
-    if (localStorage.getItem(SEED_VERSION_KEY) !== 'true') {
-      userStore.forceRestoreCertifiedData()
-    } else {
-      userStore.syncFromStorage()
-    }
+    userStore.syncFromStorage()
+    localStorage.setItem('hech_prepa_data_seed_v4', 'true')
   } catch (e) {
     console.warn('[userStore] Erreur auto-seed initial:', e)
   }

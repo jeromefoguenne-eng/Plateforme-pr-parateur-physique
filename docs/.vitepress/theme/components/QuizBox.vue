@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { withBase } from 'vitepress'
 import { userStore, isQuizMatch } from '../stores/userStore'
+
+const currentUser = computed(() => userStore.currentUser)
 
 const props = defineProps({
   moduleId: {
@@ -491,6 +494,7 @@ const percentage = ref(0)
 
 onMounted(() => {
   userStore.syncFromStorage()
+  userStore.syncWithCloud().catch(() => {})
   totalPoints.value = currentQuestions.value.reduce((acc, q) => acc + q.points, 0)
   
   // Recharger d'éventuelles réponses précédentes de l'étudiant
@@ -595,6 +599,17 @@ function resetQuiz() {
       <span style="font-size: 0.88rem; color: var(--vp-c-text-2);">
         {{ currentQuestions.length }} questions • {{ totalPoints }} points
       </span>
+    </div>
+
+    <!-- STATUT DE CONNEXION ÉTUDIANT -->
+    <div v-if="currentUser" style="margin-bottom: 1.2rem; padding: 0.7rem 1rem; border-radius: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.88rem; color: #065f46; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+      <span>✅ Connecté(e) en tant que <strong>{{ currentUser.firstName }} {{ currentUser.lastName }}</strong> ({{ currentUser.email }}) — vos résultats seront enregistrés dans votre Espace Membre.</span>
+    </div>
+    <div v-else style="margin-bottom: 1.2rem; padding: 0.8rem 1rem; border-radius: 8px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); font-size: 0.88rem; color: #92400e; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;">
+      <span>⚠️ <strong>Non connecté(e) :</strong> connectez-vous pour synchroniser votre quiz sur votre Espace Membre et l'Espace Admin (vos réponses validées maintenant seront conservées localement et rattachées dès votre connexion).</span>
+      <a :href="withBase('/espace-membre')" style="padding: 5px 12px; background: #d97706; color: #fff; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 0.82rem;">
+        🔑 Se connecter
+      </a>
     </div>
 
     <div v-if="currentQuestions.length === 0" style="padding: 1rem; color: var(--vp-c-text-2);">

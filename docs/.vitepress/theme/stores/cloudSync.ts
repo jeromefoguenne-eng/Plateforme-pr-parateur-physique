@@ -116,7 +116,7 @@ export class CloudSync {
     return !!this.getUrl()
   }
 
-  private async postJson(payload: any, timeoutMs = 6000): Promise<any> {
+  private async postJson(payload: any, timeoutMs = 20000): Promise<any> {
     const url = this.getUrl()
     if (!url) return null
 
@@ -144,7 +144,7 @@ export class CloudSync {
     }
   }
 
-  private async getJson(params: Record<string, string>, timeoutMs = 6000): Promise<any> {
+  private async getJson(params: Record<string, string>, timeoutMs = 15000): Promise<any> {
     const baseUrl = this.getUrl()
     if (!baseUrl) return null
 
@@ -190,22 +190,33 @@ export class CloudSync {
         submittedAt: f.submittedAt,
         userName: f.userName,
         userEmail: f.userEmail,
+        exerciseId: f.exerciseId || '',
         exerciseTitle: f.exerciseTitle,
+        originalFileName: f.originalFileName || f.formattedFileName || '',
         formattedFileName: f.formattedFileName || f.fileName,
+        fileSize: f.fileSize || 0,
+        fileType: f.fileType || '',
         driveUrl: f.driveUrl || '',
         driveId: f.driveId || '',
         driveSynced: f.driveSynced || false
       }))
 
+      // Ne jamais envoyer de mots de passe en clair lors de la synchronisation globale
+      const sanitizedUsers = (localState.users || []).map((u: any) => {
+        const { password, ...rest } = u || {}
+        return rest
+      })
+
       const response = await this.postJson({
         action: 'syncAll',
         state: {
-          users: localState.users || [],
+          users: sanitizedUsers,
           submissions: localState.submissions || [],
           deadlines: localState.deadlines || {},
           quizAttempts: localState.quizAttempts || [],
           evaluations: localState.evaluations || {},
-          files: sanitizedFiles
+          files: sanitizedFiles,
+          submittedFiles: sanitizedFiles
         }
       })
 
@@ -224,6 +235,9 @@ export class CloudSync {
       if (getData && getData.status === 'success') {
         const now = Date.now()
         cloudSyncState.lastSyncTime = now
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(STORAGE_KEY_LAST_SYNC, String(now))
+        }
         cloudSyncState.isSyncing = false
         return { success: true, data: getData.data }
       }
@@ -245,14 +259,14 @@ export class CloudSync {
 
     try {
       const cleanEmail = email.trim().toLowerCase()
-      // Tenter d'abord par GET avec un court timeout de 3.5s
-      const res = await this.getJson({ action: 'getStudent', email: cleanEmail }, 3500)
+      // Tenter d'abord par GET avec un timeout de 10s (cold start GAS)
+      const res = await this.getJson({ action: 'getStudent', email: cleanEmail }, 10000)
       if (res && res.status === 'success' && res.user) {
         return res.user
       }
 
-      // Sinon tenter via POST (3.5s)
-      const postRes = await this.postJson({ action: 'getStudent', email: cleanEmail }, 3500)
+      // Sinon tenter via POST (10s)
+      const postRes = await this.postJson({ action: 'getStudent', email: cleanEmail }, 10000)
       if (postRes && postRes.status === 'success' && postRes.user) {
         return postRes.user
       }
@@ -268,7 +282,8 @@ export class CloudSync {
   async pushStudent(user: any): Promise<boolean> {
     if (!this.hasConfiguredUrl()) return false
     try {
-      await this.postJson({ action: 'registerStudent', user })
+      const { password, ...safeUser } = user || {}
+      await this.postJson({ action: 'registerStudent', user: safeUser })
       return true
     } catch (e) {
       return false
@@ -281,7 +296,8 @@ export class CloudSync {
   async pushUpdateStudent(user: any): Promise<boolean> {
     if (!this.hasConfiguredUrl()) return false
     try {
-      await this.postJson({ action: 'updateStudent', user })
+      const { password, ...safeUser } = user || {}
+      await this.postJson({ action: 'updateStudent', user: safeUser })
       return true
     } catch (e) {
       return false
@@ -395,7 +411,7 @@ export class CloudSync {
     }
     try {
       // 1. Tenter avec l'action ping
-      const pingRes = await this.getJson({ action: 'ping' }, 5000)
+      const pingRes = await this.getJson({ action: 'ping' }, 10000)
       if (pingRes && (pingRes.status === 'ok' || pingRes.status === 'success')) {
         return {
           success: true,
@@ -404,7 +420,7 @@ export class CloudSync {
         }
       }
       // 2. Tenter avec syncAll minimal
-      const syncRes = await this.getJson({ action: 'syncAll' }, 6000)
+      const syncRes = await this.getJson({ action: 'syncAll' }, 15000)
       if (syncRes && syncRes.status === 'success') {
         return {
           success: true,

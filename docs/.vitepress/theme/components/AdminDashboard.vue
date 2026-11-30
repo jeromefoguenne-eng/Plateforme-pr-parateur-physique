@@ -725,9 +725,10 @@ function handleLogout() {
 
 
 function handleAdminResetStudentPassword(email) {
-  if (confirm(`Voulez-vous réinitialiser le mot de passe de l'étudiant ${email} ?\nUn mot de passe temporaire 'hech2026' sera défini et l'étudiant pourra reconfigurer son mot de passe.`)) {
-    const res = userStore.adminResetStudentPassword(email, 'hech2026')
-    alert(res.message)
+  if (confirm(`Voulez-vous réinitialiser le mot de passe de l'étudiant ${email} ?\nUn mot de passe temporaire aléatoire sera généré et l'étudiant devra configurer un nouveau mot de passe à sa prochaine connexion.`)) {
+    const randomTemp = 'HECh-' + Math.random().toString(36).substring(2, 7).toUpperCase()
+    const res = userStore.adminResetStudentPassword(email, randomTemp)
+    alert(`${res.message}\n\nMot de passe temporaire à communiquer à l'étudiant : ${res.temporaryPassword}`)
   }
 }
 
@@ -989,6 +990,14 @@ function handleForceRestoreCertifiedData() {
         @change="onStudentSpecificFileSelected" 
         style="display: none;" 
       />
+
+      <!-- ALERTE CONFIGURATION CLOUD MULTI-APPAREILS -->
+      <div v-if="!userStore.cloudSyncState.url" style="padding: 12px 16px; margin-bottom: 1rem; border-radius: 8px; font-size: 0.9rem; background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <span>⚠️ <strong>Synchronisation Cloud multi-appareils non configurée :</strong> les travaux et quiz soumis par les étudiants sur leurs propres appareils ne remonteront pas vers cet espace admin tant que l'URL du Web App Google Apps Script n'est pas renseignée dans <em>⚙️ Paramètres & Cloud</em> (et définie dans <code>DEFAULT_CLOUD_URL</code>).</span>
+        <button @click="activeTab = 'settings'" style="padding: 5px 12px; background: #d97706; color: #fff; border: none; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer;">
+          ⚙️ Configurer le Cloud
+        </button>
+      </div>
 
       <!-- MESSAGES FLASH SYNCHRONISATION -->
       <div v-if="importFeedback" style="padding: 12px 16px; margin-bottom: 1rem; border-radius: 8px; font-size: 0.92rem; font-weight: 700; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; display: flex; align-items: center; gap: 8px;">

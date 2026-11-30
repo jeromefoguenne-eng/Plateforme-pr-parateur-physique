@@ -146,7 +146,7 @@ async function handleLogin() {
   }
 
   if (!loginPassword.value) {
-    loginMsg.value = 'Veuillez saisir votre mot de passe (par défaut : etudiant2026).'
+    loginMsg.value = 'Veuillez saisir votre mot de passe.'
     return
   }
 
@@ -168,7 +168,7 @@ async function handleLogin() {
       authPendingUser.value = res.user
       authViewMode.value = 'first-login'
     } else {
-      loginMsg.value = res.message || 'Mot de passe incorrect. (Par défaut : etudiant2026)'
+      loginMsg.value = res.message || 'Mot de passe incorrect.'
     }
   } else {
     loginMsg.value = ''
@@ -183,6 +183,10 @@ async function handleRegister() {
     loginMsg.value = 'Tous les champs sont obligatoires.'
     return
   }
+  if (regPassword.value.trim() && regPassword.value.trim().length < 4) {
+    loginMsg.value = 'Le mot de passe doit comporter au moins 4 caractères.'
+    return
+  }
   const res = userStore.register(regFirst.value, regLast.value, regEmail.value)
   if (!res.success) {
     loginMsg.value = res.message || "Erreur lors de l'inscription."
@@ -190,6 +194,8 @@ async function handleRegister() {
   }
   if (regPassword.value.trim()) {
     userStore.setInitialPassword(regEmail.value, regPassword.value, regPassword.value)
+  } else {
+    userStore.syncWithCloud().catch(() => {})
   }
 }
 
