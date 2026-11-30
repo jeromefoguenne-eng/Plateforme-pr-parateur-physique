@@ -1737,7 +1737,13 @@ function handleForceRestoreCertifiedData() {
                 Par <strong>{{ f.userName }}</strong> ({{ f.userEmail }}) • {{ f.exerciseTitle }} • Déposé le {{ f.submittedAt }}
               </small>
             </div>
-            <div style="display: flex; gap: 8px; align-items: center;">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <span v-if="f.dataUrl || f.driveUrl || f.fileUrl" style="background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">
+                📎 Fichier original
+              </span>
+              <span v-else-if="f.extractedText" style="background: #f3f4f6; color: #4b5563; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;" title="Seul le texte extrait a été récupéré depuis le cache navigateur. Déposez le fichier Word/Excel ci-dessus ou connectez Google Drive pour disposer du binaire original.">
+                📝 Texte extrait (.txt)
+              </span>
               <span v-if="f.teacherGrade" style="background: #ecfdf5; color: #047857; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700;">
                 Noté : {{ f.teacherGrade.score }}/20
               </span>

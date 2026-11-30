@@ -2922,6 +2922,12 @@ export const userStore = {
       }
     }
 
+    const driveId = (file as any).driveId || (file.driveUrl ? (file.driveUrl.match(/\/d\/([a-zA-Z0-9_-]+)/)?.[1] || '') : '')
+    if (driveId && typeof window !== 'undefined') {
+      window.open(`https://drive.google.com/uc?export=download&id=${driveId}`, '_blank')
+      return
+    }
+
     if (file.driveUrl && typeof window !== 'undefined') {
       window.open(file.driveUrl, '_blank')
       return
