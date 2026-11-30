@@ -383,9 +383,8 @@ function getAdminDocumentPublicUrl(file) {
   if (file.fileUrl) {
     return file.fileUrl.startsWith('http') ? file.fileUrl : withBase(file.fileUrl.startsWith('/') ? file.fileUrl : '/' + file.fileUrl)
   }
-  const fileName = file.formattedFileName || file.originalFileName || ''
-  if (fileName) {
-    return withBase(`/documents/${encodeURIComponent(fileName)}`)
+  if (file.driveUrl) {
+    return file.driveUrl
   }
   return ''
 }
@@ -2321,11 +2320,11 @@ function handleForceRestoreCertifiedData() {
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <strong style="font-size: 1rem; color: var(--vp-c-text-1);">📖 {{ activeDocPreview.fileName }}</strong>
             <span class="idv-tag">{{ activeDocPreview.type.toUpperCase() }}</span>
-            <span v-if="activeDocPreview.dataUrl || activeDocPreview.fileUrl" style="background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">
+            <span v-if="activeDocPreview.htmlContent || activeDocPreview.blobUrl || activeDocPreview.dataUrl || activeDocPreview.fileUrl" style="background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">
               📎 Fichier original
             </span>
-            <span v-else style="background: #f3f4f6; color: #4b5563; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">
-              📝 Texte extrait
+            <span v-else style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">
+              ⚠️ Résumé texte uniquement (binaire Word/Excel absent)
             </span>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
