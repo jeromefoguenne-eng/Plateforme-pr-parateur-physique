@@ -3,8 +3,8 @@ import { reactive } from 'vue'
 const STORAGE_KEY_CLOUD_URL = 'hech_prepa_cloud_url'
 const STORAGE_KEY_LAST_SYNC = 'hech_prepa_last_sync'
 
-// URL officielle de déploiement Google Apps Script Préparateur Physique (vide par défaut pour éviter tout conflit avec M1)
-export const DEFAULT_CLOUD_URL = ''
+// URL officielle de déploiement Google Apps Script Préparateur Physique
+export const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbzRrAasFk1QWUvRsu3hQnojxtGwrTrM12gvRf0warL6wYHpjG1E7lw5WOs_eCyGm2xW/exec'
 
 const M1_SCRIPT_ID = 'AKfycbyXrQliTRTuzUZHcP54tjGb9KMRlznKHODC08561nTw1_5h1wjHYa_GpBc30UfrcUFg9w'
 
