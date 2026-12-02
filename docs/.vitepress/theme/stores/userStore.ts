@@ -134,6 +134,7 @@ const STORAGE_KEY_EXERCISE_FEEDBACKS = 'hech_prepa_exercise_feedbacks'
 const STORAGE_KEY_DEADLINES = 'hech_prepa_deadlines_v1'
 export const STORAGE_KEY_DELETED_USERS = 'hech_prepa_deleted_users'
 export const STORAGE_KEY_EVALUATIONS = 'hech_prepa_evaluations'
+const STORAGE_KEY_PENDING_SYNC = 'hech_prepa_pending_sync'
 
 export const deadlinesTrigger = ref(0)
 
@@ -789,6 +790,24 @@ function setStorage<T>(key: string, value: T): boolean {
     console.error(`Erreur d'écriture dans localStorage pour la clé ${key}:`, e)
     return false
   }
+}
+
+interface PendingSyncItem {
+  id: string
+  type: 'quiz' | 'submission' | 'file' | 'user'
+  payload: any
+  createdAt: number
+}
+
+function enqueuePendingSync(type: PendingSyncItem['type'], payload: any): void {
+  if (typeof window === 'undefined') return
+  try {
+    const queue = getStorage<PendingSyncItem[]>(STORAGE_KEY_PENDING_SYNC, [])
+    const id = `${type}-${payload?.id || payload?.email || Date.now()}`
+    const filtered = (Array.isArray(queue) ? queue : []).filter(q => q.id !== id)
+    filtered.push({ id, type, payload, createdAt: Date.now() })
+    localStorage.setItem(STORAGE_KEY_PENDING_SYNC, JSON.stringify(filtered.slice(-50)))
+  } catch {}
 }
 
 // Données réelles des préparateurs physiques inscrits pour la classe 2026 (importées de prepaStudentSubmissionsData)
@@ -2437,7 +2456,11 @@ export const userStore = {
     }
     setStorage(STORAGE_KEY_SUBMISSIONS, state.submissions)
     this.markCompleted(exerciseId)
-    cloudSync.pushSubmission(subObj).catch(() => {})
+    cloudSync.pushSubmission(subObj).then(ok => {
+      if (!ok) enqueuePendingSync('submission', subObj)
+    }).catch(() => {
+      enqueuePendingSync('submission', subObj)
+    })
     return { success: true }
   },
 
@@ -2533,26 +2556,36 @@ export const userStore = {
         setStorage(STORAGE_KEY_FILES, state.submittedFiles)
         this.markCompleted(exerciseId)
 
+        const fileSyncMeta = {
+          id: newFile.id,
+          studentName: `${state.currentUser!.firstName} ${state.currentUser!.lastName}`,
+          studentEmail: state.currentUser!.email,
+          exerciseTitle,
+          fileName: formattedName,
+          mimeType: file.type || 'application/octet-stream'
+        }
+
         // Envoi en arrière-plan vers Google Drive via Google Apps Script
         if (cloudSync.hasConfiguredUrl()) {
           cloudSync.uploadFile({
-            studentName: `${state.currentUser!.firstName} ${state.currentUser!.lastName}`,
-            studentEmail: state.currentUser!.email,
-            exerciseTitle,
-            fileName: formattedName,
-            base64Data: dataUrl,
-            mimeType: file.type || 'application/octet-stream'
+            ...fileSyncMeta,
+            base64Data: dataUrl
           }).then(driveRes => {
             if (driveRes && driveRes.success) {
               newFile.driveSynced = true
               newFile.driveUrl = driveRes.fileUrl
               setStorage(STORAGE_KEY_FILES, state.submittedFiles)
               saveFileToIndexedDb(newFile).catch(() => {})
+            } else {
+              enqueuePendingSync('file', fileSyncMeta)
             }
             this.syncWithCloud().catch(() => {})
           }).catch(() => {
+            enqueuePendingSync('file', fileSyncMeta)
             this.syncWithCloud().catch(() => {})
           })
+        } else {
+          enqueuePendingSync('file', fileSyncMeta)
         }
 
         resolve({ success: true, file: newFile, message: `Fichier déposé : ${formattedName}` })
@@ -3052,7 +3085,11 @@ export const userStore = {
       setStorage(STORAGE_KEY_PENDING_QUIZZES, pending)
     } else {
       this.markCompleted(attempt.moduleId)
-      cloudSync.pushQuizAttempt(newAttempt).catch(() => {})
+      cloudSync.pushQuizAttempt(newAttempt).then(ok => {
+        if (!ok) enqueuePendingSync('quiz', newAttempt)
+      }).catch(() => {
+        enqueuePendingSync('quiz', newAttempt)
+      })
     }
   },
 
@@ -3759,6 +3796,55 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
     setStorage(STORAGE_KEY_WEBHOOK, state.driveWebhook)
   },
 
+  async flushPendingSync(): Promise<number> {
+    if (typeof window === 'undefined' || !cloudSync.hasConfiguredUrl()) return 0
+    const queue = getStorage<PendingSyncItem[]>(STORAGE_KEY_PENDING_SYNC, [])
+    if (!Array.isArray(queue) || queue.length === 0) return 0
+
+    const remaining: PendingSyncItem[] = []
+    let flushedCount = 0
+
+    for (const item of queue) {
+      try {
+        let ok = false
+        if (item.type === 'quiz') {
+          ok = await cloudSync.pushQuizAttempt(item.payload)
+        } else if (item.type === 'submission') {
+          ok = await cloudSync.pushSubmission(item.payload)
+        } else if (item.type === 'file') {
+          const idbRecord = await getFileFromIndexedDb(item.payload?.id)
+          const base64Data = idbRecord?.dataUrl || ''
+          if (base64Data) {
+            const driveRes = await cloudSync.uploadFile({ ...item.payload, base64Data })
+            if (driveRes && driveRes.success) {
+              ok = true
+              const target = state.submittedFiles.find(f => f.id === item.payload.id)
+              if (target) {
+                target.driveSynced = true
+                target.driveUrl = driveRes.fileUrl
+                setStorage(STORAGE_KEY_FILES, state.submittedFiles)
+                saveFileToIndexedDb(target).catch(() => {})
+              }
+            }
+          } else {
+            ok = true
+          }
+        } else if (item.type === 'user') {
+          ok = await cloudSync.pushUpdateStudent(item.payload)
+        }
+        if (ok) flushedCount++
+        else remaining.push(item)
+      } catch {
+        remaining.push(item)
+      }
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY_PENDING_SYNC, JSON.stringify(remaining))
+    } catch {}
+    return flushedCount
+  },
+
   async syncWithCloud(): Promise<{ success: boolean; message: string; count?: number }> {
     if (!cloudSync.hasConfiguredUrl()) {
       return { success: false, message: "URL Cloud non configurée." }
@@ -3770,6 +3856,7 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
         setStorage(STORAGE_KEY_USERS, state.users)
       }
     }
+    await this.flushPendingSync().catch(() => 0)
     const res = await cloudSync.syncAll(state)
     if (res.success && res.data) {
       this.mergeRemoteData(res.data)
@@ -3869,12 +3956,14 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
         const cleanEmail = q.userEmail.toLowerCase().trim()
         if (state.deletedUsers && state.deletedUsers.includes(cleanEmail)) return
 
-        const exists = state.quizAttempts.some(localQ => 
-          localQ.id === q.id || 
-          ((localQ?.userEmail || '').toLowerCase().trim() === cleanEmail && localQ.moduleId === q.moduleId && localQ.submittedAt === q.submittedAt)
+        const existingIdx = state.quizAttempts.findIndex(localQ =>
+          localQ.id === q.id ||
+          ((localQ?.userEmail || '').toLowerCase().trim() === cleanEmail && isQuizMatch(localQ.moduleId, q.moduleId) && localQ.submittedAt === q.submittedAt)
         )
-        if (!exists) {
+        if (existingIdx === -1) {
           state.quizAttempts.push(q)
+        } else if ((!state.quizAttempts[existingIdx].answers || state.quizAttempts[existingIdx].answers!.length === 0) && Array.isArray(q.answers) && q.answers.length > 0) {
+          state.quizAttempts[existingIdx] = { ...state.quizAttempts[existingIdx], answers: q.answers }
         }
       })
       setStorage(STORAGE_KEY_QUIZZES, state.quizAttempts)
@@ -3972,9 +4061,16 @@ if (typeof window !== 'undefined') {
   try {
     userStore.syncFromStorage()
     localStorage.setItem('hech_prepa_data_seed_v4', 'true')
+    if (cloudSync.hasConfiguredUrl()) {
+      userStore.syncWithCloud().catch(() => {})
+    }
   } catch (e) {
     console.warn('[userStore] Erreur auto-seed initial:', e)
   }
+
+  window.addEventListener('online', () => {
+    userStore.syncWithCloud().catch(() => {})
+  })
 
   window.addEventListener('storage', (event) => {
     if (event.key === STORAGE_KEY_DEADLINES && event.newValue) {

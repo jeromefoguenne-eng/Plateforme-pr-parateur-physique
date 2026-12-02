@@ -448,6 +448,11 @@ function saveQuizToSheet(quiz) {
     }
   }
 
+  var answersJson = '';
+  if (Array.isArray(quiz.answers) && quiz.answers.length > 0) {
+    try { answersJson = JSON.stringify(quiz.answers); } catch (e) {}
+  }
+
   sheet.appendRow([
     quiz.id || ('quiz_' + Date.now()),
     quiz.userEmail,
@@ -457,7 +462,8 @@ function saveQuizToSheet(quiz) {
     quiz.score || 0,
     quiz.totalPoints || 10,
     quiz.percentage || 0,
-    quiz.submittedAt || new Date().toISOString()
+    quiz.submittedAt || new Date().toISOString(),
+    answersJson
   ]);
 }
 
@@ -687,6 +693,10 @@ function getFullDataFromSheet() {
     for (var k = 1; k < qData.length; k++) {
       var q = qData[k];
       if (q[1] && q[3]) {
+        var parsedAnswers = [];
+        if (q[9]) {
+          try { parsedAnswers = JSON.parse(q[9]); } catch (e) {}
+        }
         result.quizAttempts.push({
           id: q[0],
           userEmail: q[1],
@@ -696,7 +706,8 @@ function getFullDataFromSheet() {
           score: q[5],
           totalPoints: q[6],
           percentage: q[7],
-          submittedAt: q[8]
+          submittedAt: q[8],
+          answers: parsedAnswers
         });
       }
     }
