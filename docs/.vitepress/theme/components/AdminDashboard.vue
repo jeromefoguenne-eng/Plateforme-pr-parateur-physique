@@ -219,6 +219,14 @@ const users = computed(() => {
 
 const submittedFiles = computed(() => userStore.submittedFiles)
 const quizAttempts = computed(() => userStore.quizAttempts)
+const quizFilterEmail = ref('')
+const expandedQuizId = ref(null)
+const filteredQuizAttempts = computed(() => {
+  const list = [...quizAttempts.value].reverse()
+  if (!quizFilterEmail.value) return list
+  const target = quizFilterEmail.value.trim().toLowerCase()
+  return list.filter(q => (q.userEmail || '').trim().toLowerCase() === target)
+})
 
 const cloudSyncTimeText = computed(() => {
   const last = userStore.cloudSyncState.lastSyncTime
@@ -1904,23 +1912,53 @@ function handleForceRestoreCertifiedData() {
 
       <!-- ONGLET 4 : TENTATIVES DE QUIZ -->
       <div v-if="adminTab === 'quizzes'">
-        <h3 style="margin-top: 0;">Résultats des Quiz en ligne ({{ quizAttempts.length }})</h3>
-        <div v-if="quizAttempts.length === 0" style="padding: 2rem; text-align: center; color: var(--vp-c-text-2);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem;">
+          <h3 style="margin: 0;">Résultats des Quiz en ligne ({{ filteredQuizAttempts.length }})</h3>
+          <select v-model="quizFilterEmail" style="padding: 6px 12px; border-radius: 8px; border: 1px solid var(--vp-c-divider); font-size: 0.9rem;">
+            <option value="">Tous les étudiants ({{ quizAttempts.length }})</option>
+            <option v-for="u in users.filter(x => x.status !== 'archived')" :key="u.email" :value="u.email">
+              {{ u.lastName }} {{ u.firstName }} ({{ u.email }})
+            </option>
+          </select>
+        </div>
+        <div v-if="filteredQuizAttempts.length === 0" style="padding: 2rem; text-align: center; color: var(--vp-c-text-2);">
           Aucune tentative de quiz enregistrée.
         </div>
-        <div v-else style="display: grid; gap: 8px;">
+        <div v-else style="display: grid; gap: 10px;">
           <div 
-            v-for="q in quizAttempts" 
+            v-for="q in filteredQuizAttempts" 
             :key="q.id"
-            style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--vp-c-bg-soft); border-radius: 6px; border: 1px solid var(--vp-c-divider);"
+            style="padding: 12px 16px; background: var(--vp-c-bg-soft); border-radius: 8px; border: 1px solid var(--vp-c-divider);"
           >
-            <div>
-              <strong>{{ q.userName || q.userEmail }}</strong> — {{ q.moduleTitle }}
-              <br/>
-              <small style="color: var(--vp-c-text-2);">Passé le {{ q.submittedAt }}</small>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <strong>{{ q.userName || q.userEmail }}</strong> <small style="color: var(--vp-c-text-2);">({{ q.userEmail }})</small> — {{ q.moduleTitle || q.moduleId }}
+                <br/>
+                <small style="color: var(--vp-c-text-2);">Passé le {{ q.submittedAt }}</small>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="font-weight: 700; font-size: 1.1rem; color: #10b981;">
+                  {{ q.score }} / {{ q.totalPoints }} ({{ q.percentage }}%)
+                </div>
+                <button
+                  v-if="q.answers && q.answers.length > 0"
+                  type="button"
+                  @click="expandedQuizId = expandedQuizId === q.id ? null : q.id"
+                  style="padding: 4px 10px; border-radius: 6px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); cursor: pointer; font-size: 0.82rem; font-weight: 600;"
+                >
+                  {{ expandedQuizId === q.id ? '▲ Masquer réponses' : '▼ Voir réponses' }}
+                </button>
+              </div>
             </div>
-            <div style="font-weight: 700; font-size: 1.1rem; color: #10b981;">
-              {{ q.score }} / {{ q.totalPoints }} ({{ q.percentage }}%)
+            <div v-if="expandedQuizId === q.id && q.answers" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--vp-c-divider); display: grid; gap: 8px;">
+              <div v-for="(ans, idx) in q.answers" :key="idx" style="padding: 8px 12px; background: var(--vp-c-bg); border-radius: 6px; border: 1px solid var(--vp-c-divider); font-size: 0.86rem;">
+                <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px;">
+                  <span>Q{{ idx + 1 }} ({{ ans.type === 'open' ? 'Réponse ouverte' : 'QCM' }})</span>
+                  <span :style="{ color: ans.isCorrect ? '#10b981' : '#ef4444' }">{{ ans.points }} / {{ ans.maxPoints }} pts</span>
+                </div>
+                <div style="color: var(--vp-c-text-2); margin-bottom: 4px;">{{ ans.questionText }}</div>
+                <div><strong>Réponse :</strong> {{ ans.userAnswer !== undefined && ans.userAnswer !== '' ? ans.userAnswer : 'Non répondu' }}</div>
+              </div>
             </div>
           </div>
         </div>
@@ -2070,8 +2108,8 @@ function handleForceRestoreCertifiedData() {
       <div style="background: var(--vp-c-bg); border-bottom: 1px solid var(--vp-c-divider); padding: 0.5rem 1.5rem; display: flex; gap: 8px;">
         <button 
           v-for="f in [
-            { id: 'all', label: 'Tous les éléments (15)' },
-            { id: 'quiz', label: 'Quiz en ligne (7)' },
+            { id: 'all', label: 'Tous les éléments (14)' },
+            { id: 'quiz', label: 'Quiz en ligne (6)' },
             { id: 'exercises', label: 'Exercices & Mission (8)' },
             { id: 'submitted_only', label: 'Remis uniquement' }
           ]" 

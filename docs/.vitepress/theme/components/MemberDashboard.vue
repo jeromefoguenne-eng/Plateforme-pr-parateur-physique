@@ -642,7 +642,7 @@ function getWordDownloadUrl(fileBase) {
         <button 
           v-for="t in [
             { id: 'exercises', label: '📋 Exercices & Devoirs (8)' },
-            { id: 'quizzes', label: '🧠 Quiz en ligne (7)' },
+            { id: 'quizzes', label: '🧠 Quiz en ligne (6)' },
             { id: 'evaluation', label: '🏆 Relevé Officiel & Notes (/20)' },
             { id: 'files', label: '📁 Mes documents déposés' }
           ]" 
@@ -863,19 +863,28 @@ function getWordDownloadUrl(fileBase) {
           >
             <div>
               <div style="font-weight: 700;">{{ q.title }}</div>
-              <small style="color: var(--vp-c-text-2);">Pondération officielle : {{ q.maxPoints }} points</small>
+              <small style="color: var(--vp-c-text-2);">Pondération : {{ q.maxPoints }} points (moyenne des 6 quiz = 10 pts du Q1)</small>
             </div>
 
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <div v-if="studentQuizAttempts.some(att => isQuizMatch(att.moduleId, q.id))">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <div v-if="studentQuizAttempts.some(att => isQuizMatch(att.moduleId, q.id))" style="text-align: right;">
                 <span style="font-weight: 800; color: #10b981; font-size: 1.1rem;">
-                  {{ Math.max(...studentQuizAttempts.filter(att => isQuizMatch(att.moduleId, q.id)).map(a => a.score)) }} / {{ q.maxPoints }} pts
+                  {{ Math.max(...studentQuizAttempts.filter(att => isQuizMatch(att.moduleId, q.id)).map(a => Number(a.score) || 0)) }} / {{ q.maxPoints }} pts
                 </span>
-                <small style="display: block; color: #059669; font-weight: 600;">✓ Validé</small>
+                <small style="display: block; color: #059669; font-weight: 600;">
+                  ✓ Validé ({{ studentQuizAttempts.filter(att => isQuizMatch(att.moduleId, q.id)).slice(-1)[0]?.submittedAt || '' }})
+                </small>
               </div>
               <span v-else style="color: #ea580c; font-size: 0.85rem; font-weight: 600;">
                 ⏳ Pas encore passé
               </span>
+              <a
+                v-if="q.route"
+                :href="withBase(q.route + '#🎯-auto-evaluation-formative')"
+                style="padding: 6px 12px; background: var(--vp-c-brand-1); color: #fff; border-radius: 6px; font-size: 0.82rem; font-weight: 700; text-decoration: none;"
+              >
+                {{ studentQuizAttempts.some(att => isQuizMatch(att.moduleId, q.id)) ? '🔄 Revoir / Refaire' : '📝 Passer le quiz' }}
+              </a>
             </div>
           </div>
         </div>

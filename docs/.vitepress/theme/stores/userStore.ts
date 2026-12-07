@@ -178,6 +178,7 @@ export interface QuizModuleDefinition {
   title: string
   shortTitle: string
   maxPoints: number
+  route?: string
 }
 
 export function normalizeQuizId(rawId: string): string {
@@ -207,14 +208,12 @@ export function isQuizMatch(idA: string, idB: string): boolean {
 }
 
 export const ALL_QUIZ_MODULES: QuizModuleDefinition[] = [
-  { id: 'quiz-00', title: "Quiz 00 : Introduction & Révolution des données", shortTitle: "Quiz 00 (Intro)", maxPoints: 10 },
-  { id: 'quiz-01', title: "Quiz 01 : Capteurs & Données de terrain", shortTitle: "Quiz 01 (Capteurs)", maxPoints: 10 },
-  { id: 'quiz-02', title: "Quiz 02 : Formats & Logiciels dédiés", shortTitle: "Quiz 02 (Logiciels)", maxPoints: 10 },
-  { id: 'quiz-03', title: "Quiz 03 : Collecte et Structuration de Données (Tidy Data)", shortTitle: "Quiz 03 (Tidy Data)", maxPoints: 10 },
-  { id: 'quiz-04', title: "Quiz 04 : Tableaux de Bord & Outils de Suivi", shortTitle: "Quiz 04 (Outils)", maxPoints: 10 },
-  { id: 'quiz-05', title: "Quiz 05 : De la Donnée à la Décision", shortTitle: "Quiz 05 (Décision)", maxPoints: 10 },
-  { id: 'quiz-06', title: "Quiz 06 : Intelligence Artificielle & Agents", shortTitle: "Quiz 06 (IA)", maxPoints: 10 },
-  { id: 'quiz-07', title: "Quiz 07 : Prévention du Surentraînement & Mission Finale", shortTitle: "Quiz 07 (Mission)", maxPoints: 10 }
+  { id: 'quiz-00', title: "Quiz 00 : Introduction & Révolution des données", shortTitle: "Quiz 00 (Intro)", maxPoints: 10, route: '/modules/00-introduction' },
+  { id: 'quiz-01', title: "Quiz 01 : Capteurs & Données de terrain", shortTitle: "Quiz 01 (Capteurs)", maxPoints: 10, route: '/modules/01-capteurs' },
+  { id: 'quiz-02', title: "Quiz 02 : Formats & Logiciels dédiés", shortTitle: "Quiz 02 (Logiciels)", maxPoints: 10, route: '/modules/02-importation-logiciels' },
+  { id: 'quiz-04', title: "Quiz 04 : Tableaux de Bord & Outils de Suivi", shortTitle: "Quiz 04 (Outils)", maxPoints: 10, route: '/modules/04-propres-outils-collecte' },
+  { id: 'quiz-05', title: "Quiz 05 : De la Donnée à la Décision", shortTitle: "Quiz 05 (Décision)", maxPoints: 10, route: '/modules/05-veille-recherche-scientifique' },
+  { id: 'quiz-06', title: "Quiz 06 : Intelligence Artificielle & Agents", shortTitle: "Quiz 06 (IA)", maxPoints: 10, route: '/modules/06-agents-ia-sport' }
 ]
 
 export const GOOGLE_DRIVE_EXERCISES_FOLDER_ID = '1fRbYhPZKrhIB6uzQJonDgNdrqUdiuLOt'
@@ -3100,6 +3099,10 @@ export const userStore = {
 
     setStorage(STORAGE_KEY_FILES, state.submittedFiles)
     return { count, errorCount }
+  },
+
+  findUserByQuery(query: string): User | undefined {
+    return findUserByQuery(query)
   },
 
   saveQuizAttempt(attempt: Omit<QuizAttempt, 'id' | 'submittedAt'>) {
