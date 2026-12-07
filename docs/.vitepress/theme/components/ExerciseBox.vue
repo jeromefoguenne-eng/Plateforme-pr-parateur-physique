@@ -130,7 +130,7 @@ function getCompanionUrl(fileBase) {
       <div class="header-badges">
         <span class="exercise-badge">🏋️‍♂️ Travail Pratique Associé</span>
         <span v-if="docInfo" class="weighting-badge">
-          ⭐ Pondération : {{ docInfo.weightPct }}% ({{ docInfo.points }} pts)
+          ⭐ Cours {{ docInfo.semester }} • Pondération : {{ docInfo.weightPct }}% ({{ docInfo.points }} / 100 pts)
         </span>
       </div>
       <h3 class="exercise-title">

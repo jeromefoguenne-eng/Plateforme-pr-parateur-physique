@@ -30,29 +30,37 @@ Le cours d'**Exploitation des outils informatiques spécifiques** s'inscrit au c
 
 ---
 
-## ⚖️ Modalités d'Évaluation & Pondération Officielle
+## ⚖️ Modalités d'Évaluation & Pondération Officielle (Q1 & Q2)
 
-L'évaluation repose sur un dispositif continu et authentique calculé sur **100 points**, ramené à une note finale sur **20** (seuil de réussite : **10/20**).
+L'évaluation est répartie sur **deux cours distincts (Quadrimestre 1 et Quadrimestre 2)**. Chacun est évalué sur **100 points**, puis ramené à une note finale sur **20** (seuil de réussite : **10/20**).
 
 ::: tip 🤖 Feedback formatif par IA & Validation exclusive par l'enseignant
 * **Rôle de l'IA** : Dès votre dépôt, une IA pédagogique analyse votre travail selon la [grille à 6 critères pondérés](/guide/criteres-correction-ia) et délivre un **feedback formatif immédiat avec note indicative** sur 20.
 * **Rôle de l'Enseignant** : **Seul l'enseignant cote et valide la note finale officielle**. Il réévalue chaque production et fixe la cote définitive pour le bulletin.
 :::
 
-### 📊 Tableau de Pondération Officielle (100 Points / 20)
+### 📘 Cours du Quadrimestre 1 (Q1 — 100 Points / 20)
 
-| Composante d'Évaluation | Pondération (%) | Points (/100) | Contribution sur 20 |
+| Composante d'Évaluation (Q1) | Pondération (%) | Points (/100) | Contribution sur 20 |
 | :--- | :---: | :---: | :---: |
 | **Quiz de la plateforme** *(Moyenne des quiz)* | **10 %** | 10 pts | 2,0 pts |
-| **Exercice 1** : Quel capteur choisir ? *(10 situations)* | **10 %** | 10 pts | 2,0 pts |
-| **Exercice 2.a** : Extraction Power Query & Nutrition *(Natation)* | **5 %** | 5 pts | 1,0 pt |
-| **Exercice 2.b** : Quel outil pour quelle situation ? *(10 cas)* | **5 %** | 5 pts | 1,0 pt |
-| **Exercice 3** : Power Query - Poids-Puissance & Cyclisme | **10 %** | 10 pts | 2,0 pts |
-| **Exercice 4** : Excel - Créer ses propres outils de suivi | **10 %** | 10 pts | 2,0 pts |
-| **Exercice 5** : De la donnée à la décision *(Veille & Science)* | **10 %** | 10 pts | 2,0 pts |
-| **Exercice 6** : Créer une application IA et un agent | **10 %** | 10 pts | 2,0 pts |
-| **Exercice 7 (Mission Finale)** : Du terrain à la décision | **30 %** | 30 pts | 6,0 pts |
-| **TOTAL GÉNÉRAL** | **100 %** | **100 pts** | **20,0 pts** |
+| **Exercice 1** : Quel capteur choisir ? *(10 situations)* | **20 %** | 20 pts | 4,0 pts |
+| **Exercice 2.a** : Extraction Power Query & Nutrition *(Natation)* | **15 %** | 15 pts | 3,0 pts |
+| **Exercice 2.b** : Quel outil pour quelle situation ? *(10 cas)* | **15 %** | 15 pts | 3,0 pts |
+| **Exercice 3** : Power Query - Poids-Puissance & Cyclisme | **20 %** | 20 pts | 4,0 pts |
+| **Exercice 4** : Excel - Créer ses propres outils de suivi | **20 %** | 20 pts | 4,0 pts |
+| **TOTAL COURS Q1 (/100)** | **100 %** | **100 pts** | — |
+| **NOTE FINALE Q1 RAMENÉE SUR 20** | — | — | **20,0 pts** |
+
+### 📗 Cours du Quadrimestre 2 (Q2 — 100 Points / 20)
+
+| Composante d'Évaluation (Q2) | Pondération (%) | Points (/100) | Contribution sur 20 |
+| :--- | :---: | :---: | :---: |
+| **Exercice 5** : De la donnée à la décision *(Veille & Science)* | **25 %** | 25 pts | 5,0 pts |
+| **Exercice 6** : Créer une application IA et un agent | **25 %** | 25 pts | 5,0 pts |
+| **Exercice 7 (Mission Finale)** : Du terrain à la décision | **50 %** | 50 pts | 10,0 pts |
+| **TOTAL COURS Q2 (/100)** | **100 %** | **100 pts** | — |
+| **NOTE FINALE Q2 RAMENÉE SUR 20** | — | — | **20,0 pts** |
 
 👉 **[Consulter les Modalités Complètes d'Évaluation & Mentions Académiques ↗](/guide/evaluation)**  
 👉 **[Consulter la Grille Officielle d'Évaluation IA à 6 critères ↗](/guide/criteres-correction-ia)**

@@ -250,8 +250,9 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 01 — Quel capteur choisir ?',
     shortTitle: 'Ex 01 (Capteurs)',
     description: "À partir de 10 études de cas professionnelles (football, sprint, rugby, CMJ basket, musculation, cyclisme, nutrition, variabilité cardiaque...), sélectionnez l'outil de mesure le plus pertinent pour recueillir la donnée utile, justifiez votre choix et indiquez les limites potentielles.",
-    weightPct: 10,
-    points: 10,
+    weightPct: 20,
+    points: 20,
+    semester: 'Q1',
     category: 'exercice'
   },
   'exercice-02a': {
@@ -261,8 +262,9 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation)',
     shortTitle: 'Ex 02.a (Power Query)',
     description: "Importer et nettoyer un export hebdomadaire de suivi nutritionnel d'une équipe de 8 nageurs de haut niveau avec l'outil Power Query d'Excel : typage des colonnes, calcul des ratios relatifs au poids corporel (g/kg/j), règles d'alertes conditionnelles et diagnostic décisionnel pour le staff d'entraînement (prévention RED-S, glycogène, hydratation).",
-    weightPct: 5,
-    points: 5,
+    weightPct: 15,
+    points: 15,
+    semester: 'Q1',
     category: 'exercice',
     companionFiles: [
       { name: 'Données brutes de nutrition (.xlsx)', fileBase: 'Exercice 02a - Donnees brutes nutrition natation.xlsx', icon: '🏊‍♂️', downloadName: 'Exercice-02a-Donnees-Brutes-Nutrition-Natation.xlsx' },
@@ -277,8 +279,9 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 02.b — Quel outil pour quelle situation ?',
     shortTitle: 'Ex 02.b (Logiciels)',
     description: "Pour chacun des 10 cas décisionnels proposés, identifiez les données requises, sélectionnez l'application spécialisée la plus adaptée (Nolio, WKO5, Kinovea, TrainingPeaks, Excel, Intervals.icu, MyJumpLab, MySprint...), proposez une alternative et justifiez les limites de votre choix.",
-    weightPct: 5,
-    points: 5,
+    weightPct: 15,
+    points: 15,
+    semester: 'Q1',
     category: 'exercice'
   },
   'exercice-03': {
@@ -288,8 +291,9 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste',
     shortTitle: 'Ex 03 (Power Query Cyclisme)',
     description: "À partir d'un export brut de 8 cyclistes professionnels, construisez une requête Power Query pour calculer les ratios W/kg (5s, 5min, FTP), les apports nutritionnels relatifs (g/kg/j) et catégoriser automatiquement les profils Grimpeur vs Sprinteur. Répondez ensuite aux 4 questions professionnelles d'arbitrage et de prescription d'entraînement pour le staff.",
-    weightPct: 10,
-    points: 10,
+    weightPct: 20,
+    points: 20,
+    semester: 'Q1',
     category: 'exercice',
     companionFiles: [
       { name: 'Données brutes cyclisme (.xlsx)', fileBase: 'Exercice 03 - Donnees brutes cyclisme Wkg.xlsx', icon: '🚴', downloadName: 'Exercice-03-Donnees-Brutes-Cyclisme-Wkg.xlsx' },
@@ -304,8 +308,9 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 04 — Concevoir ses propres outils numériques de suivi',
     shortTitle: 'Ex 04 (Outils Excel)',
     description: "Conception de 4 outils complets pour le préparateur physique : suivi de récupération (Hooper), quantification de charge interne smartphone (RPE), carnet numérique d'entraînement et batterie de tests physiques automatisée.",
-    weightPct: 10,
-    points: 10,
+    weightPct: 20,
+    points: 20,
+    semester: 'Q1',
     category: 'exercice',
     companionFiles: [
       { name: 'Consignes et questions de l\'exercice (.docx)', fileBase: 'Exercice-04.docx', icon: '📄', downloadName: 'Exercice-04-Consignes.docx' },
@@ -320,8 +325,9 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 05 — De la donnée à la décision (analyse & ajustement)',
     shortTitle: 'Ex 05 (Décision)',
     description: "Étude du cas réel de Thomas : analyse des charges et de la fatigue, formulation de questions scientifiques, constitution d'un corpus sur NotebookLM, validation critique des sources et décision d'ajustement argumentée.",
-    weightPct: 10,
-    points: 10,
+    weightPct: 25,
+    points: 25,
+    semester: 'Q2',
     category: 'exercice',
     companionFiles: [
       { name: 'Données de suivi de Thomas (.xlsx)', fileBase: 'Exercice 05 - Donnees de suivi Thomas.xlsx', icon: '📈', downloadName: 'Exercice-05-Donnees-Suivi-Thomas.xlsx' }
@@ -334,8 +340,9 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 06 — Créer une application et un agent IA pour le préparateur',
     shortTitle: 'Ex 06 (Application IA)',
     description: "Création guidée d'un prototype d'application et d'un agent IA d'assistance au staff avec Antigravity : distinction stricte Données → Analyse → Recommandation, intégration de calculs et tests de cohérence.",
-    weightPct: 10,
-    points: 10,
+    weightPct: 25,
+    points: 25,
+    semester: 'Q2',
     category: 'exercice'
   },
   'exercice-07': {
@@ -345,8 +352,9 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football',
     shortTitle: 'Ex 07 (Anti-Surentraînement)',
     description: "Conception et implémentation d'un modèle décisionnel et algorithmique pour lutter contre le surentraînement dans une équipe de football (20 joueurs, 6 semaines) : croisement de télémétrie GPS, fréquence cardiaque, RPE de Foster, score Hooper et tests CMJ, cockpit décisionnel pour le staff et prototype mobile.",
-    weightPct: 30,
-    points: 30,
+    weightPct: 50,
+    points: 50,
+    semester: 'Q2',
     category: 'final',
     companionFiles: [
       { name: 'Données fictives de football (.xlsx)', fileBase: 'donnees_exercice_final_outils_informatiques.xlsx', icon: '⚽', downloadName: 'donnees_exercice_final_outils_informatiques.xlsx' },

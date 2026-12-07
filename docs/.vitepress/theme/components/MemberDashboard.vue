@@ -663,11 +663,22 @@ function getWordDownloadUrl(fileBase) {
         </button>
       </div>
 
-      <!-- ONGLET 1 : EXERCICES & DÉPÔTS -->
+      <!-- ONGLET 1 : EXERCICES & DÉPÔTS (Q1 & Q2) -->
       <div v-if="activeTab === 'exercises'">
-        <div style="display: grid; gap: 1.5rem;">
+        <div
+          v-for="courseGroup in [
+            { key: 'Q1', label: '📘 Cours du Quadrimestre 1 (Q1) — Exercices 01 à 04', bg: '#eff6ff', border: '#bfdbfe', color: '#1e3a8a', items: exercisesList.filter(e => e.semester === 'Q1') },
+            { key: 'Q2', label: '📗 Cours du Quadrimestre 2 (Q2) — Exercices 05 à 07', bg: '#ecfdf5', border: '#a7f3d0', color: '#065f46', items: exercisesList.filter(e => e.semester === 'Q2') }
+          ]"
+          :key="courseGroup.key"
+          style="margin-bottom: 2rem;"
+        >
+          <div :style="{ padding: '10px 16px', borderRadius: '10px', marginBottom: '1rem', background: courseGroup.bg, border: '1px solid ' + courseGroup.border, color: courseGroup.color, fontWeight: '800', fontSize: '1.05rem' }">
+            {{ courseGroup.label }}
+          </div>
+          <div style="display: grid; gap: 1.5rem;">
           <div 
-            v-for="ex in exercisesList" 
+            v-for="ex in courseGroup.items" 
             :key="ex.id"
             style="background: var(--vp-c-bg-soft); border-radius: 12px; border: 1px solid var(--vp-c-divider); padding: 1.25rem;"
           >
@@ -711,8 +722,8 @@ function getWordDownloadUrl(fileBase) {
                 </span>
                 <h3 style="margin: 0; font-size: 1.15rem;">{{ ex.title }}</h3>
               </div>
-              <span style="font-weight: 700; color: var(--vp-c-brand-1); font-size: 1rem;">
-                / {{ ex.maxPoints }} pts
+              <span style="font-weight: 700; color: var(--vp-c-brand-1); font-size: 0.95rem; white-space: nowrap;">
+                {{ ex.weightPct }}% ({{ ex.maxPoints }} / 100 pts {{ ex.semester }})
               </span>
             </div>
 
@@ -837,6 +848,7 @@ function getWordDownloadUrl(fileBase) {
             <div v-if="exerciseUploadFeedbacks[ex.id]?.message" :style="{ marginTop: '8px', fontSize: '0.85rem', fontWeight: '600', color: exerciseUploadFeedbacks[ex.id].type === 'success' ? '#059669' : '#dc2626' }">
               {{ exerciseUploadFeedbacks[ex.id].message }}
             </div>
+          </div>
           </div>
         </div>
       </div>
