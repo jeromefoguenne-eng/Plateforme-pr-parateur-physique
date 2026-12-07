@@ -1215,92 +1215,68 @@ export async function extractTextFromDataUrl(dataUrl: string, fileName: string):
   return ''
 }
 
+function matchesKeyword(normalizedText: string, kw: string): boolean {
+  const kwNorm = normalizeTextForAi(kw)
+  if (!kwNorm) return false
+  const escaped = kwNorm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const suffix = kwNorm.length <= 3 ? '' : 's?'
+  return new RegExp(`(?:^|\\s)${escaped}${suffix}(?:\\s|$)`).test(normalizedText)
+}
+
+function buildZeroCriteria(
+  levelLabel: string,
+  comments: [string, string, string, string, string, string]
+): AiCriterion[] {
+  const specs: Array<[string, number]> = [
+    ["Critère 1 – Compréhension et respect de la consigne", 15],
+    ["Critère 2 – Exactitude des contenus", 25],
+    ["Critère 3 – Maîtrise de la méthode", 20],
+    ["Critère 4 – Maîtrise technique et numérique", 20],
+    ["Critère 5 – Analyse, interprétation et justification", 15],
+    ["Critère 6 – Qualité et clarté de la production", 5]
+  ]
+  return specs.map(([name, weight], i) => ({
+    name,
+    weightPct: weight,
+    level: 0,
+    levelLabel,
+    score: 0.0,
+    maxScore: weight,
+    comment: comments[i]
+  }))
+}
+
 export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extractedText: string = '', userNotes: string = ''): AiCorrection {
-  const rubric = EXERCISE_RUBRICS[file?.exerciseId] || EXERCISE_RUBRICS['exercice-01']
-  
-  // Extraire le texte réel rédigé par l'étudiant (notes + contenu extrait du document)
+  const targetExId = file?.exerciseId || 'exercice-01'
+  const rubric = EXERCISE_RUBRICS[targetExId] || EXERCISE_RUBRICS['exercice-01']
+
+  // Évaluer UNIQUEMENT le contenu réel produit par l'étudiant (jamais le nom du fichier)
   const studentNotes = (userNotes || '').trim()
   const studentExtracted = (extractedText || '').trim()
-  const rawCombined = `${studentNotes} ${studentExtracted} ${file?.originalFileName || ''} ${file?.formattedFileName || ''}`.trim()
-  
-  const contentWords = (studentNotes + ' ' + studentExtracted).trim().match(/[a-zà-ÿ0-9_-]+/g) || []
+  const rawContent = `${studentNotes} ${studentExtracted}`.trim()
+
+  const contentWords = rawContent.match(/[a-zà-ÿ0-9_-]+/gi) || []
   const contentWordCount = contentWords.length
 
-  const isXlsx = (file?.originalFileName || '').toLowerCase().endsWith('.xlsx') || 
-                 (file?.originalFileName || '').toLowerCase().endsWith('.xls') || 
-                 (file?.fileType || '').includes('sheet') || 
+  const isXlsx = (file?.originalFileName || '').toLowerCase().endsWith('.xlsx') ||
+                 (file?.originalFileName || '').toLowerCase().endsWith('.xls') ||
+                 (file?.fileType || '').includes('sheet') ||
                  (file?.fileType || '').includes('excel')
 
-  const isBinaryDoc = !!file && (
-    (file.originalFileName?.toLowerCase().endsWith('.pdf') || (file.fileType || '').includes('pdf')) ||
-    (file.originalFileName?.toLowerCase().endsWith('.docx') || (file.fileType || '').includes('word')) ||
-    isXlsx
-  )
-  const hasSubstantialSize = !!file && (file.fileSize || 0) >= 500
-
-  // 1. RÈGLE STRICTE : AUCUN POINT SI TRAVAIL NON RENDU OU DOCUMENT VIDE
-  // Un document est considéré vide s'il compte moins de 15 mots rédigés ET n'est pas un fichier binaire substantiel (> 500 o)
-  const isDocumentEmpty = (!hasSubstantialSize && contentWordCount < 15) || (!file && contentWordCount < 15) || ((file?.fileSize || 0) < 50 && contentWordCount < 15)
+  // 1. RÈGLE STRICTE : AUCUN POINT SI TRAVAIL NON RENDU, VIDE OU ILLISIBLE (< 15 mots exploitables)
+  const isDocumentEmpty = !file || contentWordCount < 15 || (file.fileSize || 0) < 50 && contentWordCount < 15
 
   if (isDocumentEmpty) {
-    const zeroCriteria: AiCriterion[] = [
-      {
-        name: "Critère 1 – Compréhension et respect de la consigne",
-        weightPct: 15,
-        level: 0,
-        levelLabel: "Niveau 0 – Non rendu / Document vide",
-        score: 0.0,
-        maxScore: 15,
-        comment: "Document vide ou non rendu : aucun travail exploitable remis. Aucun point attribué (0 pt)."
-      },
-      {
-        name: "Critère 2 – Exactitude des contenus",
-        weightPct: 25,
-        level: 0,
-        levelLabel: "Niveau 0 – Non rendu / Document vide",
-        score: 0.0,
-        maxScore: 25,
-        comment: "Aucun concept scientifique ou physiologique mobilisé."
-      },
-      {
-        name: "Critère 3 – Maîtrise de la méthode",
-        weightPct: 20,
-        level: 0,
-        levelLabel: "Niveau 0 – Non rendu / Document vide",
-        score: 0.0,
-        maxScore: 20,
-        comment: "Démarche méthodologique absente ou non évaluable."
-      },
-      {
-        name: "Critère 4 – Maîtrise technique et numérique",
-        weightPct: 20,
-        level: 0,
-        levelLabel: "Niveau 0 – Non rendu / Document vide",
-        score: 0.0,
-        maxScore: 20,
-        comment: "Aucun outil technologique, capteur ni traitement numérique exploité."
-      },
-      {
-        name: "Critère 5 – Analyse, interprétation et justification",
-        weightPct: 15,
-        level: 0,
-        levelLabel: "Niveau 0 – Non rendu / Document vide",
-        score: 0.0,
-        maxScore: 15,
-        comment: "Aucune analyse critique, justification physiologique ni recul observable."
-      },
-      {
-        name: "Critère 6 – Qualité et clarté de la production",
-        weightPct: 5,
-        level: 0,
-        levelLabel: "Niveau 0 – Non rendu / Document vide",
-        score: 0.0,
-        maxScore: 5,
-        comment: "Fichier non remis ou vide."
-      }
-    ]
+    const zeroCriteria = buildZeroCriteria("Niveau 0 – Non rendu / Document vide", [
+      "Document vide, illisible ou non rendu : aucun travail exploitable remis. Aucun point attribué (0 pt).",
+      "Aucun concept scientifique ou physiologique mobilisé.",
+      "Démarche méthodologique absente ou non évaluable.",
+      "Aucun outil technologique, capteur ni traitement numérique exploité.",
+      "Aucune analyse critique, justification physiologique ni recul observable.",
+      "Fichier non remis, vide ou sans texte extractible."
+    ])
 
-    const emptySummary = `❌ AUCUN POINT ATTRIBUÉ (0.0/20) : ${!file ? 'Exercice non rendu.' : 'Document vide ou inexploitable (' + contentWordCount + ' mot(s)).'} Conformément au barème académique officiel, un travail non rendu reçoit strictement 0/20.`
+    const emptySummary = `❌ AUCUN POINT ATTRIBUÉ (0.0/20) : ${!file ? 'Exercice non rendu.' : 'Document vide ou sans texte extractible (' + contentWordCount + ' mot(s)).'} Conformément au barème académique officiel, un travail non rendu ou vide reçoit strictement 0/20.`
 
     return {
       status: 'analyzed',
@@ -1312,29 +1288,29 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
       strengths: [],
       improvements: [
         `Déposer un document complété contenant l'intégralité du travail rédigé pour ${rubric.title}.`,
-        "Vérifier le contenu effectif du fichier (.docx, .xlsx ou .pdf) avant soumission.",
+        "Vérifier que votre fichier (.docx, .xlsx ou .pdf textuel) contient bien du texte ou des données lisibles avant soumission.",
         "Consulter les consignes et le document modèle sur la plateforme."
       ],
       nextSteps: [
-        "Télécharger le modèle de travail officiel (.docx ou Google Docs).",
+        "Télécharger le modèle de travail officiel (.docx, .xlsx ou Google Docs).",
         "Rédiger les réponses aux questions et études de cas.",
         "Déposer à nouveau le livrable complété pour analyse formative."
       ],
       detailedFeedback: emptySummary,
       correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Barème Strict Non Rendu 0 pt)'
+      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Barème Strict)'
     }
   }
 
-  // 2. EXTRACTION NORMALISÉE & ANALYSE PAR CLUSTERS CONCEPTUELS
-  const normalizedFull = normalizeTextForAi(rawCombined)
+  // 2. EXTRACTION NORMALISÉE & ANALYSE PAR CLUSTERS CONCEPTUELS (SUR CONTENU RÉEL UNIQUEMENT)
+  const normalizedFull = normalizeTextForAi(rawContent)
 
   const matchedClusters: ConceptCluster[] = []
   const missingClusters: ConceptCluster[] = []
 
   const clusters = rubric.conceptClusters || []
   clusters.forEach(cl => {
-    const isMatched = cl.keywords.some(kw => normalizedFull.includes(normalizeTextForAi(kw)))
+    const isMatched = cl.keywords.some(kw => matchesKeyword(normalizedFull, kw))
     if (isMatched) {
       matchedClusters.push(cl)
     } else {
@@ -1342,33 +1318,99 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     }
   })
 
-  // Concepts généraux du sport / physiologie
-  const matchedDomain = GENERIC_SPORT_TERMS.filter(term => normalizedFull.includes(normalizeTextForAi(term)))
+  const coreTopics = rubric.coreTopics || []
+  const matchedCoreTopics = coreTopics.filter(term => matchesKeyword(normalizedFull, term))
+  const matchedDomain = GENERIC_SPORT_TERMS.filter(term => matchesKeyword(normalizedFull, term))
 
-  // Ratios de couverture
+  // Détection croisée : le document correspond-il clairement à un AUTRE exercice ?
+  let bestOtherId = ''
+  let bestOtherTitle = ''
+  let bestOtherClusters = 0
+  for (const [otherId, otherRubric] of Object.entries(EXERCISE_RUBRICS)) {
+    if (otherId === targetExId) continue
+    const otherMatches = (otherRubric.conceptClusters || []).filter(cl =>
+      cl.keywords.some(kw => matchesKeyword(normalizedFull, kw))
+    ).length
+    if (otherMatches > bestOtherClusters) {
+      bestOtherClusters = otherMatches
+      bestOtherId = otherId
+      bestOtherTitle = otherRubric.title
+    }
+  }
+  const isWrongExercise = matchedClusters.length <= 1 && bestOtherClusters >= 3 && bestOtherClusters >= matchedClusters.length + 2
+
+  // Détection stricte du hors-sujet : s'applique à TOUS les types de fichiers (Word, PDF, Excel, texte)
+  const isNoConceptMatch = matchedClusters.length === 0 && matchedCoreTopics.length <= 1
+  const isOffTopic = isNoConceptMatch || isWrongExercise
+
+  if (isOffTopic) {
+    const offTopicReason = isWrongExercise
+      ? `Document déposé au mauvais endroit : le contenu correspond à « ${bestOtherTitle} » et non à « ${rubric.title} ».`
+      : `Contenu hors-sujet : aucun concept spécifique attendu pour « ${rubric.title} » n'a été détecté.`
+
+    const zeroCriteria = buildZeroCriteria("Niveau 0 – Hors-sujet / Non conforme", [
+      offTopicReason,
+      "Aucun concept scientifique ou méthodologique attendu pour cet exercice n'est mobilisé.",
+      "La démarche ne répond pas aux consignes de l'exercice sélectionné.",
+      "Les outils ou traitements attendus pour cet exercice sont absents.",
+      "Aucune justification pertinente par rapport aux études de cas demandées.",
+      "Document non recevable pour cet exercice (hors-sujet ou mauvais fichier)."
+    ])
+
+    const offSummary = isWrongExercise
+      ? `⚠️ MAUVAIS EXERCICE DÉTECTÉ (0.0/20) : Le fichier remis semble correspondre à « ${bestOtherTitle} » (${bestOtherClusters} notions détectées) plutôt qu'à « ${rubric.title} ». Veuillez déposer le bon fichier.`
+      : `⚠️ ALERTE HORS-SUJET (0.0/20) : Le document remis ne correspond pas aux consignes de « ${rubric.title} ». Aucun des concepts attendus (${clusters.length} composantes) n'a été identifié.`
+
+    return {
+      status: 'analyzed',
+      suggestedScore: 0.0,
+      maxScore: 20,
+      totalPoints100: 0.0,
+      criteriaTable: zeroCriteria,
+      summary: offSummary,
+      strengths: [],
+      improvements: [
+        isWrongExercise
+          ? `Vérifier le fichier sélectionné : vous avez déposé un travail correspondant à « ${bestOtherTitle} ».`
+          : `Relire attentivement les consignes de « ${rubric.title} ».`,
+        `Produire le livrable attendu : ${rubric.expectedDeliverable}`,
+        "Déposer le document réellement complété pour cet exercice."
+      ],
+      nextSteps: [
+        "Consulter la fiche d'exercice sur la plateforme.",
+        "Vérifier le contenu du fichier avant un nouveau dépôt."
+      ],
+      detailedFeedback: offSummary,
+      correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
+      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)'
+    }
+  }
+
+  // Ratios de couverture (sans plancher artificiel)
   const totalClusters = Math.max(1, clusters.length)
   const r_concept = matchedClusters.length / totalClusters
-  const r_domain = Math.min(1.0, matchedDomain.length / 8.0)
+  const r_core = Math.min(1.0, matchedCoreTopics.length / Math.max(4, Math.min(8, Math.ceil(coreTopics.length * 0.45))))
+  const r_domain = Math.min(1.0, matchedDomain.length / 6.0)
 
   // Détection des marqueurs techniques et méthodologiques
-  const hasLimits = /limite|biais|inconvenient|imprecision|derivation|estimation|fiabilite|validite|artefact|deriver|recul|bruit|perte|decrochage|derive/i.test(rawCombined)
-  const hasJustifications = /parce que|justification|permet de|en raison|car|objectif|protocole|afin de|pour mesurer|choisi|pertinent|justifie|argument|recommandation/i.test(rawCombined)
-  const hasHzOrMath = /hz|hertz|ms|milliseconde|km\/h|m\/s|w\/kg|watt|joule|echantillonnage|formule|ratio|ecart-type|moyenne|z-score|acwr|rpe|1rm|vma|cmj|g\/kg|ftp|pmax/i.test(rawCombined)
-  const r_tech = 0.5 * (hasHzOrMath ? 0.95 : 0.25) + 0.5 * (hasJustifications ? 0.95 : (rubric.requiresLimits ? 0.25 : 0.65))
+  const hasLimits = /limite|biais|inconvenient|imprecision|derivation|estimation|fiabilite|validite|artefact|deriver|recul|bruit|perte|decrochage|derive/i.test(rawContent)
+  const hasJustifications = /parce que|justification|permet de|en raison|car|objectif|protocole|afin de|pour mesurer|choisi|pertinent|justifie|argument|recommandation/i.test(rawContent)
+  const hasHzOrMath = /hz|hertz|ms|milliseconde|km\/h|m\/s|w\/kg|watt|joule|echantillonnage|formule|ratio|ecart-type|moyenne|z-score|acwr|rpe|1rm|vma|cmj|g\/kg|ftp|pmax/i.test(rawContent)
+  const r_tech =
+    0.40 * (hasHzOrMath ? 1.0 : 0.15) +
+    0.40 * (hasJustifications ? 1.0 : 0.15) +
+    0.20 * (rubric.requiresLimits ? (hasLimits ? 1.0 : 0.10) : 0.80)
 
-  // Ratio de profondeur et densité (ajusté pour tableurs Excel vs rapports Word/PDF)
+  // Ratio de profondeur et densité (sans plancher artificiel sur .xlsx)
   const r_depth = isXlsx
-    ? Math.max(0.65, Math.min(1.0, contentWordCount / 40.0))
-    : Math.min(1.0, contentWordCount / Math.max(50, rubric.minExpectedWords * 0.65))
-
-  // Détection du hors-sujet strict : uniquement si texte intelligible substantiel (>= 40 mots) mais 0 concept du cours et 0 terme sportif
-  const isOffTopic = !isBinaryDoc && contentWordCount >= 40 && matchedClusters.length === 0 && matchedDomain.length === 0
+    ? Math.min(1.0, contentWordCount / 60.0)
+    : Math.min(1.0, contentWordCount / Math.max(60, rubric.minExpectedWords))
 
   const criteriaTable: AiCriterion[] = []
 
   // CRITÈRE 1 – COMPRÉHENSION ET RESPECT DE LA CONSIGNE (15 %)
-  const q1 = isOffTopic ? 0.15 : (0.70 * r_concept + 0.18 * r_depth + 0.12 * r_domain)
-  const c1_score = Math.min(15.0, Math.round(15.0 * (0.15 + 0.82 * q1) * 10) / 10)
+  const q1 = 0.65 * r_concept + 0.20 * r_depth + 0.15 * r_core
+  const c1_score = Math.min(15.0, Math.round(15.0 * q1 * 10) / 10)
   const c1_ratio = c1_score / 15.0
   let c1_level = 1
   let c1_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
@@ -1381,7 +1423,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     c1_level = 3
     c1_label = "Niveau 3 – Maîtrise satisfaisante"
     c1_comment = `Consigne bien respectée : ${matchedClusters.length}/${totalClusters} composantes sont traitées avec cohérence et structure.`
-  } else if (c1_ratio >= 0.52) {
+  } else if (c1_ratio >= 0.50) {
     c1_level = 2
     c1_label = "Niveau 2 – Maîtrise partielle (En cours)"
     c1_comment = `Consigne globalement comprise : ${matchedClusters.length}/${totalClusters} composantes abordées. Plusieurs aspects clés demandent à être complétés.`
@@ -1397,8 +1439,8 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   })
 
   // CRITÈRE 2 – EXACTITUDE DES CONTENUS (25 %)
-  const q2 = isOffTopic ? 0.15 : (0.65 * r_concept + 0.20 * r_domain + 0.15 * r_tech)
-  const c2_score = Math.min(25.0, Math.round(25.0 * (0.15 + 0.82 * q2) * 10) / 10)
+  const q2 = 0.65 * r_concept + 0.20 * r_core + 0.15 * r_tech
+  const c2_score = Math.min(25.0, Math.round(25.0 * q2 * 10) / 10)
   const c2_ratio = c2_score / 25.0
   let c2_level = 1
   let c2_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
@@ -1411,7 +1453,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     c2_level = 3
     c2_label = "Niveau 3 – Maîtrise satisfaisante"
     c2_comment = `Bonne exactitude scientifique (${matchedClusters.length} composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé.`
-  } else if (c2_ratio >= 0.52) {
+  } else if (c2_ratio >= 0.50) {
     c2_level = 2
     c2_label = "Niveau 2 – Maîtrise partielle (En cours)"
     c2_comment = `Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider.`
@@ -1427,8 +1469,8 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   })
 
   // CRITÈRE 3 – MAÎTRISE DE LA MÉTHODE (20 %)
-  const q3 = isOffTopic ? 0.15 : (0.55 * r_concept + 0.25 * r_tech + 0.20 * r_depth)
-  const c3_score = Math.min(20.0, Math.round(20.0 * (0.15 + 0.82 * q3) * 10) / 10)
+  const q3 = 0.50 * r_concept + 0.30 * r_tech + 0.20 * r_depth
+  const c3_score = Math.min(20.0, Math.round(20.0 * q3 * 10) / 10)
   const c3_ratio = c3_score / 20.0
   let c3_level = 1
   let c3_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
@@ -1441,7 +1483,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     c3_level = 3
     c3_label = "Niveau 3 – Maîtrise satisfaisante"
     c3_comment = "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
-  } else if (c3_ratio >= 0.52) {
+  } else if (c3_ratio >= 0.50) {
     c3_level = 2
     c3_label = "Niveau 2 – Maîtrise partielle (En cours)"
     c3_comment = "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
@@ -1457,8 +1499,8 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   })
 
   // CRITÈRE 4 – MAÎTRISE TECHNIQUE ET NUMÉRIQUE (20 %)
-  const q4 = isOffTopic ? 0.15 : (0.50 * r_concept + 0.30 * r_tech + 0.20 * (isXlsx ? 0.95 : 0.75))
-  const c4_score = Math.min(20.0, Math.round(20.0 * (0.15 + 0.82 * q4) * 10) / 10)
+  const q4 = 0.50 * r_concept + 0.35 * r_tech + 0.15 * r_core
+  const c4_score = Math.min(20.0, Math.round(20.0 * q4 * 10) / 10)
   const c4_ratio = c4_score / 20.0
   let c4_level = 1
   let c4_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
@@ -1471,7 +1513,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     c4_level = 3
     c4_label = "Niveau 3 – Maîtrise satisfaisante"
     c4_comment = "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
-  } else if (c4_ratio >= 0.52) {
+  } else if (c4_ratio >= 0.50) {
     c4_level = 2
     c4_label = "Niveau 2 – Maîtrise partielle (En cours)"
     c4_comment = "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
@@ -1487,8 +1529,8 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   })
 
   // CRITÈRE 5 – ANALYSE, INTERPRÉTATION ET JUSTIFICATION (15 %)
-  const q5 = isOffTopic ? 0.15 : (0.50 * r_concept + 0.30 * r_tech + 0.20 * r_domain)
-  const c5_score = Math.min(15.0, Math.round(15.0 * (0.15 + 0.82 * q5) * 10) / 10)
+  const q5 = 0.45 * r_concept + 0.35 * r_tech + 0.20 * r_domain
+  const c5_score = Math.min(15.0, Math.round(15.0 * q5 * 10) / 10)
   const c5_ratio = c5_score / 15.0
   let c5_level = 1
   let c5_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
@@ -1501,7 +1543,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     c5_level = 3
     c5_label = "Niveau 3 – Maîtrise satisfaisante"
     c5_comment = "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
-  } else if (c5_ratio >= 0.52) {
+  } else if (c5_ratio >= 0.50) {
     c5_level = 2
     c5_label = "Niveau 2 – Maîtrise partielle (En cours)"
     c5_comment = "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
@@ -1517,8 +1559,8 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   })
 
   // CRITÈRE 6 – QUALITÉ ET CLARTÉ DE LA PRODUCTION (5 %)
-  const q6 = isOffTopic ? 0.20 : (0.45 * r_depth + 0.35 * r_concept + 0.20 * r_domain)
-  const c6_score = Math.min(5.0, Math.round(5.0 * (0.20 + 0.78 * q6) * 10) / 10)
+  const q6 = 0.50 * r_depth + 0.30 * r_concept + 0.20 * r_core
+  const c6_score = Math.min(5.0, Math.round(5.0 * q6 * 10) / 10)
   const c6_ratio = c6_score / 5.0
   let c6_level = 1
   let c6_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
@@ -1531,7 +1573,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     c6_level = 3
     c6_label = "Niveau 3 – Maîtrise satisfaisante"
     c6_comment = "Bonne lisibilité globale, document clair, bien organisé et exploitable."
-  } else if (c6_ratio >= 0.52) {
+  } else if (c6_ratio >= 0.50) {
     c6_level = 2
     c6_label = "Niveau 2 – Maîtrise partielle (En cours)"
     c6_comment = "Document lisible et compréhensible, structure générale correcte."
@@ -1549,7 +1591,6 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   const totalPoints100 = Math.round(criteriaTable.reduce((acc, c) => acc + c.score, 0) * 10) / 10
   const suggestedScore = Math.round((totalPoints100 / 5) * 10) / 10
 
-  // Construction dynamique des points forts et axes d'amélioration contextualisés
   const matchedLabels = matchedClusters.map(c => c.label)
   const missingLabels = missingClusters.map(c => c.label)
 
@@ -1558,21 +1599,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   let improvements: string[] = []
   let nextSteps: string[] = []
 
-  if (isOffTopic) {
-    summary = `⚠️ ALERTE HORS-SUJET : Le document remis ne correspond pas aux attendus de ${rubric.title}. Aucun concept spécifique n'a pu être validé.`
-    strengths = [
-      "Le fichier a été correctement transmis via la plateforme."
-    ]
-    improvements = [
-      `Vérifier le sujet de l'exercice : ${rubric.title}.`,
-      `Produire le livrable attendu : ${rubric.expectedDeliverable}`,
-      "Consulter les consignes officielles avant un nouveau dépôt."
-    ]
-    nextSteps = [
-      "Consulter la fiche d'exercice sur la plateforme.",
-      "Télécharger le document modèle et compléter votre analyse."
-    ]
-  } else if (suggestedScore >= 16.0) {
+  if (suggestedScore >= 16.0) {
     summary = `🌟 Devoir remarquable et d'une grande rigueur professionnelle pour ${rubric.title} (${suggestedScore}/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.`
     strengths = [
       `Validation de ${matchedClusters.length}/${totalClusters} composantes clés : ${matchedLabels.slice(0, 3).join(', ')}${matchedLabels.length > 3 ? ' et autres' : ''}.`,
