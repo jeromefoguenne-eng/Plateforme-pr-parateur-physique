@@ -746,8 +746,8 @@ export const INITIAL_REAL_FILES = [
         "Consolider le reporting vers le tableau de bord de charge."
       ],
       "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (15.8/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -841,8 +841,8 @@ export const INITIAL_REAL_FILES = [
         "Consolider le reporting vers le tableau de bord de charge."
       ],
       "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (15.7/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -862,16 +862,16 @@ export const INITIAL_REAL_FILES = [
     "extractedText": "ANALYSE LOGICIELS DU PRÉPARATEUR PHYSIQUE\nMaxim Legentil\n10 cas : Athlete Monitoring Kitman Labs, Kinovea vidéo, TeamBuildr musculation, GoldenCheetah WKO5 cyclisme, Excel Power Query, MyJump Lab, Google Forms Hooper, GymAware VBT, Catapult OpenField, Agent IA Python.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 14.6,
+      "suggestedScore": 14.5,
       "maxScore": 20,
-      "totalPoints100": 72.9,
+      "totalPoints100": 72.7,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 10.7,
+          "score": 10.6,
           "maxScore": 15,
           "comment": "Consigne bien respectée (10/10 composantes) et posture cohérente avec le métier de préparateur physique."
         },
@@ -889,7 +889,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 14.5,
+          "score": 14.4,
           "maxScore": 20,
           "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
         },
@@ -921,7 +921,7 @@ export const INITIAL_REAL_FILES = [
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (14.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (14.5/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
       "strengths": [
         "Bonne couverture des attendus (10/10 composantes identifiées) : Plateforme centralisée AMS (Kitman Labs, Athlete Monitoring), Analyse vidéo cinématique (Kinovea, Dartfish), Planification musculation (TeamBuildr, BridgeBuildr).",
         "Choix technologiques adaptés aux contraintes des athlètes.",
@@ -935,9 +935,9 @@ export const INITIAL_REAL_FILES = [
         "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
         "Consolider le reporting vers le tableau de bord de charge."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (14.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (14.5/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1028,8 +1028,8 @@ export const INITIAL_REAL_FILES = [
         "Vérifier le contenu du fichier avant un nouveau dépôt."
       ],
       "detailedFeedback": "⚠️ MAUVAIS EXERCICE DÉTECTÉ (0.0/20) : Le fichier remis semble correspondre à « Exercice 02.b — Quel outil pour quelle situation ? » (3 notions détectées) plutôt qu'à « Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste ». Veuillez déposer le bon fichier.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1124,8 +1124,8 @@ export const INITIAL_REAL_FILES = [
         "Consolider le reporting vers le tableau de bord de charge."
       ],
       "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 04 — Concevoir ses propres outils numériques de suivi (15.7/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1219,8 +1219,8 @@ export const INITIAL_REAL_FILES = [
         "Consolider le reporting vers le tableau de bord de charge."
       ],
       "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (14/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1242,14 +1242,14 @@ export const INITIAL_REAL_FILES = [
       "status": "analyzed",
       "suggestedScore": 10.4,
       "maxScore": 20,
-      "totalPoints100": 51.9,
+      "totalPoints100": 52.1,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.1,
+          "score": 8.2,
           "maxScore": 15,
           "comment": "Consigne globalement comprise (2/4 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
@@ -1294,7 +1294,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 5,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 2.6,
+          "score": 2.7,
           "maxScore": 5,
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
@@ -1314,8 +1314,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
       "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (10.4/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1409,8 +1409,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (7.4/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1504,8 +1504,8 @@ export const INITIAL_REAL_FILES = [
         "Consolider le reporting vers le tableau de bord de charge."
       ],
       "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (14.3/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1525,16 +1525,16 @@ export const INITIAL_REAL_FILES = [
     "extractedText": "POWER QUERY MONITORING NUTRITION\nEmma Lemaire\nTransformation automatisée des données de 12 nageurs, nettoyage des anomalies, calcul des ratios Glucides_g_kg et Proteines_g_kg. Plan de recharge glucidique ciblé.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 12.6,
+      "suggestedScore": 12.7,
       "maxScore": 20,
-      "totalPoints100": 63.1,
+      "totalPoints100": 63.6,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 9.1,
+          "score": 9.2,
           "maxScore": 15,
           "comment": "Consigne globalement comprise (4/5 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
@@ -1552,7 +1552,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 14.2,
+          "score": 14.5,
           "maxScore": 20,
           "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
         },
@@ -1577,14 +1577,14 @@ export const INITIAL_REAL_FILES = [
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3.4,
+          "level": 3,
+          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
+          "score": 3.5,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Bonne lisibilité globale, document clair, bien organisé et exploitable."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.7/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
       "strengths": [
         "4/5 composante(s) traitée(s) : Requête Power Query & Étapes de transformation, Monitoring nutritionnel glucides & protéines.",
         "Compréhension générale de la problématique athlétique abordée."
@@ -1599,9 +1599,9 @@ export const INITIAL_REAL_FILES = [
         "Relire attentivement les consignes détaillées de l'exercice.",
         "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.7/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1695,8 +1695,8 @@ export const INITIAL_REAL_FILES = [
         "Consolider le reporting vers le tableau de bord de charge."
       ],
       "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (13.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1791,8 +1791,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.6/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1887,8 +1887,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (9.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -1982,8 +1982,8 @@ export const INITIAL_REAL_FILES = [
         "Consolider le reporting vers le tableau de bord de charge."
       ],
       "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (13.1/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -2077,8 +2077,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -2172,8 +2172,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (8.3/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -2193,9 +2193,9 @@ export const INITIAL_REAL_FILES = [
     "extractedText": "SÉLECTION DES CAPTEURS EN PRÉPARATION PHYSIQUE\nAntoine Daltin\n10 situations : GPS 15Hz, plateformes de force CMJ, VBT GymAware, cellules sprint Witty, Polar H10, analyseur de lactate.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 10.6,
+      "suggestedScore": 11.4,
       "maxScore": 20,
-      "totalPoints100": 53.1,
+      "totalPoints100": 56.8,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
@@ -2211,7 +2211,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 25,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 17.8,
+          "score": 18.5,
           "maxScore": 25,
           "comment": "Bonne exactitude scientifique (6 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
@@ -2220,7 +2220,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 20,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 12.2,
+          "score": 13.2,
           "maxScore": 20,
           "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
         },
@@ -2229,7 +2229,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 8.9,
+          "score": 9.8,
           "maxScore": 20,
           "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
@@ -2238,9 +2238,9 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 4.8,
+          "score": 5.9,
           "maxScore": 15,
-          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
@@ -2252,7 +2252,7 @@ export const INITIAL_REAL_FILES = [
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (10.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (11.4/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
       "strengths": [
         "6/10 composante(s) traitée(s) : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Cellules photoélectriques (Sprint, vitesse Witty).",
         "Compréhension générale de la problématique athlétique abordée."
@@ -2266,9 +2266,9 @@ export const INITIAL_REAL_FILES = [
         "Relire attentivement les consignes détaillées de l'exercice.",
         "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (10.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (11.4/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -2363,8 +2363,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
       "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.2/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -2456,7 +2456,7 @@ export const INITIAL_REAL_FILES = [
         "Déposer à nouveau le livrable complété pour analyse formative."
       ],
       "detailedFeedback": "❌ AUCUN POINT ATTRIBUÉ (0.0/20) : Document vide ou sans texte extractible (14 mot(s)). Conformément au barème académique officiel, un travail non rendu ou vide reçoit strictement 0/20.",
-      "correctedAt": "2026-12-07 10:24",
+      "correctedAt": "2026-12-07 10:30",
       "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Barème Strict)"
     }
   },
@@ -2552,8 +2552,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (3.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -2648,8 +2648,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (5.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -2743,8 +2743,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -2835,8 +2835,8 @@ export const INITIAL_REAL_FILES = [
         "Vérifier le contenu du fichier avant un nouveau dépôt."
       ],
       "detailedFeedback": "⚠️ MAUVAIS EXERCICE DÉTECTÉ (0.0/20) : Le fichier remis semble correspondre à « Exercice 02.b — Quel outil pour quelle situation ? » (3 notions détectées) plutôt qu'à « Exercice 06 — Créer une application et un agent IA pour le préparateur physique ». Veuillez déposer le bon fichier.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -2930,8 +2930,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 01 — Quel capteur choisir ? (7.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3026,8 +3026,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (8.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3118,8 +3118,8 @@ export const INITIAL_REAL_FILES = [
         "Vérifier le contenu du fichier avant un nouveau dépôt."
       ],
       "detailedFeedback": "⚠️ ALERTE HORS-SUJET (0.0/20) : Le document remis ne correspond pas aux consignes de « Exercice 02.b — Quel outil pour quelle situation ? ». Aucun des concepts attendus (10 composantes) n'a été identifié.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3214,8 +3214,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3310,8 +3310,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (6.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3405,8 +3405,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (3.6/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3426,9 +3426,9 @@ export const INITIAL_REAL_FILES = [
     "extractedText": "SÉLECTION ET PROTOCOLE DES CAPTEURS EN SPORTS COLLECTIFS ET INDIVIDUELS\nAchile Capitaine\nPrésentation exhaustive des 10 capteurs : GNSS Catapult 10Hz, centrale inertielle IMU, cellules photoélectriques sprint, dynamomètre isocinétique, encodeur linéaire GymAware, plateforme ForceDecks, cardiofréquencemètre Polar.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 11.4,
+      "suggestedScore": 12.2,
       "maxScore": 20,
-      "totalPoints100": 57,
+      "totalPoints100": 60.8,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
@@ -3444,7 +3444,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 25,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 17.8,
+          "score": 18.5,
           "maxScore": 25,
           "comment": "Bonne exactitude scientifique (6 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
@@ -3453,7 +3453,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 20,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 12.6,
+          "score": 13.7,
           "maxScore": 20,
           "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
         },
@@ -3462,7 +3462,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 20,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 10.9,
+          "score": 11.8,
           "maxScore": 20,
           "comment": "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
         },
@@ -3471,9 +3471,9 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5.9,
+          "score": 7,
           "maxScore": 15,
-          "comment": "Interprétation des données en amorce (1 marqueur(s) d'analyse). Limites de mesure non abordées."
+          "comment": "Interprétation des données en amorce (1 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
@@ -3485,7 +3485,7 @@ export const INITIAL_REAL_FILES = [
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (11.4/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (12.2/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
       "strengths": [
         "6/10 composante(s) traitée(s) : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Accéléromètre / IMU inertiel (Rugby, chocs, orientation).",
         "Compréhension générale de la problématique athlétique abordée."
@@ -3499,9 +3499,9 @@ export const INITIAL_REAL_FILES = [
         "Relire attentivement les consignes détaillées de l'exercice.",
         "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (11.4/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (12.2/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3596,8 +3596,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (9.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3688,8 +3688,8 @@ export const INITIAL_REAL_FILES = [
         "Vérifier le contenu du fichier avant un nouveau dépôt."
       ],
       "detailedFeedback": "⚠️ ALERTE HORS-SUJET (0.0/20) : Le document remis ne correspond pas aux consignes de « Exercice 02.b — Quel outil pour quelle situation ? ». Aucun des concepts attendus (10 composantes) n'a été identifié.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3709,16 +3709,16 @@ export const INITIAL_REAL_FILES = [
     "extractedText": "NORMALISATION DE LA BASE DE DONNÉES DE CHARGE FOOTBALL U18\nAchile Capitaine\nTable Tidy Data, vérification des types de données, formules sans erreur.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 5.5,
+      "suggestedScore": 5.3,
       "maxScore": 20,
-      "totalPoints100": 27.3,
+      "totalPoints100": 26.7,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 3.1,
+          "score": 3,
           "maxScore": 15,
           "comment": "Consigne et ancrage métier partiels (1/5 composantes, 1 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
@@ -3736,7 +3736,7 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.3,
+          "score": 7,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
@@ -3763,12 +3763,12 @@ export const INITIAL_REAL_FILES = [
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 1.3,
+          "score": 1.1,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.3/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
         "Début de réflexion amorcé sur : Structuration des données & relations (Tidy Data).",
         "Volonté d'aborder les outils numériques de préparation physique."
@@ -3783,9 +3783,9 @@ export const INITIAL_REAL_FILES = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.3/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3880,8 +3880,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
       "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 04 — Concevoir ses propres outils numériques de suivi (12.3/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -3903,14 +3903,14 @@ export const INITIAL_REAL_FILES = [
       "status": "analyzed",
       "suggestedScore": 3.5,
       "maxScore": 20,
-      "totalPoints100": 17.4,
+      "totalPoints100": 17.5,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 2.7,
+          "score": 2.8,
           "maxScore": 15,
           "comment": "Consigne et ancrage métier partiels (0/5 composantes, 2 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
@@ -3975,8 +3975,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (3.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -4070,8 +4070,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (4.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   },
   {
@@ -4165,8 +4165,8 @@ export const INITIAL_REAL_FILES = [
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
       "detailedFeedback": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (9.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-12-07 10:24",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
+      "correctedAt": "2026-12-07 10:30",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)"
     }
   }
 ];

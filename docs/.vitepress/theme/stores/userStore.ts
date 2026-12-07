@@ -1,6 +1,7 @@
 import { reactive, computed, ref } from 'vue'
 import { cloudSync, cloudSyncState, DEFAULT_CLOUD_URL } from './cloudSync'
 import { INITIAL_REAL_USERS, INITIAL_REAL_FILES, INITIAL_REAL_SUBMISSIONS, INITIAL_REAL_QUIZZES, INITIAL_REAL_PROGRESS } from './prepaStudentSubmissionsData'
+import { OFFICIAL_CONSIGNES_SIGNATURES } from './officialConsignesData'
 
 export interface User {
   id: string
@@ -1398,8 +1399,87 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     }
   }
 
-  // 2. EXTRACTION NORMALISÉE & ANALYSE PAR CLUSTERS CONCEPTUELS (SUR CONTENU RÉEL UNIQUEMENT)
-  const normalizedFull = normalizeTextForAi(rawContent)
+  // 2. EXTRACTION NORMALISÉE & SUPPRESSION DES CONSIGNES OFFICIELLES (POUR ÉVALUER UNIQUEMENT LE TRAVAIL RÉEL DE L'ÉTUDIANT)
+  const normalizedRaw = normalizeTextForAi(rawContent)
+  let studentOnlyNormalized = ` ${normalizedRaw} `
+  const consignesHitsByEx: Record<string, number> = {}
+  let totalConsignesHits = 0
+  let bestConsignesEx = ''
+  let bestConsignesHits = 0
+
+  for (const [exId, sigs] of Object.entries(OFFICIAL_CONSIGNES_SIGNATURES)) {
+    let hits = 0
+    for (const sig of sigs) {
+      if (studentOnlyNormalized.includes(` ${sig} `) || studentOnlyNormalized.includes(sig)) {
+        hits++
+        studentOnlyNormalized = studentOnlyNormalized.split(sig).join(' ')
+      }
+    }
+    if (hits > 0) {
+      consignesHitsByEx[exId] = hits
+      totalConsignesHits += hits
+      if (hits > bestConsignesHits) {
+        bestConsignesHits = hits
+        bestConsignesEx = exId
+      }
+    }
+  }
+
+  const rawWordCount = normalizedRaw ? normalizedRaw.split(' ').filter(Boolean).length : 0
+  const normalizedFull = studentOnlyNormalized.replace(/\s+/g, ' ').trim()
+  const studentOnlyWordCount = normalizedFull ? normalizedFull.split(' ').filter(Boolean).length : 0
+
+  // Détection stricte des consignes vierges / fichier non complété / consignes d'un autre exercice
+  const isUntouchedTemplate = totalConsignesHits >= 3 && studentOnlyWordCount < 25
+  const isWrongExerciseConsignes =
+    !!bestConsignesEx &&
+    bestConsignesEx !== targetExId &&
+    bestConsignesHits >= 4 &&
+    (consignesHitsByEx[targetExId] || 0) === 0
+
+  if (isUntouchedTemplate || isWrongExerciseConsignes) {
+    const otherTitle = bestConsignesEx ? (EXERCISE_RUBRICS[bestConsignesEx]?.title || bestConsignesEx) : ''
+    const isOther = !!bestConsignesEx && bestConsignesEx !== targetExId
+    const reason = isOther
+      ? `Mauvais exercice / consignes non complétées : le fichier contient les consignes de « ${otherTitle} » sans travail personnel répondant à « ${rubric.title} ».`
+      : `Document non complété : le fichier déposé ne contient que les consignes officielles (${totalConsignesHits} blocs d'énoncé) sans réponses rédigées.`
+
+    const zeroCriteria = buildZeroCriteria("Niveau 0 – Consignes vierges / Mauvais exercice", [
+      reason,
+      "Aucune réponse personnelle ni contenu scientifique rédigé par l'étudiant.",
+      "Aucune démarche personnelle observable en dehors de l'énoncé.",
+      "Aucun traitement numérique ou outil personnel produit.",
+      "Aucune analyse ni interprétation personnelle.",
+      "Document vierge ou inapproprié pour cet exercice (0/20)."
+    ])
+
+    const tplSummary = isOther
+      ? `⚠️ MAUVAIS EXERCICE / CONSIGNES DÉPOSÉES (0.0/20) : Vous avez déposé les consignes de « ${otherTitle} » au lieu de votre travail pour « ${rubric.title} ». Aucun point attribué.`
+      : `⚠️ CONSIGNES VIERGES / NON COMPLÉTÉ (0.0/20) : Vous avez déposé l'énoncé officiel sans rédiger vos réponses (${studentOnlyWordCount} mot(s) personnel(s)). Veuillez compléter le document avant de le soumettre.`
+
+    return {
+      status: 'analyzed',
+      suggestedScore: 0.0,
+      maxScore: 20,
+      totalPoints100: 0.0,
+      criteriaTable: zeroCriteria,
+      summary: tplSummary,
+      strengths: [],
+      improvements: [
+        isOther
+          ? `Déposer le travail correspondant à « ${rubric.title} » (et non l'énoncé de « ${otherTitle} »).`
+          : `Rédiger vos propres réponses, justifications et analyses dans le document pour « ${rubric.title} ».`,
+        `Livrable attendu : ${rubric.expectedDeliverable}`
+      ],
+      nextSteps: [
+        "Ouvrir le fichier et vérifier que vos réponses personnelles y figurent bien.",
+        "Redéposer le document complété dans votre Espace Membre."
+      ],
+      detailedFeedback: tplSummary,
+      correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
+      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)'
+    }
+  }
 
   const matchedClusters: ConceptCluster[] = []
   const missingClusters: ConceptCluster[] = []
@@ -1418,7 +1498,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   const matchedCoreTopics = coreTopics.filter(term => matchesKeyword(normalizedFull, term))
   const matchedDomain = GENERIC_SPORT_TERMS.filter(term => matchesKeyword(normalizedFull, term))
 
-  // Détection croisée : le document correspond-il clairement à un AUTRE exercice ?
+  // Détection croisée : le contenu personnel correspond-il clairement à un AUTRE exercice ?
   let bestOtherId = ''
   let bestOtherTitle = ''
   let bestOtherClusters = 0
@@ -1478,27 +1558,27 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
       ],
       detailedFeedback: offSummary,
       correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)'
+      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)'
     }
   }
 
-  // Ratios de couverture (sans plancher artificiel)
+  // Ratios de couverture (sans plancher artificiel, évalués uniquement sur studentOnlyNormalized)
   const totalClusters = Math.max(1, clusters.length)
   const r_concept = matchedClusters.length / totalClusters
   const r_core = Math.min(1.0, matchedCoreTopics.length / Math.max(4, Math.min(8, Math.ceil(coreTopics.length * 0.45))))
   const r_domain = Math.min(1.0, matchedDomain.length / 6.0)
 
-  // Détection des marqueurs techniques et méthodologiques
-  const hasLimits = /limite|biais|inconvenient|imprecision|derivation|estimation|fiabilite|validite|artefact|deriver|recul|bruit|perte|decrochage|derive/i.test(rawContent)
-  const hasJustifications = /parce que|justification|permet de|en raison|car|objectif|protocole|afin de|pour mesurer|choisi|pertinent|justifie|argument|recommandation/i.test(rawContent)
-  const hasHzOrMath = /hz|hertz|ms|milliseconde|km\/h|m\/s|w\/kg|watt|joule|echantillonnage|formule|ratio|ecart-type|moyenne|z-score|acwr|rpe|1rm|vma|cmj|g\/kg|ftp|pmax/i.test(rawContent)
+  // Détection des marqueurs techniques et méthodologiques sur le texte personnel de l'étudiant
+  const hasLimits = /limite|biais|inconvenient|imprecision|derivation|estimation|fiabilite|validite|artefact|deriver|recul|bruit|perte|decrochage|derive/i.test(normalizedFull)
+  const hasJustifications = /parce que|justification|permet de|en raison|car|objectif|protocole|afin de|pour mesurer|choisi|pertinent|justifie|argument|recommandation/i.test(normalizedFull)
+  const hasHzOrMath = /hz|hertz|ms|milliseconde|km h|m s|w kg|watt|joule|echantillonnage|formule|ratio|ecart type|moyenne|z score|acwr|rpe|1rm|vma|cmj|g kg|ftp|pmax/i.test(normalizedFull)
   const r_tech =
     0.40 * (hasHzOrMath ? 1.0 : 0.15) +
     0.40 * (hasJustifications ? 1.0 : 0.15) +
     0.20 * (rubric.requiresLimits ? (hasLimits ? 1.0 : 0.10) : 0.80)
 
   const isPdf = (file?.originalFileName || '').toLowerCase().endsWith('.pdf') || (file?.fileType || '').includes('pdf')
-  const needsTeacherVisualCheck = (isXlsx || isPdf) && (file?.fileSize || 0) >= 10000 && contentWordCount < 50
+  const needsTeacherVisualCheck = (isXlsx || isPdf) && (file?.fileSize || 0) >= 10000 && studentOnlyWordCount < 50
 
   // 3 dimensions explicites demandées :
   // 1) Pertinence métier de préparateur physique
@@ -1521,10 +1601,10 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   const hasDataInterpretation = matchedInterpTerms.length >= 2 || (hasJustifications && matchedInterpTerms.length >= 1)
   const r_interp = Math.min(1.0, (matchedInterpTerms.length + (hasJustifications ? 1.5 : 0) + (hasLimits ? 1.0 : 0)) / 5.5)
 
-  // Ratio de profondeur et densité (sans plancher artificiel sur .xlsx)
+  // Ratio de profondeur et densité sur le texte personnel uniquement
   const r_depth = isXlsx
-    ? Math.min(1.0, contentWordCount / 60.0)
-    : Math.min(1.0, contentWordCount / Math.max(60, rubric.minExpectedWords))
+    ? Math.min(1.0, studentOnlyWordCount / 60.0)
+    : Math.min(1.0, studentOnlyWordCount / Math.max(60, rubric.minExpectedWords))
 
   const criteriaTable: AiCriterion[] = []
 
@@ -1803,7 +1883,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     nextSteps,
     detailedFeedback: summary,
     correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-    modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)'
+    modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)'
   }
 }
 
@@ -1933,9 +2013,9 @@ export const userStore = {
       })
     }
 
-    // Recalcul objectif automatique et précis de tous les devoirs avec la grille v2.2 (Métier PP, Excel & Interprétation)
+    // Recalcul objectif automatique et précis de tous les devoirs avec la grille v3.0
     state.submittedFiles.forEach(f => {
-      if (!f.aiCorrection || !f.aiCorrection.modelUsed?.includes('v2.2')) {
+      if (!f.aiCorrection || !f.aiCorrection.modelUsed?.includes('v3.0')) {
         f.aiCorrection = generateCriteriaBasedAiCorrection(f, f.extractedText || '', '')
         filesChanged = true
       }
