@@ -604,30 +604,36 @@ function getWordDownloadUrl(fileBase) {
       </div>
 
       <!-- KPI BANNER ÉTUDIANT -->
-      <div v-if="studentEvaluation" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+      <div v-if="studentEvaluation" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+        <div style="padding: 1rem; background: var(--vp-c-bg-soft); border-radius: 10px; border: 1px solid var(--vp-c-divider); text-align: center;">
+          <small style="color: var(--vp-c-text-2); display: block; font-weight: 600;">COURS Q1 (/20)</small>
+          <span style="font-size: 1.5rem; font-weight: 800; color: var(--vp-c-brand-1);">
+            {{ studentEvaluation.q1.totalOutOf20 }} / 20
+          </span>
+          <small style="display: block; color: var(--vp-c-text-2); font-size: 0.78rem;">{{ studentEvaluation.q1.totalScore }} / 100 pts</small>
+        </div>
+        <div style="padding: 1rem; background: var(--vp-c-bg-soft); border-radius: 10px; border: 1px solid var(--vp-c-divider); text-align: center;">
+          <small style="color: var(--vp-c-text-2); display: block; font-weight: 600;">COURS Q2 (/20)</small>
+          <span style="font-size: 1.5rem; font-weight: 800; color: #0284c7;">
+            {{ studentEvaluation.q2.totalOutOf20 }} / 20
+          </span>
+          <small style="display: block; color: var(--vp-c-text-2); font-size: 0.78rem;">{{ studentEvaluation.q2.totalScore }} / 100 pts</small>
+        </div>
         <div style="padding: 1rem; background: var(--vp-c-bg-soft); border-radius: 10px; border: 1px solid var(--vp-c-divider); text-align: center;">
           <small style="color: var(--vp-c-text-2); display: block; font-weight: 600;">PROGRESSION GLOBALE</small>
           <span style="font-size: 1.5rem; font-weight: 800; color: #10b981;">
             {{ studentEvaluation.percentage }}%
           </span>
+          <small style="display: block; color: var(--vp-c-text-2); font-size: 0.78rem;">{{ studentEvaluation.totalScore }} / {{ studentEvaluation.totalMax }} pts</small>
         </div>
         <div style="padding: 1rem; background: var(--vp-c-bg-soft); border-radius: 10px; border: 1px solid var(--vp-c-divider); text-align: center;">
-          <small style="color: var(--vp-c-text-2); display: block; font-weight: 600;">NOTE COURANTE SUR 20</small>
-          <span style="font-size: 1.5rem; font-weight: 800; color: var(--vp-c-brand-1);">
-            {{ studentEvaluation.totalOutOf20 }} / 20
+          <small style="color: var(--vp-c-text-2); display: block; font-weight: 600;">STATUT Q1 / Q2</small>
+          <span :style="{ fontSize: '1.1rem', fontWeight: '800', color: studentEvaluation.q1.isPassing ? '#10b981' : '#ea580c' }">
+            Q1 : {{ studentEvaluation.q1.isPassing ? '✓ Admis' : '⏳ En cours' }}
           </span>
-        </div>
-        <div style="padding: 1rem; background: var(--vp-c-bg-soft); border-radius: 10px; border: 1px solid var(--vp-c-divider); text-align: center;">
-          <small style="color: var(--vp-c-text-2); display: block; font-weight: 600;">POINTS ACQUIS</small>
-          <span style="font-size: 1.5rem; font-weight: 800;">
-            {{ studentEvaluation.totalScore }} / {{ studentEvaluation.totalMax }} pts
-          </span>
-        </div>
-        <div style="padding: 1rem; background: var(--vp-c-bg-soft); border-radius: 10px; border: 1px solid var(--vp-c-divider); text-align: center;">
-          <small style="color: var(--vp-c-text-2); display: block; font-weight: 600;">STATUT ACADÉMIQUE</small>
-          <span :style="{ fontSize: '1.2rem', fontWeight: '800', color: studentEvaluation.isPassing ? '#10b981' : '#ea580c' }">
-            {{ studentEvaluation.isPassing ? '✓ Admis' : '⏳ En cours' }}
-          </span>
+          <small :style="{ display: 'block', fontSize: '0.82rem', fontWeight: '700', color: studentEvaluation.q2.isPassing ? '#10b981' : '#ea580c' }">
+            Q2 : {{ studentEvaluation.q2.isPassing ? '✓ Admis' : '⏳ En cours' }}
+          </small>
         </div>
       </div>
 
@@ -863,12 +869,12 @@ function getWordDownloadUrl(fileBase) {
         </div>
       </div>
 
-      <!-- ONGLET 3 : RELEVÉ OFFICIEL & PONDÉRATION SUR 100 POINTS / 20 -->
+      <!-- ONGLET 3 : RELEVÉ OFFICIEL & PONDÉRATION SUR 100 POINTS / 20 (Q1 & Q2) -->
       <div v-if="activeTab === 'evaluation'">
         <div style="background: var(--vp-c-bg-soft); border-radius: 12px; border: 1px solid var(--vp-c-divider); padding: 1.5rem; margin-bottom: 1.5rem;">
-          <h3 style="margin-top: 0; color: var(--vp-c-brand-1);">🏆 Synthèse Officielle des Évaluations (Barème sur 100 Points / 20)</h3>
+          <h3 style="margin-top: 0; color: var(--vp-c-brand-1);">🏆 Synthèse Officielle des Évaluations (Cours Q1 &amp; Cours Q2)</h3>
           <p style="font-size: 0.95rem; color: var(--vp-c-text-2); margin-bottom: 1rem;">
-            L'évaluation du cours s'articule autour de 9 composantes pondérées (les 7 quiz en ligne + 8 devoirs pratiques) représentant 100 points, automatiquement ramenées à une note finale sur 20.
+            La pondération est répartie sur deux cours distincts : <strong>Quadrimestre 1</strong> (Quiz + Exercices 01 à 04 = 100 pts) et <strong>Quadrimestre 2</strong> (Exercices 05 à 07 = 100 pts). Chaque total sur 100 est ramené sur 20 points.
           </p>
 
           <div style="padding: 12px 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; margin-bottom: 1.25rem; font-size: 0.9rem; color: #1e40af;">
@@ -878,76 +884,96 @@ function getWordDownloadUrl(fileBase) {
             </p>
           </div>
 
-          <!-- TABLEAU COMPARATIF POUR L'ÉTUDIANT -->
-          <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
-              <thead>
-                <tr style="background: var(--vp-c-bg); border-bottom: 2px solid var(--vp-c-divider); text-align: left;">
-                  <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider);">Composante d'Évaluation</th>
-                  <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">Pondération</th>
-                  <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">Statut</th>
-                  <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">🤖 Suggestion IA</th>
-                  <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">👨‍🏫 Note Officielle</th>
-                  <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider);">Commentaire</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="it in (studentEvaluation?.items || [])" :key="it.id" :style="{ background: it.category === 'final' ? '#fdf4ff' : 'var(--vp-c-bg)' }">
-                  <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider);">
-                    <strong>{{ it.title }}</strong>
-                  </td>
-                  <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center; font-weight: 700;">
-                    {{ it.maxPoints }} pts ({{ it.weightPct }}%)
-                  </td>
-                  <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">
-                    <span :style="{
-                      display: 'inline-block',
-                      padding: '2px 8px',
-                      borderRadius: '12px',
-                      fontSize: '0.8rem',
-                      fontWeight: '700',
-                      background: it.completed ? '#ecfdf5' : (it.isOverdue ? '#fee2e2' : '#f1f5f9'),
-                      color: it.completed ? '#047857' : (it.isOverdue ? '#991b1b' : '#64748b')
-                    }">
-                      {{ it.completed ? '✓ Rendu' : (it.isOverdue ? '⚠️ En retard' : '⏳ En attente') }}
-                    </span>
-                  </td>
-                  <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">
-                    <span v-if="it.completed" style="color: #0284c7; font-weight: 700;">
-                      {{ it.aiScore }} / {{ it.maxPoints }}
-                    </span>
-                    <span v-else style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; background: #fee2e2; color: #991b1b;" title="Exercice non rendu : 0 pt">
-                      0 / {{ it.maxPoints }}
-                    </span>
-                  </td>
-                  <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">
-                    <strong :style="{ fontSize: '1.05rem', color: it.completed || it.teacherScore > 0 ? 'var(--vp-c-brand-1)' : '#991b1b' }">
-                      {{ it.teacherScore }} / {{ it.maxPoints }}
-                    </strong>
-                  </td>
-                  <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); font-size: 0.85rem; color: var(--vp-c-text-2);">
-                    {{ it.feedback || it.aiSummary || (!it.completed ? 'Exercice non rendu (0 pt)' : 'En attente') }}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- CARTOUCHE DE RÉCAPITULATIF ÉTUDIANT -->
-          <div style="margin-top: 1.5rem; padding: 1.25rem; background: var(--vp-c-bg); border-radius: 10px; border: 2px solid var(--vp-c-brand-1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-            <div>
-              <span style="font-size: 0.85rem; font-weight: 700; color: var(--vp-c-text-2); display: block;">BILAN ACADÉMIQUE OFFICIEL</span>
-              <strong style="font-size: 1.8rem; color: var(--vp-c-brand-1);">
-                {{ studentEvaluation?.totalOutOf20 }} / 20
-              </strong>
-              <span style="font-size: 0.95rem; color: var(--vp-c-text-2); margin-left: 8px;">
-                ({{ studentEvaluation?.totalScore }} / 100 points • {{ studentEvaluation?.percentage }}%)
-              </span>
-            </div>
-            <div>
-              <span style="display: inline-block; padding: 6px 14px; border-radius: 12px; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
-                {{ studentEvaluation?.mention }}
-              </span>
+          <!-- TABLEAUX PAR QUADRIMESTRE (Q1 & Q2) -->
+          <div
+            v-for="course in [
+              { key: 'Q1', label: '📘 Cours du Quadrimestre 1 (Q1) — Quiz &amp; Exercices 01 à 04', data: studentEvaluation?.q1 },
+              { key: 'Q2', label: '📗 Cours du Quadrimestre 2 (Q2) — Exercices 05 à 07', data: studentEvaluation?.q2 }
+            ]"
+            :key="course.key"
+            style="margin-bottom: 1.75rem;"
+          >
+            <h4 style="margin: 0 0 0.75rem 0; color: var(--vp-c-brand-1); font-size: 1.05rem;">{{ course.label }}</h4>
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                <thead>
+                  <tr style="background: var(--vp-c-bg); border-bottom: 2px solid var(--vp-c-divider); text-align: left;">
+                    <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider);">Composante d'Évaluation</th>
+                    <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">Pondération</th>
+                    <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">Statut</th>
+                    <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">🤖 Suggestion IA</th>
+                    <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">👨‍🏫 Note Officielle</th>
+                    <th style="padding: 10px 12px; border: 1px solid var(--vp-c-divider);">Commentaire</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="it in (course.data?.items || [])" :key="it.id" :style="{ background: it.category === 'final' ? '#fdf4ff' : 'var(--vp-c-bg)' }">
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider);">
+                      <strong>{{ it.title }}</strong>
+                    </td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center; font-weight: 700;">
+                      {{ it.maxPoints }} pts ({{ it.weightPct }}%)
+                    </td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">
+                      <span :style="{
+                        display: 'inline-block',
+                        padding: '2px 8px',
+                        borderRadius: '12px',
+                        fontSize: '0.8rem',
+                        fontWeight: '700',
+                        background: it.completed ? '#ecfdf5' : (it.isOverdue ? '#fee2e2' : '#f1f5f9'),
+                        color: it.completed ? '#047857' : (it.isOverdue ? '#991b1b' : '#64748b')
+                      }">
+                        {{ it.completed ? '✓ Rendu' : (it.isOverdue ? '⚠️ En retard' : '⏳ En attente') }}
+                      </span>
+                    </td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">
+                      <span v-if="it.completed" style="color: #0284c7; font-weight: 700;">
+                        {{ it.aiScore }} / {{ it.maxPoints }}
+                      </span>
+                      <span v-else style="display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; background: #fee2e2; color: #991b1b;" title="Exercice non rendu : 0 pt">
+                        0 / {{ it.maxPoints }}
+                      </span>
+                    </td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">
+                      <strong :style="{ fontSize: '1.05rem', color: it.completed || it.teacherScore > 0 ? 'var(--vp-c-brand-1)' : '#991b1b' }">
+                        {{ it.teacherScore }} / {{ it.maxPoints }}
+                      </strong>
+                    </td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); font-size: 0.85rem; color: var(--vp-c-text-2);">
+                      {{ it.feedback || it.aiSummary || (!it.completed ? 'Exercice non rendu (0 pt)' : 'En attente') }}
+                    </td>
+                  </tr>
+                  <!-- LIGNE TOTAL SUR 100 -->
+                  <tr style="background: #f1f5f9; font-weight: 700;">
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider);">TOTAL COURS {{ course.key }} (/100)</td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">100 pts (100%)</td>
+                    <td colspan="2" style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center; color: var(--vp-c-text-2);">
+                      {{ course.data?.percentage }}%
+                    </td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center; font-size: 1.05rem;">
+                      {{ course.data?.totalScore }} / 100
+                    </td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); font-size: 0.85rem; color: var(--vp-c-text-2);">
+                      Total brut {{ course.key }} sur 100 points
+                    </td>
+                  </tr>
+                  <!-- LIGNE SUPPLÉMENTAIRE RAMENÉE SUR 20 -->
+                  <tr style="background: #e0f2fe; font-weight: 800; color: #0c4a6e;">
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider);">NOTE FINALE {{ course.key }} RAMENÉE SUR 20</td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">/ 20</td>
+                    <td colspan="2" style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center;">
+                      {{ course.data?.isPassing ? '✓ Réussite' : '⏳ En cours / Ajourné' }}
+                    </td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); text-align: center; font-size: 1.15rem;">
+                      {{ course.data?.totalOutOf20 }} / 20
+                    </td>
+                    <td style="padding: 10px 12px; border: 1px solid var(--vp-c-divider); font-size: 0.85rem;">
+                      {{ course.data?.mention }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 

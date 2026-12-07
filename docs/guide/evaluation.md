@@ -1,23 +1,23 @@
 ---
-title: "Modalités d'Évaluation (sur 100 points / 20)"
-description: "Barème officiel, tableau de pondération à 8 composantes, rôle formatif de l'IA et validation exclusive par l'enseignant (HECh Préparation Physique)"
+title: "Modalités d'Évaluation (Q1 & Q2 sur 100 points / 20)"
+description: "Barème officiel réparti sur deux cours (Quadrimestre 1 et Quadrimestre 2), pondération sur 100 points ramenée sur 20, rôle formatif de l'IA et validation exclusive par l'enseignant (HECh Préparation Physique)"
 ---
 
 # ⚖️ Modalités d'Évaluation & Pondération Officielle
 
 <div class="course-content justified-text">
 
-::: info 🎯 Dispositif d'évaluation continue, authentique et professionnalisant
-L'évaluation de l'unité d'enseignement **« Exploitation des outils informatiques spécifiques pour les préparateurs physiques »** (Haute École Charlemagne) valorise la régularité du travail de terrain, la manipulation rigoureuse des données sportives réelles et la capacité à automatiser des outils d'aide à la décision pour le staff d'entraînement.
+::: info 🎯 Dispositif d'évaluation continue sur deux quadrimestres (Q1 & Q2)
+L'évaluation du programme **« Exploitation des outils informatiques spécifiques pour les préparateurs physiques »** (Haute École Charlemagne) est répartie sur **deux cours distincts** (**Quadrimestre 1** et **Quadrimestre 2**).
 
-La note globale du cours est calculée sur un total de **100 points (100%)**, puis automatiquement ramenée à une **note finale officielle sur 20** (calcul : $\text{Note finale} = \frac{\text{Total points}}{5}$).  
-Le seuil académique de validation et de réussite est fixé à **50/100**, soit **10/20**.
+Pour **chacun des deux cours (Q1 et Q2)**, la note est calculée sur un total de **100 points (100 %)**, puis automatiquement ramenée à une **note finale officielle sur 20** (calcul : $\text{Note finale} = \frac{\text{Total points}}{5}$).  
+Le seuil académique de validation et de réussite pour chaque cours est fixé à **50/100**, soit **10/20**.
 :::
 
 ---
 
 ::: tip 🤖 Feedback formatif immédiat par IA & Cotation exclusive par l'enseignant
-Afin de soutenir votre progression tout au long du quadrimestre :
+Afin de soutenir votre progression tout au long de l'année :
 
 1. **Rétroaction formative intermédiaire par l'IA** :  
    Dès le téléversement de votre devoir (Excel, Word ou PDF) sur votre **[Espace Membre](/espace-membre)**, un système d'évaluation par intelligence artificielle analyse votre production selon la **[grille officielle critériée à 6 composantes](/guide/criteres-correction-ia)**. Vous recevez immédiatement :
@@ -27,57 +27,63 @@ Afin de soutenir votre progression tout au long du quadrimestre :
    * Une **cote indicative** sur 20 vous permettant d'évaluer votre niveau avant l'échéance.
 
 2. **Validation officielle et cotation exclusive par l'enseignant** :  
-   **Seul l'enseignant est habilité à attribuer et valider les notes définitives du cours.**  
-   L'évaluation produite par l'IA n'est qu'un **outil d'accompagnement formatif et indicatif**. À la fin du quadrimestre et après chaque échéance, l'enseignant examine personnellement chaque document déposé, prend connaissance du rapport de l'IA, ajuste la cotation selon la pertinence professionnelle du travail et saisit la **cote officielle** ainsi que son commentaire pédagogique.
+   **Seul l'enseignant est habilité à attribuer et valider les notes définitives des deux cours.**  
+   L'évaluation produite par l'IA n'est qu'un **outil d'accompagnement formatif et indicatif**. À la fin de chaque quadrimestre et après chaque échéance, l'enseignant examine personnellement chaque document déposé, prend connaissance du rapport de l'IA, ajuste la cotation selon la pertinence professionnelle du travail et saisit la **cote officielle** ainsi que son commentaire pédagogique.
 :::
 
 ---
 
-## 📊 Tableau Officiel de Pondération (100 Points / 100%)
+## 📊 Tableau Officiel de Pondération — Cours du Quadrimestre 1 (Q1)
 
-Le barème officiel s'articule autour de **9 composantes complémentaires** intégrant la maîtrise théorique, les travaux pratiques de terrain et une mission professionnelle d'expertise finale :
+Le cours du **Quadrimestre 1** évalue **6 composantes complémentaires** (quiz + ateliers pratiques 01 à 04) pour un total de **100 points**, ramené sur **20** :
 
-| Composante d'Évaluation | Pondération (%) | Barème (/100) | Contribution sur 20 | Modalité & Consignes |
+| Composante d'Évaluation (Q1) | Pondération (%) | Barème (/100) | Contribution sur 20 | Modalité & Consignes |
 | :--- | :---: | :---: | :---: | :--- |
 | **🧠 Quiz de la plateforme** *(Moyenne des quiz)* | **10 %** | **10 pts** | 2,0 pts | QCM interactifs et questions de synthèse à la fin des modules d'apprentissage |
-| **🏋️ Exercice 1** : Quel capteur choisir ? *(10 situations)* | **10 %** | **10 pts** | 2,0 pts | Étude de cas instrumentale (GNSS, LPS, IMU, cellules photoélectriques, encodeurs VBT) |
-| **🏊 Exercice 2.a** : Extraction Power Query & Nutrition *(Natation)* | **5 %** | **5 pts** | 1,0 pt | Automatisation de flux Power Query, calculs de ratios relatifs et détection d'alertes |
-| **💾 Exercice 2.b** : Quel outil pour quelle situation ? *(10 cas)* | **5 %** | **5 pts** | 1,0 pt | Analyse logicielle et manipulation des formats de fichiers sportifs (.csv, .fit, .gpx, .json) |
-| **🚴 Exercice 3** : Power Query - Poids-Puissance & Cyclisme | **10 %** | **10 pts** | 2,0 pts | Modélisation sous Power Query : ratios W/kg (5s, 5min, FTP), nutrition relative et profilage Grimpeur vs Sprinteur |
-| **📱 Exercice 4** : Excel - Créer ses propres outils de suivi | **10 %** | **10 pts** | 2,0 pts | Automatisation de questionnaires (Hooper, Session-RPE de Foster) et Dashboards TCD |
-| **🔬 Exercice 5** : De la donnée à la décision *(Veille & Science)* | **10 %** | **10 pts** | 2,0 pts | Veille scientifique avec NotebookLM, esprit critique et refus des dérives déterministes |
-| **🤖 Exercice 6** : Créer une application IA et un agent | **10 %** | **10 pts** | 2,0 pts | Conception et prototypage d'un assistant IA dédié à l'optimisation de l'entraînement |
-| **🏆 Exercice 7 (Mission Finale)** : Modèle anti-surentraînement | **30 %** | **30 pts** | 6,0 pts | **Projet intégrateur d'expertise** : Modélisation algorithmique et cockpit décisionnel en football professionnel à partir de télémétrie GPS, cardio, RPE et Hooper |
-| **TOTAL GÉNÉRAL** | **100 %** | **100 pts** | **20,0 pts** | **Note finale officielle (Seuil de validation : 50/100 soit 10/20)** |
+| **🏋️ Exercice 1** : Quel capteur choisir ? *(10 situations)* | **20 %** | **20 pts** | 4,0 pts | Étude de cas instrumentale (GNSS, LPS, IMU, cellules photoélectriques, encodeurs VBT) |
+| **🏊 Exercice 2.a** : Extraction Power Query & Nutrition *(Natation)* | **15 %** | **15 pts** | 3,0 pts | Automatisation de flux Power Query, calculs de ratios relatifs et détection d'alertes |
+| **💾 Exercice 2.b** : Quel outil pour quelle situation ? *(10 cas)* | **15 %** | **15 pts** | 3,0 pts | Analyse logicielle et manipulation des formats de fichiers sportifs (.csv, .fit, .gpx, .json) |
+| **🚴 Exercice 3** : Power Query - Poids-Puissance & Cyclisme | **20 %** | **20 pts** | 4,0 pts | Modélisation sous Power Query : ratios W/kg (5s, 5min, FTP), nutrition relative et profilage Grimpeur vs Sprinteur |
+| **📱 Exercice 4** : Excel - Créer ses propres outils de suivi | **20 %** | **20 pts** | 4,0 pts | Automatisation de questionnaires (Hooper, Session-RPE de Foster) et Dashboards TCD |
+| **TOTAL COURS Q1 (/100)** | **100 %** | **100 pts** | — | **Total des points acquis au Quadrimestre 1** |
+| **NOTE FINALE Q1 RAMENÉE SUR 20** | — | — | **20,0 pts** | **Note officielle Q1 = Total Q1 ÷ 5 (Seuil de réussite : 10/20)** |
+
+---
+
+## 📊 Tableau Officiel de Pondération — Cours du Quadrimestre 2 (Q2)
+
+Le cours du **Quadrimestre 2** porte sur la veille scientifique, l'intelligence artificielle appliquée et la mission d'expertise finale (**Exercices 05 à 07**) pour un total de **100 points**, ramené sur **20** :
+
+| Composante d'Évaluation (Q2) | Pondération (%) | Barème (/100) | Contribution sur 20 | Modalité & Consignes |
+| :--- | :---: | :---: | :---: | :--- |
+| **🔬 Exercice 5** : De la donnée à la décision *(Veille & Science)* | **25 %** | **25 pts** | 5,0 pts | Veille scientifique avec NotebookLM, esprit critique et ajustement argumenté de l'entraînement |
+| **🤖 Exercice 6** : Créer une application IA et un agent | **25 %** | **25 pts** | 5,0 pts | Conception et prototypage d'un assistant IA dédié à l'optimisation de l'entraînement |
+| **🏆 Exercice 7 (Mission Finale)** : Modèle anti-surentraînement | **50 %** | **50 pts** | 10,0 pts | **Projet intégrateur d'expertise** : Modélisation algorithmique et cockpit décisionnel en football professionnel à partir de télémétrie GPS, cardio, RPE et Hooper |
+| **TOTAL COURS Q2 (/100)** | **100 %** | **100 pts** | — | **Total des points acquis au Quadrimestre 2** |
+| **NOTE FINALE Q2 RAMENÉE SUR 20** | — | — | **20,0 pts** | **Note officielle Q2 = Total Q2 ÷ 5 (Seuil de réussite : 10/20)** |
 
 ---
 
 ## 🔍 Détail des Composantes d'Évaluation
 
-### 1. Quiz de la Plateforme (10% — 10 points)
-À la fin de chaque module d'apprentissage, un quiz interactif permet de vérifier l'assimilation des concepts clés (métrologie, formats de fichiers, architecture de données, biomécanique numérique). La moyenne de vos résultats obtenus aux quiz du cours constitue cette composante sur 10 points (soit une contribution de 2 points sur votre note finale sur 20).
+### Quadrimestre 1 (Q1 — 100 points / 20)
+* **Quiz de la Plateforme (10 % — 10 pts)** : À la fin de chaque module d'apprentissage, un quiz interactif vérifie l'assimilation des concepts clés. La moyenne de vos résultats constitue cette composante sur 10 points (2,0 pts sur 20).
+* **Exercice 1 (20 % — 20 pts)** : Sélection des capteurs et instruments adaptés aux contraintes du sport, des surfaces et de la métrologie.
+* **Exercice 2.a (15 % — 15 pts)** : Extraction, transformation et modélisation de données nutritionnelles sous Excel Power Query (cas d'une équipe de natation).
+* **Exercice 2.b (15 % — 15 pts)** : Choix de logiciels spécialisés et conversion de flux de données brutes selon 10 contextes professionnels.
+* **Exercice 3 (20 % — 20 pts)** : Modélisation sous Power Query : calcul des ratios de puissance relative (W/kg), apports nutritionnels et questions d'arbitrage individualisé en cyclisme.
+* **Exercice 4 (20 % — 20 pts)** : Élaboration d'outils opérationnels de recueil de fatigue et de charge subjective perçue avec graphiques dynamiques.
 
-### 2. Ateliers Pratiques de Terrain (Exercices 01 à 06 — 60% — 60 points)
-Chaque atelier professionnel contribue au total de **60 points** des travaux pratiques :
-* **Exercice 1 (10 pts)** : Sélection des capteurs et instruments adaptés aux contraintes du sport, des surfaces et de la métrologie.
-* **Exercice 2.a (5 pts)** : Extraction, transformation et modélisation de données nutritionnelles sous Excel Power Query (cas d'une équipe de natation).
-* **Exercice 2.b (5 pts)** : Choix de logiciels spécialisés et conversion de flux de données brutes selon 10 contextes professionnels.
-* **Exercice 3 (10 pts)** : Modélisation sous Power Query : calcul des ratios de puissance relative (W/kg), apports nutritionnels et questions d'arbitrage individualisé en cyclisme.
-* **Exercice 4 (10 pts)** : Élaboration d'outils opérationnels de recueil de fatigue et de charge subjective perçue avec graphiques dynamiques.
-* **Exercice 5 (10 pts)** : Confrontation des données aux publications scientifiques récentes (PubMed, Sports Medicine) via NotebookLM.
-* **Exercice 6 (10 pts)** : Implémentation d'un agent conversationnel orienté préparation physique avec règles d'arbitrage.
-
-### 3. Mission Professionnelle Finale (Exercice 07 — 30% — 30 points)
-L'Exercice 07 représente **l'épreuve intégratrice majeure** du cours :
-* À partir d'une base multisource de 20 footballeurs professionnels suivis pendant 6 semaines (télémétrie GPS Catapult/Apex, fréquences cardiaques, RPE de Foster, questionnaires Hooper et tests neuromusculaires), vous concevez **votre propre modèle algorithmique de détection et prévention du surentraînement (OTS / NFOR)**.
-* Vous livrez le classeur Excel automatisé, un cockpit exécutif d'aide à la décision pour le staff technique, 4 préconisations opérationnelles pour la Semaine 7 et la maquette d'une application mobile pour les athlètes.
-* Cette mission synthétise l'ensemble des compétences de l'unité d'enseignement et compte pour **30% de la note finale** (30 points sur 100, soit une contribution de 6 points entiers sur 20).
+### Quadrimestre 2 (Q2 — 100 points / 20)
+* **Exercice 5 (25 % — 25 pts)** : Confrontation des données de terrain aux publications scientifiques récentes (PubMed, Consensus) via NotebookLM et décision argumentée.
+* **Exercice 6 (25 % — 25 pts)** : Implémentation d'un agent conversationnel orienté préparation physique avec règles d'arbitrage.
+* **Exercice 7 — Mission Finale (50 % — 50 pts)** : À partir d'une base multisource de 20 footballeurs professionnels suivis pendant 6 semaines (télémétrie GPS Catapult/Apex, fréquences cardiaques, RPE de Foster, questionnaires Hooper et tests neuromusculaires), vous concevez **votre propre modèle algorithmique de détection et prévention du surentraînement (OTS / NFOR)**, le cockpit exécutif pour le staff et la maquette mobile athlète.
 
 ---
 
 ## 🏅 Échelle des Mentions Académiques HECh
 
-La note finale sur 20 détermine la mention officielle attribuée lors de la délibération :
+La note finale sur 20 de chaque cours (Q1 et Q2) détermine la mention officielle attribuée lors de la délibération :
 
 | Note sur 20 | Note sur 100 | Mention Officielle |
 | :---: | :---: | :--- |
@@ -95,7 +101,7 @@ Connectez-vous sur votre **[Espace Membre](/espace-membre)** pour suivre en temp
 * Vos dépôts de devoirs et le statut de remise ;
 * Le retour formatif immédiat généré par l'IA ;
 * La note officielle définitive et les commentaires personnalisés de votre enseignant ;
-* Le calcul actualisé de votre **total sur 100 points** et de votre **note sur 20**.
+* Le calcul actualisé de votre **total sur 100 points** et de votre **note ramenée sur 20** pour **le cours Q1** et **le cours Q2**.
 
 ---
 

@@ -145,7 +145,32 @@ export interface EvaluationItemDefinition {
   maxPoints: number
   weightPct: number
   category: 'quiz' | 'exercice' | 'final'
+  semester: 'Q1' | 'Q2'
   googleDriveLink?: string
+}
+
+export function getAcademicMention(noteOutOf20: number): string {
+  if (noteOutOf20 >= 18) return 'La plus grande distinction'
+  if (noteOutOf20 >= 16) return 'Grande distinction'
+  if (noteOutOf20 >= 14) return 'Distinction'
+  if (noteOutOf20 >= 10) return 'Satisfaction (Réussite)'
+  return 'Ajourné'
+}
+
+export function computeCourseTotals(items: { teacherScore: number; maxPoints: number }[]) {
+  const totalScore = Math.round(items.reduce((acc, item) => acc + (Number(item.teacherScore) || 0), 0) * 10) / 10
+  const totalMax = items.reduce((acc, item) => acc + (Number(item.maxPoints) || 0), 0) || 100
+  const totalOutOf20 = Math.round(((totalScore / totalMax) * 20) * 10) / 10
+  const percentage = Math.round((totalScore / totalMax) * 100)
+  const isPassing = totalOutOf20 >= 10
+  return {
+    totalScore,
+    totalMax,
+    totalOutOf20,
+    percentage,
+    isPassing,
+    mention: getAcademicMention(totalOutOf20)
+  }
 }
 
 export interface QuizModuleDefinition {
@@ -331,15 +356,15 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
 }
 
 export const OFFICIAL_EVALUATION_ITEMS: EvaluationItemDefinition[] = [
-  { id: 'quiz', title: "Quiz de la plateforme (Moyenne des 6 quiz)", shortTitle: "Quiz (10%)", maxPoints: 10, weightPct: 10, category: 'quiz' },
-  { id: 'exercice-01', title: "Exercice 01 : Quel capteur choisir ? (10 situations)", shortTitle: "Ex 01 (Capteurs)", maxPoints: 10, weightPct: 10, category: 'exercice', googleDriveLink: "https://docs.google.com/document/d/1VoW7J4Yh-NfICyTeCALni0_bgQG0ITes/preview" },
-  { id: 'exercice-02a', title: "Exercice 02.a : Extraction Power Query & Nutrition (Natation)", shortTitle: "Ex 02.a (Power Query)", maxPoints: 5, weightPct: 5, category: 'exercice' },
-  { id: 'exercice-02', title: "Exercice 02.b : Quel outil pour quelle situation ? (10 cas)", shortTitle: "Ex 02.b (Logiciels)", maxPoints: 5, weightPct: 5, category: 'exercice', googleDriveLink: "https://docs.google.com/document/d/1BjJKttNRbCntatiEF2yeM7G01dt0_aAq/preview" },
-  { id: 'exercice-03', title: "Exercice 03 : Power Query - Poids-Puissance & Cyclisme", shortTitle: "Ex 03 (Power Query Cyclisme)", maxPoints: 10, weightPct: 10, category: 'exercice' },
-  { id: 'exercice-04', title: "Exercice 04 : Excel - Créer ses propres outils de suivi", shortTitle: "Ex 04 (Outils Excel)", maxPoints: 10, weightPct: 10, category: 'exercice', googleDriveLink: "https://docs.google.com/document/d/142nATrt_U63k22rUvviCtAM-6lDGzwP7/preview" },
-  { id: 'exercice-05', title: "Exercice 05 : De la donnée à la décision (analyse & ajustement)", shortTitle: "Ex 05 (Décision)", maxPoints: 10, weightPct: 10, category: 'exercice', googleDriveLink: "https://docs.google.com/document/d/1gZaNazzuep1Y965zZ9PJRTD13DGU1W5S/preview" },
-  { id: 'exercice-06', title: "Exercice 06 : Créer une application IA et un agent", shortTitle: "Ex 06 (Application IA)", maxPoints: 10, weightPct: 10, category: 'exercice', googleDriveLink: "https://docs.google.com/document/d/1ln-MM2329wbYlZ9PnG9I173Yz7IGXqvn/preview" },
-  { id: 'exercice-07', title: "Exercice 07 : Modèle de lutte contre le surentraînement en football", shortTitle: "Ex 07 (Anti-Surentraînement)", maxPoints: 30, weightPct: 30, category: 'final', googleDriveLink: "https://docs.google.com/document/d/16JPuDWgZtbV9iDg3gokRc8RzGM1iq5J-/preview" }
+  { id: 'quiz', title: "Quiz de la plateforme (Moyenne des 6 quiz)", shortTitle: "Quiz (10%)", maxPoints: 10, weightPct: 10, category: 'quiz', semester: 'Q1' },
+  { id: 'exercice-01', title: "Exercice 01 : Quel capteur choisir ? (10 situations)", shortTitle: "Ex 01 (Capteurs)", maxPoints: 20, weightPct: 20, category: 'exercice', semester: 'Q1', googleDriveLink: "https://docs.google.com/document/d/1VoW7J4Yh-NfICyTeCALni0_bgQG0ITes/preview" },
+  { id: 'exercice-02a', title: "Exercice 02.a : Extraction Power Query & Nutrition (Natation)", shortTitle: "Ex 02.a (Power Query)", maxPoints: 15, weightPct: 15, category: 'exercice', semester: 'Q1' },
+  { id: 'exercice-02', title: "Exercice 02.b : Quel outil pour quelle situation ? (10 cas)", shortTitle: "Ex 02.b (Logiciels)", maxPoints: 15, weightPct: 15, category: 'exercice', semester: 'Q1', googleDriveLink: "https://docs.google.com/document/d/1BjJKttNRbCntatiEF2yeM7G01dt0_aAq/preview" },
+  { id: 'exercice-03', title: "Exercice 03 : Power Query - Poids-Puissance & Cyclisme", shortTitle: "Ex 03 (Power Query Cyclisme)", maxPoints: 20, weightPct: 20, category: 'exercice', semester: 'Q1' },
+  { id: 'exercice-04', title: "Exercice 04 : Excel - Créer ses propres outils de suivi", shortTitle: "Ex 04 (Outils Excel)", maxPoints: 20, weightPct: 20, category: 'exercice', semester: 'Q1', googleDriveLink: "https://docs.google.com/document/d/142nATrt_U63k22rUvviCtAM-6lDGzwP7/preview" },
+  { id: 'exercice-05', title: "Exercice 05 : De la donnée à la décision (analyse & ajustement)", shortTitle: "Ex 05 (Décision)", maxPoints: 25, weightPct: 25, category: 'exercice', semester: 'Q2', googleDriveLink: "https://docs.google.com/document/d/1gZaNazzuep1Y965zZ9PJRTD13DGU1W5S/preview" },
+  { id: 'exercice-06', title: "Exercice 06 : Créer une application IA et un agent", shortTitle: "Ex 06 (Application IA)", maxPoints: 25, weightPct: 25, category: 'exercice', semester: 'Q2', googleDriveLink: "https://docs.google.com/document/d/1ln-MM2329wbYlZ9PnG9I173Yz7IGXqvn/preview" },
+  { id: 'exercice-07', title: "Exercice 07 : Modèle de lutte contre le surentraînement en football", shortTitle: "Ex 07 (Anti-Surentraînement)", maxPoints: 50, weightPct: 50, category: 'final', semester: 'Q2', googleDriveLink: "https://docs.google.com/document/d/16JPuDWgZtbV9iDg3gokRc8RzGM1iq5J-/preview" }
 ]
 
 export interface EvaluationRecord {
@@ -3390,6 +3415,7 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
           maxPoints: def.maxPoints,
           weightPct: def.weightPct,
           category: 'quiz' as const,
+          semester: def.semester,
           score: teacherScore,
           aiScore: isQuizDone ? quizAiScore : 0,
           aiSummary: isQuizDone ? `${quizCount}/6 quiz complété(s) • Total brut : ${totalPointsAcquired}/60 pts` : 'Aucun quiz passé sur la plateforme (0 pt)',
@@ -3482,6 +3508,7 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
         maxPoints: def.maxPoints,
         weightPct: def.weightPct,
         category: def.category,
+        semester: def.semester,
         score: teacherScore,
         aiScore,
         aiSummary,
@@ -3503,31 +3530,27 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
       }
     })
 
-    const totalScore = Math.round(evaluationItems.reduce((acc, item) => acc + item.teacherScore, 0) * 10) / 10
-    const totalMax = 100
-    const totalOutOf20 = Math.round((totalScore / 5) * 10) / 10
-    const percentage = Math.round(totalScore)
-    const isPassing = totalOutOf20 >= 10
+    const q1Items = evaluationItems.filter(it => it.semester === 'Q1')
+    const q2Items = evaluationItems.filter(it => it.semester === 'Q2')
+    const q1 = { items: q1Items, ...computeCourseTotals(q1Items) }
+    const q2 = { items: q2Items, ...computeCourseTotals(q2Items) }
 
-    let mention = 'Ajourné'
-    if (totalOutOf20 >= 18) mention = 'La plus grande distinction'
-    else if (totalOutOf20 >= 16) mention = 'Grande distinction'
-    else if (totalOutOf20 >= 14) mention = 'Distinction'
-    else if (totalOutOf20 >= 10) mention = 'Satisfaction (Réussite)'
-
+    const overall = computeCourseTotals(evaluationItems)
     const lateInfo = this.getStudentLateStatus(targetEmail)
 
     return {
       user,
       email: targetEmail,
       items: evaluationItems,
+      q1,
+      q2,
       quizzesAverageOutOf10: quizAiScore,
-      totalScore,
-      totalMax,
-      totalOutOf20,
-      percentage,
-      isPassing,
-      mention,
+      totalScore: overall.totalScore,
+      totalMax: overall.totalMax,
+      totalOutOf20: overall.totalOutOf20,
+      percentage: overall.percentage,
+      isPassing: overall.isPassing,
+      mention: overall.mention,
       lateInfo,
       feedback: evalRec.teacherFeedback || ''
     }
@@ -3569,6 +3592,10 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
         totalStudents: 0,
         averageScore100: 0,
         averageOutOf20: 0,
+        q1AverageScore100: 0,
+        q1AverageOutOf20: 0,
+        q2AverageScore100: 0,
+        q2AverageOutOf20: 0,
         passingCount: 0,
         passingRate: 0,
         highestNote: 0,
@@ -3578,8 +3605,12 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
     }
 
     const evals = activeUsers.map(u => this.getStudentEvaluation(u.email))
-    const total100Sum = evals.reduce((acc, ev) => acc + ev.totalScore, 0)
+    const total100Sum = evals.reduce((acc, ev) => acc + ev.q1.totalScore, 0)
     const outOf20Sum = evals.reduce((acc, ev) => acc + ev.totalOutOf20, 0)
+    const q1Sum100 = evals.reduce((acc, ev) => acc + ev.q1.totalScore, 0)
+    const q1Sum20 = evals.reduce((acc, ev) => acc + ev.q1.totalOutOf20, 0)
+    const q2Sum100 = evals.reduce((acc, ev) => acc + ev.q2.totalScore, 0)
+    const q2Sum20 = evals.reduce((acc, ev) => acc + ev.q2.totalOutOf20, 0)
     const passingCount = evals.filter(ev => ev.isPassing).length
     const lateStudentsCount = evals.filter(ev => ev.lateInfo && ev.lateInfo.isLate).length
 
@@ -3591,6 +3622,10 @@ Réponds UNIQUEMENT avec un JSON strict contenant la structure suivante :
       totalStudents: activeUsers.length,
       averageScore100: Math.round((total100Sum / activeUsers.length) * 10) / 10,
       averageOutOf20: Math.round((outOf20Sum / activeUsers.length) * 10) / 10,
+      q1AverageScore100: Math.round((q1Sum100 / activeUsers.length) * 10) / 10,
+      q1AverageOutOf20: Math.round((q1Sum20 / activeUsers.length) * 10) / 10,
+      q2AverageScore100: Math.round((q2Sum100 / activeUsers.length) * 10) / 10,
+      q2AverageOutOf20: Math.round((q2Sum20 / activeUsers.length) * 10) / 10,
       passingCount,
       passingRate: Math.round((passingCount / activeUsers.length) * 100),
       highestNote,

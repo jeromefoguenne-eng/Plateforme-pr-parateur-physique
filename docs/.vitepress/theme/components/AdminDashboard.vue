@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { withBase } from 'vitepress'
 import { INITIAL_REAL_FILES } from '../stores/prepaStudentSubmissionsData'
-import { userStore, OFFICIAL_EVALUATION_ITEMS, formatDeadlineDisplay, getAlarmLevelInfo, parseDeadline, isQuizMatch, getFileFromIndexedDb } from '../stores/userStore'
+import { userStore, OFFICIAL_EVALUATION_ITEMS, formatDeadlineDisplay, getAlarmLevelInfo, parseDeadline, isQuizMatch, getFileFromIndexedDb, getAcademicMention, computeCourseTotals } from '../stores/userStore'
 import { DEFAULT_CLOUD_URL, cloudSync } from '../stores/cloudSync'
 
 const enteredPin = ref('')
@@ -275,6 +275,7 @@ function loadStudentGrid(email) {
     maxPoints: it.maxPoints,
     weightPct: it.weightPct,
     category: it.category,
+    semester: it.semester,
     aiScore: it.aiScore,
     aiSummary: it.aiSummary,
     teacherScore: it.teacherScore,
@@ -301,22 +302,31 @@ function adoptAllAiScoresForActiveStudent() {
   })
 }
 
+const activeGridQ1Items = computed(() => activeGridItems.value.filter(it => it.semester === 'Q1'))
+const activeGridQ2Items = computed(() => activeGridItems.value.filter(it => it.semester === 'Q2'))
+
+const activeGridQ1Totals = computed(() => computeCourseTotals(activeGridQ1Items.value))
+const activeGridQ2Totals = computed(() => computeCourseTotals(activeGridQ2Items.value))
+
 const activeGridTotalScore = computed(() => {
   return Math.round(activeGridItems.value.reduce((acc, it) => acc + (Number(it.teacherScore) || 0), 0) * 10) / 10
 })
 
 const activeGridTotalOutOf20 = computed(() => {
-  return Math.round((activeGridTotalScore.value / 5) * 10) / 10
+  return Math.round(((activeGridQ1Totals.value.totalOutOf20 + activeGridQ2Totals.value.totalOutOf20) / 2) * 10) / 10
 })
 
-const activeGridMention = computed(() => {
-  const n = activeGridTotalOutOf20.value
-  if (n >= 18) return { label: 'La plus grande distinction', class: 'm-g-dist' }
-  if (n >= 16) return { label: 'Grande distinction', class: 'm-dist' }
-  if (n >= 14) return { label: 'Distinction', class: 'm-dist' }
-  if (n >= 10) return { label: 'Satisfaction (Réussite)', class: 'm-pass' }
-  return { label: 'Ajourné', class: 'm-fail' }
-})
+function mentionObj(note20) {
+  const label = getAcademicMention(note20)
+  if (note20 >= 18) return { label, class: 'm-g-dist' }
+  if (note20 >= 14) return { label, class: 'm-dist' }
+  if (note20 >= 10) return { label, class: 'm-pass' }
+  return { label, class: 'm-fail' }
+}
+
+const activeGridQ1Mention = computed(() => mentionObj(activeGridQ1Totals.value.totalOutOf20))
+const activeGridQ2Mention = computed(() => mentionObj(activeGridQ2Totals.value.totalOutOf20))
+const activeGridMention = computed(() => mentionObj(activeGridTotalOutOf20.value))
 
 function saveActiveStudentGrid() {
   if (!selectedGridStudentEmail.value) return
@@ -325,9 +335,7 @@ function saveActiveStudentGrid() {
     activeGridItems.value.map(it => ({ id: it.id, teacherScore: it.teacherScore, feedback: it.feedback })),
     activeGridGeneralFeedback.value
   )
-  const currentTotal = activeGridTotalScore.value
-  const current20 = activeGridTotalOutOf20.value
-  saveGridStatus.value = `✅ Grille enregistrée avec succès pour ${selectedGridStudentEmail.value} ! (Total : ${currentTotal}/100 • Note : ${current20}/20)`
+  saveGridStatus.value = `✅ Grille enregistrée avec succès pour ${selectedGridStudentEmail.value} ! (Q1 : ${activeGridQ1Totals.value.totalScore}/100 → ${activeGridQ1Totals.value.totalOutOf20}/20 • Q2 : ${activeGridQ2Totals.value.totalScore}/100 → ${activeGridQ2Totals.value.totalOutOf20}/20)`
   setTimeout(() => {
     saveGridStatus.value = ''
   }, 4500)
@@ -859,7 +867,7 @@ function exportAllResultsToExcel() {
   }
 
   // En-têtes CSV avec point-virgule (compatible avec toutes les versions d'Excel en français)
-  let csv = `"Nom";"Prénom";"Email";"Statut Retard";"Quiz (Moyenne 7 quiz /10)";"Ex 01 - Capteurs (/10)";"Ex 02.a - Power Query (/5)";"Ex 02.b - Logiciels & Cas (/5)";"Ex 03 - Excel Tidy Data (/10)";"Ex 04 - Outils de suivi (/10)";"Ex 05 - Recherche & Décision (/10)";"Ex 06 - IA & Agents (/10)";"Ex 07 - Mission Finale (/30)";"Total Points (/100)";"Note Finale Officielle (/20)";"Pourcentage";"Statut Académique";"Mention";"Commentaire Général Enseignant"\n`
+  let csv = `"Nom";"Prénom";"Email";"Statut Retard";"Quiz (/10)";"Ex 01 - Capteurs (/20)";"Ex 02.a - Power Query (/15)";"Ex 02.b - Logiciels & Cas (/15)";"Ex 03 - Power Query Cyclisme (/20)";"Ex 04 - Outils de suivi (/20)";"Total Q1 (/100)";"Note Q1 (/20)";"Mention Q1";"Ex 05 - Recherche & Décision (/25)";"Ex 06 - IA & Agents (/25)";"Ex 07 - Mission Finale (/50)";"Total Q2 (/100)";"Note Q2 (/20)";"Mention Q2";"Commentaire Général Enseignant"\n`
 
   activeStudents.forEach(u => {
     const ev = userStore.getStudentEvaluation(u.email)
@@ -876,10 +884,9 @@ function exportAllResultsToExcel() {
     const ex6 = items.find(i => i.id === 'exercice-06')?.teacherScore ?? 0
     const ex7 = items.find(i => i.id === 'exercice-07')?.teacherScore ?? 0
 
-    const status = ev.isPassing ? 'Admis' : 'Ajourné'
     const cleanFb = (ev.feedback || '').replace(/"/g, '""').replace(/\r?\n/g, ' ')
 
-    csv += `"${u.lastName || ''}";"${u.firstName || ''}";"${u.email}";"${late}";"${q}";"${ex1}";"${ex2a}";"${ex2b}";"${ex3}";"${ex4}";"${ex5}";"${ex6}";"${ex7}";"${ev.totalScore}";"${ev.totalOutOf20}";"${ev.percentage}%";"${status}";"${ev.mention}";"${cleanFb}"\n`
+    csv += `"${u.lastName || ''}";"${u.firstName || ''}";"${u.email}";"${late}";"${q}";"${ex1}";"${ex2a}";"${ex2b}";"${ex3}";"${ex4}";"${ev.q1.totalScore}";"${ev.q1.totalOutOf20}";"${ev.q1.mention}";"${ex5}";"${ex6}";"${ex7}";"${ev.q2.totalScore}";"${ev.q2.totalOutOf20}";"${ev.q2.mention}";"${cleanFb}"\n`
   })
 
   // Encodage UTF-8 BOM pour ouverture directe parfaite dans Microsoft Excel
@@ -1146,8 +1153,9 @@ function handleForceRestoreCertifiedData() {
                     <small style="font-weight: 700;">{{ getStudentProgress(u.email).pct }}%</small>
                   </div>
                 </td>
-                <td style="padding: 10px; text-align: center; font-weight: 700;">
-                  {{ userStore.getStudentEvaluation(u.email).totalOutOf20 }} / 20
+                <td style="padding: 10px; text-align: center; font-weight: 700; font-size: 0.85rem;">
+                  <div>Q1 : {{ userStore.getStudentEvaluation(u.email).q1.totalOutOf20 }} / 20</div>
+                  <div style="color: #0284c7;">Q2 : {{ userStore.getStudentEvaluation(u.email).q2.totalOutOf20 }} / 20</div>
                 </td>
                 <td style="padding: 10px; text-align: center;">
                   <span 
@@ -1199,17 +1207,17 @@ function handleForceRestoreCertifiedData() {
         </div>
       </div>
 
-      <!-- ONGLET 2 : NOTES & ÉVALUATION OFFICIELLE (100 PTS / 20) -->
+      <!-- ONGLET 2 : NOTES & ÉVALUATION OFFICIELLE (Q1 & Q2 : 100 PTS / 20) -->
       <div v-if="adminTab === 'evaluation'" class="tab-panel">
         <!-- BARRE D'OUTILS PRINCIPALE & EXPORT EXCEL -->
         <div class="eval-admin-toolbar">
           <div>
-            <h3 style="margin: 0; font-size: 1.3rem;">🏆 Grille d'Évaluation & Relevé Officiel des Notes (100 Pts / 20)</h3>
+            <h3 style="margin: 0; font-size: 1.3rem;">🏆 Grille d'Évaluation & Relevé Officiel (Cours Q1 &amp; Cours Q2)</h3>
             <p class="eval-toolbar-sub">
-              9 composantes pondérées (7 quiz + 8 devoirs pratiques) • Évaluation formative indicative de l'IA dès le dépôt • <strong>Seule la note de l'enseignant est prise en compte</strong> • Note finale sur /20
+              Q1 (Quiz + Ex 01 à 04 = 100 pts → /20) • Q2 (Ex 05 à 07 = 100 pts → /20) • <strong>Seule la note de l'enseignant est prise en compte</strong>
             </p>
           </div>
-          <button @click="exportAllResultsToExcel" class="btn-export-excel-highlight" title="Télécharger le fichier Excel officiel avec les notes sur 20 de toute la classe">
+          <button @click="exportAllResultsToExcel" class="btn-export-excel-highlight" title="Télécharger le fichier Excel officiel avec les notes Q1 et Q2 sur 20 de toute la classe">
             📊 Exporter tous les résultats (Excel)
           </button>
         </div>
@@ -1217,10 +1225,17 @@ function handleForceRestoreCertifiedData() {
         <!-- KPI STATISTIQUES DE LA CLASSE -->
         <div class="eval-kpi-grid">
           <div class="eval-kpi-card highlight-moy">
-            <span class="ekpi-icon">📈</span>
+            <span class="ekpi-icon">📘</span>
             <div>
-              <div class="ekpi-val"><strong>{{ classStats.averageOutOf20 }}</strong> / 20</div>
-              <div class="ekpi-label">Moyenne générale de la classe ({{ classStats.averageScore100 }} / 100 pts)</div>
+              <div class="ekpi-val"><strong>{{ classStats.q1AverageOutOf20 }}</strong> / 20</div>
+              <div class="ekpi-label">Moyenne Cours Q1 ({{ classStats.q1AverageScore100 }} / 100 pts)</div>
+            </div>
+          </div>
+          <div class="eval-kpi-card highlight-moy">
+            <span class="ekpi-icon">📗</span>
+            <div>
+              <div class="ekpi-val"><strong>{{ classStats.q2AverageOutOf20 }}</strong> / 20</div>
+              <div class="ekpi-label">Moyenne Cours Q2 ({{ classStats.q2AverageScore100 }} / 100 pts)</div>
             </div>
           </div>
           <div class="eval-kpi-card highlight-pass">
@@ -1235,13 +1250,6 @@ function handleForceRestoreCertifiedData() {
             <div>
               <div class="ekpi-val"><strong>{{ classStats.highestNote }}</strong> / 20</div>
               <div class="ekpi-label">Note la plus haute</div>
-            </div>
-          </div>
-          <div class="eval-kpi-card highlight-low">
-            <span class="ekpi-icon">📉</span>
-            <div>
-              <div class="ekpi-val"><strong>{{ classStats.lowestNote }}</strong> / 20</div>
-              <div class="ekpi-label">Note la plus basse</div>
             </div>
           </div>
           <div class="eval-kpi-card highlight-alarm" :class="{ 'has-alerts': classStats.lateStudentsCount > 0 }">
@@ -1265,7 +1273,7 @@ function handleForceRestoreCertifiedData() {
                     :key="u.email" 
                     :value="u.email"
                   >
-                    {{ userStore.getStudentLateStatus(u.email).isLate ? '🔔 [RETARD] ' : '' }}{{ u.lastName }} {{ u.firstName }} ({{ u.email }}) — Note : {{ userStore.getStudentEvaluation(u.email).totalOutOf20 }}/20
+                    {{ userStore.getStudentLateStatus(u.email).isLate ? '🔔 [RETARD] ' : '' }}{{ u.lastName }} {{ u.firstName }} ({{ u.email }}) — Q1: {{ userStore.getStudentEvaluation(u.email).q1.totalOutOf20 }}/20 • Q2: {{ userStore.getStudentEvaluation(u.email).q2.totalOutOf20 }}/20
                   </option>
                 </select>
                 <button 
@@ -1342,7 +1350,19 @@ function handleForceRestoreCertifiedData() {
                 </tr>
               </thead>
               <tbody>
-                <template v-for="item in activeGridItems" :key="item.id">
+                <template
+                  v-for="course in [
+                    { key: 'Q1', label: '📘 COURS DU QUADRIMESTRE 1 (Q1) — Quiz &amp; Exercices 01 à 04', items: activeGridQ1Items, totals: activeGridQ1Totals, mention: activeGridQ1Mention },
+                    { key: 'Q2', label: '📗 COURS DU QUADRIMESTRE 2 (Q2) — Exercices 05 à 07', items: activeGridQ2Items, totals: activeGridQ2Totals, mention: activeGridQ2Mention }
+                  ]"
+                  :key="course.key"
+                >
+                  <tr style="background: #f1f5f9;">
+                    <td colspan="5" style="padding: 9px 12px; font-weight: 800; color: #0f172a; border-top: 2px solid #cbd5e1;">
+                      {{ course.label }}
+                    </td>
+                  </tr>
+                  <template v-for="item in course.items" :key="item.id">
                   <tr 
                     :class="['grid-item-row', { 'row-overdue': item.isOverdue, 'row-final-step': item.category === 'final' }]"
                   >
@@ -1558,21 +1578,43 @@ function handleForceRestoreCertifiedData() {
                     </td>
                   </tr>
                 </template>
+                  <!-- TOTAL COURS SUR 100 -->
+                  <tr style="background: #f8fafc; font-weight: 700;">
+                    <td>TOTAL COURS {{ course.key }} (/100)</td>
+                    <td style="text-align: center;">100 pts (100%)</td>
+                    <td style="text-align: center; color: #64748b;">{{ course.totals.percentage }}%</td>
+                    <td style="text-align: center; font-size: 1.05rem;"><strong>{{ course.totals.totalScore }}</strong> / 100</td>
+                    <td style="font-size: 0.85rem; color: #64748b;">Total brut {{ course.key }} sur 100 points</td>
+                  </tr>
+                  <!-- LIGNE SUPPLÉMENTAIRE RAMENÉE SUR 20 -->
+                  <tr style="background: #e0f2fe; font-weight: 800; color: #0c4a6e;">
+                    <td>NOTE FINALE {{ course.key }} RAMENÉE SUR 20</td>
+                    <td style="text-align: center;">/ 20</td>
+                    <td style="text-align: center;">{{ course.totals.isPassing ? '✓ Réussite' : '⚠️ Ajourné' }}</td>
+                    <td style="text-align: center; font-size: 1.15rem;"><strong>{{ course.totals.totalOutOf20 }}</strong> / 20</td>
+                    <td style="font-size: 0.85rem;">{{ course.mention.label }}</td>
+                  </tr>
+                </template>
               </tbody>
             </table>
           </div>
 
-          <!-- CARTOUCHE DE RÉCAPITULATIF & NOTE SUR 20 -->
+          <!-- CARTOUCHE DE RÉCAPITULATIF & NOTES SUR 20 (Q1 & Q2) -->
           <div class="grid-recap-footer">
-            <div class="grf-scores-box">
-              <div class="grf-score-item total-100">
-                <span class="grf-label">TOTAL GÉNÉRAL</span>
-                <span class="grf-val">{{ activeGridTotalScore }} / 100 pts</span>
+            <div class="grf-scores-box" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+              <div class="grf-score-item total-100" style="min-width: 190px;">
+                <span class="grf-label">📘 COURS Q1 (/100)</span>
+                <span class="grf-val">{{ activeGridQ1Totals.totalScore }} / 100 pts</span>
+                <span class="grf-label" style="margin-top: 6px;">RAMENÉ SUR 20</span>
+                <span class="grf-val-huge" style="font-size: 1.5rem;">{{ activeGridQ1Totals.totalOutOf20 }} / 20</span>
+                <span :class="['grf-mention-badge', activeGridQ1Mention.class]">{{ activeGridQ1Mention.label }}</span>
               </div>
-              <div class="grf-score-item final-20">
-                <span class="grf-label">NOTE FINALE OFFICIELLE</span>
-                <span class="grf-val-huge">{{ activeGridTotalOutOf20 }} / 20</span>
-                <span :class="['grf-mention-badge', activeGridMention.class]">{{ activeGridMention.label }}</span>
+              <div class="grf-score-item final-20" style="min-width: 190px;">
+                <span class="grf-label">📗 COURS Q2 (/100)</span>
+                <span class="grf-val">{{ activeGridQ2Totals.totalScore }} / 100 pts</span>
+                <span class="grf-label" style="margin-top: 6px;">RAMENÉ SUR 20</span>
+                <span class="grf-val-huge" style="font-size: 1.5rem;">{{ activeGridQ2Totals.totalOutOf20 }} / 20</span>
+                <span :class="['grf-mention-badge', activeGridQ2Mention.class]">{{ activeGridQ2Mention.label }}</span>
               </div>
             </div>
 
@@ -1605,11 +1647,11 @@ function handleForceRestoreCertifiedData() {
               <thead>
                 <tr>
                   <th>Étudiant (Cliquer pour voir les travaux)</th>
-                  <th style="text-align: center;">Quiz (/10)</th>
-                  <th style="text-align: center;">Devoirs (/90)</th>
-                  <th style="text-align: center;">Total (/100)</th>
-                  <th style="text-align: center; background: #e0f2fe;">Note Finale (/20)</th>
-                  <th style="text-align: center;">Statut</th>
+                  <th style="text-align: center;">Total Q1 (/100)</th>
+                  <th style="text-align: center; background: #e0f2fe;">Note Q1 (/20)</th>
+                  <th style="text-align: center;">Total Q2 (/100)</th>
+                  <th style="text-align: center; background: #ecfdf5;">Note Q2 (/20)</th>
+                  <th style="text-align: center;">Statut Q1 / Q2</th>
                   <th style="text-align: right;">Actions</th>
                 </tr>
               </thead>
@@ -1637,15 +1679,20 @@ function handleForceRestoreCertifiedData() {
                     </div>
                     <div class="student-sub-mail">{{ u.email }}</div>
                   </td>
-                  <td style="text-align: center;">{{ userStore.getStudentEvaluation(u.email).quizzesAverageOutOf10 }} / 10</td>
-                  <td style="text-align: center;">{{ Math.round((userStore.getStudentEvaluation(u.email).totalScore - (userStore.getStudentEvaluation(u.email).quizzesAverageOutOf10 || 0)) * 10) / 10 }} / 90</td>
-                  <td style="text-align: center;" class="total-100-cell"><strong>{{ userStore.getStudentEvaluation(u.email).totalScore }}</strong> / 100</td>
+                  <td style="text-align: center;" class="total-100-cell"><strong>{{ userStore.getStudentEvaluation(u.email).q1.totalScore }}</strong> / 100</td>
                   <td style="text-align: center;" class="grade-20-cell-highlight">
-                    <strong>{{ userStore.getStudentEvaluation(u.email).totalOutOf20 }}</strong> / 20
+                    <strong>{{ userStore.getStudentEvaluation(u.email).q1.totalOutOf20 }}</strong> / 20
+                  </td>
+                  <td style="text-align: center;" class="total-100-cell"><strong>{{ userStore.getStudentEvaluation(u.email).q2.totalScore }}</strong> / 100</td>
+                  <td style="text-align: center; background: #ecfdf5; color: #047857;">
+                    <strong>{{ userStore.getStudentEvaluation(u.email).q2.totalOutOf20 }}</strong> / 20
                   </td>
                   <td style="text-align: center;">
-                    <span :class="['status-badge', userStore.getStudentEvaluation(u.email).isPassing ? 'active' : 'archived']">
-                      {{ userStore.getStudentEvaluation(u.email).isPassing ? 'Admis' : 'Ajourné' }}
+                    <span :class="['status-badge', userStore.getStudentEvaluation(u.email).q1.isPassing ? 'active' : 'archived']" style="margin-right: 4px;">
+                      Q1: {{ userStore.getStudentEvaluation(u.email).q1.isPassing ? 'Admis' : 'Aj.' }}
+                    </span>
+                    <span :class="['status-badge', userStore.getStudentEvaluation(u.email).q2.isPassing ? 'active' : 'archived']">
+                      Q2: {{ userStore.getStudentEvaluation(u.email).q2.isPassing ? 'Admis' : 'Aj.' }}
                     </span>
                   </td>
                   <td style="text-align: right;">
