@@ -1015,28 +1015,31 @@ export const EXERCISE_RUBRICS: Record<string, ExerciseRubricConfig> = {
   },
   'exercice-04': {
     title: "Exercice 04 — Concevoir ses propres outils numériques de suivi",
-    expectedDeliverable: "Conception de 4 outils sous tableur : suivi Hooper, RPE Foster, carnet d'entraînement et batterie de tests physiques automatisée.",
+    expectedDeliverable: "Dispositif complet smartphone + tableur Excel : suivi Hooper, RPE Foster, carnet numérique d'entraînement et batterie de tests physiques automatisée.",
     conceptClusters: [
-      { id: 'hooper_dash', label: 'Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures)', keywords: ['hooper', 'sommeil', 'stress', 'fatigue', 'courbature', 'courbatures', 'score total'] },
-      { id: 'rpe_acwr', label: 'Quantification de la charge interne & ACWR (Foster, RPE)', keywords: ['rpe', 'foster', 'duree x rpe', 'charge aigue', 'charge chronique', 'acwr', 'ratio'] },
-      { id: 'alertes_format', label: 'Alertes conditionnelles de risque blessure (> 1.5)', keywords: ['alertes conditionnelles', 'vert', 'orange', 'rouge', 'danger blessure', 'seuil 1 5', 'format conditionnel'] },
-      { id: 'interactivite', label: 'Formules Excel & Interactivité (Segments Slicers, validation)', keywords: ['segments', 'slicers', 'graphiques', 'interactifs', 'validation de donnees', 'formule', 'recherche'] }
+      { id: 'formulaire_collecte', label: 'Collecte smartphone (Google Forms, Tally, QR Code)', keywords: ['google forms', 'forms', 'tally', 'smartphone', 'qr code', 'formulaire', 'saisie'] },
+      { id: 'hooper_dash', label: 'Suivi de récupération Hooper (Sommeil, stress, fatigue, courbatures)', keywords: ['hooper', 'sommeil', 'stress', 'fatigue', 'courbature', 'courbatures', 'score total', 'u18'] },
+      { id: 'rpe_acwr', label: 'Quantification de la charge interne & ACWR (Foster, RPE)', keywords: ['rpe', 'foster', 'duree x rpe', 'charge aigue', 'charge chronique', 'acwr', 'ratio', 'ua'] },
+      { id: 'alertes_format', label: 'Alertes conditionnelles & automatisation Excel', keywords: ['alertes conditionnelles', 'mise en forme conditionnelle', 'vert', 'orange', 'rouge', 'danger', 'seuil', 'alerte'] },
+      { id: 'carnet_tests', label: 'Carnet d’entraînement & Suivi des tests physiques', keywords: ['carnet', 'journal', 'test', 'tests physiques', 'cmj', 'sprint', 'vma', '1rm', 'radar', 'longitudinal'] },
+      { id: 'interactivite', label: 'Formules Excel & Tableaux de bord interactifs', keywords: ['segments', 'slicers', 'graphiques', 'interactifs', 'validation de donnees', 'formule', 'recherche', 'tcd', 'somme si', 'moyenne'] }
     ],
-    coreTopics: ['hooper', 'sommeil', 'stress', 'fatigue', 'courbature', 'rpe', 'foster', 'carnet', 'batterie', 'test', 'vma', 'cmj', 'sprint', 'formule', 'si', 'recherche', 'validation', 'conditionnelle', 'alerte'],
+    coreTopics: ['hooper', 'sommeil', 'stress', 'fatigue', 'courbature', 'rpe', 'foster', 'carnet', 'batterie', 'test', 'vma', 'cmj', 'sprint', 'formule', 'si', 'recherche', 'validation', 'conditionnelle', 'alerte', 'excel', 'smartphone', 'formulaire'],
     requiresLimits: false,
     minExpectedWords: 80
   },
   'exercice-05': {
     title: "Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement",
-    expectedDeliverable: "Analyse du cas Thomas, questions scientifiques, corpus NotebookLM, validation critique et plan d'ajustement de charge argumenté.",
+    expectedDeliverable: "Analyse du cas Thomas (3 semaines), question scientifique précise, recherche IA vérifiée (≥3 sources), corpus NotebookLM, décision sur 4 jours avec limites et boucle de réévaluation.",
     conceptClusters: [
-      { id: 'surcharge_acwr', label: 'Identification de la surcharge ACWR (Ratio 1.62)', keywords: ['surcharge', 'acwr', '1 62', 'acwr 1 62', 'danger', 'blessure', 'gabbett'] },
-      { id: 'chute_cmj', label: 'Fatigue neuromusculaire & Dégradation CMJ (-14%)', keywords: ['baisse cmj', 'cmj 14', 'perte de detente', 'chute cmj', 'neuromusculaire'] },
-      { id: 'hooper_score', label: 'Altération du bien-être Hooper (18/20)', keywords: ['hooper 18', 'hooper', 'sommeil', 'recuperation alteree', 'score hooper'] },
-      { id: 'plan_decharge', label: 'Plan d’action de décharge & Tapering (Vélo, repos, reprise)', keywords: ['plan d action', 'decharge', 'velo mardi', 'repos mercredi', 'reprise adaptee jeudi', 'tapering'] },
-      { id: 'decision_staff', label: 'Ajustement opérationnel du temps de jeu staff (30 min)', keywords: ['limitation temps de jeu', '30 min samedi', 'staff', 'entraineur', 'decision'] }
+      { id: 'analyse_thomas', label: 'Analyse croisée des données de Thomas (Charge, RPE, sommeil, sprint/CMJ)', keywords: ['thomas', '2400', '1850', 'rpe', 'sommeil', 'sprint', 'saut', 'cmj', 'douleur', 'hypothese', 'projet professionnel'] },
+      { id: 'question_scientifique', label: 'Formulation d’une question scientifique précise', keywords: ['question scientifique', 'litterature', 'mots cles', 'pubmed', 'consensus', 'scholar', 'recherche'] },
+      { id: 'verification_sources', label: 'Veille IA & Vérification critique des sources (≥ 3 études)', keywords: ['verification', 'verifier', 'auteur', 'revue', 'niveau de preuve', 'population', 'generalisation', 'hallucination', 'etude'] },
+      { id: 'corpus_notebooklm', label: 'Mini-corpus fermé dans NotebookLM (convergences, divergences, limites)', keywords: ['notebooklm', 'corpus', 'corpus ferme', 'convergences', 'divergences', 'limites', 'synthese'] },
+      { id: 'decision_4jours', label: 'Décision argumentée pour les 4 prochains jours & limites', keywords: ['4 jours', 'match', 'decharge', 'reduire', 'maintenir', 'adapter', 'tapering', 'decision', 'incertitude', 'affirmer'] },
+      { id: 'reevaluation', label: 'Boucle de réévaluation (3 à 5 indicateurs de suivi)', keywords: ['reevaluation', 'boucle', 'suivi', 'indicateurs', 'ajuster', 'observer'] }
     ],
-    coreTopics: ['thomas', 'acwr', 'aigu', 'chronique', 'charge', 'fatigue', 'surmenage', 'notebooklm', 'corpus', 'scientifique', 'peer-reviewed', 'ajustement', 'decharge', 'tapering', 'decision', 'puissance', 'vitesse'],
+    coreTopics: ['thomas', 'charge', 'rpe', 'sommeil', 'fatigue', 'sprint', 'saut', 'cmj', 'douleur', 'hypothese', 'question', 'pubmed', 'consensus', 'notebooklm', 'corpus', 'verification', 'decision', '4 jours', 'limites', 'reevaluation'],
     requiresLimits: true,
     minExpectedWords: 100
   },
@@ -1477,7 +1480,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
       ],
       detailedFeedback: tplSummary,
       correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)'
+      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.1 — Lecture des Consignes & Réponses Réelles)'
     }
   }
 
@@ -1558,7 +1561,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
       ],
       detailedFeedback: offSummary,
       correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)'
+      modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.1 — Lecture des Consignes & Réponses Réelles)'
     }
   }
 
@@ -1883,7 +1886,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     nextSteps,
     detailedFeedback: summary,
     correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-    modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.0 — Lecture des Consignes & Réponses Réelles)'
+    modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v3.1 — Lecture des Consignes & Réponses Réelles)'
   }
 }
 
@@ -2013,9 +2016,9 @@ export const userStore = {
       })
     }
 
-    // Recalcul objectif automatique et précis de tous les devoirs avec la grille v3.0
+    // Recalcul objectif automatique et précis de tous les devoirs avec la grille v3.1
     state.submittedFiles.forEach(f => {
-      if (!f.aiCorrection || !f.aiCorrection.modelUsed?.includes('v3.0')) {
+      if (!f.aiCorrection || !f.aiCorrection.modelUsed?.includes('v3.1')) {
         f.aiCorrection = generateCriteriaBasedAiCorrection(f, f.extractedText || '', '')
         filesChanged = true
       }

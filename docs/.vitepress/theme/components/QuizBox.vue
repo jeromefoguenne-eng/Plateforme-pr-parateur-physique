@@ -487,6 +487,7 @@ const currentQuestions = computed(() => {
 
 const selectedAnswers = ref({})
 const openAnswers = ref({})
+const openEvalResults = ref({})
 const isSubmitted = ref(false)
 const quizScore = ref(0)
 const totalPoints = ref(0)
@@ -521,6 +522,7 @@ function submitQuiz() {
     if (q.type === 'open') {
       const studentText = (openAnswers.value[q.id] || '').trim()
       const evalOpen = evaluateOpenQuizAnswer(studentText, q.expectedCriteria || [], q.points, q.text)
+      openEvalResults.value[q.id] = evalOpen
       score += evalOpen.points
 
       answers.push({
@@ -577,6 +579,7 @@ function submitQuiz() {
 function resetQuiz() {
   selectedAnswers.value = {}
   openAnswers.value = {}
+  openEvalResults.value = {}
   isSubmitted.value = false
   quizScore.value = 0
 }
@@ -693,14 +696,17 @@ function resetQuiz() {
 
           <!-- Affichage du feedback de la question ouverte après validation -->
           <div v-if="isSubmitted" style="margin-top: 0.8rem; padding: 1.1rem; background: var(--vp-c-bg-soft); border-radius: 8px; border-left: 4px solid #a855f7; font-size: 0.9rem;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem;">
               <strong style="color: #9333ea; font-size: 0.95rem;">
-                🎯 Grille de repères & Éléments clés attendus :
+                🎯 Évaluation critériée de votre réponse :
               </strong>
-              <span :style="{ fontWeight: 700, color: (openAnswers[q.id] || '').trim().split(/\s+/).filter(Boolean).length >= 18 ? '#10b981' : '#f59e0b' }">
-                {{ (openAnswers[q.id] || '').trim().split(/\s+/).filter(Boolean).length >= 18 ? '✓ Réflexion argumentée (+2 pts)' : ((openAnswers[q.id] || '').trim().split(/\s+/).filter(Boolean).length >= 6 ? '⚠️ Réflexion amorcée (+1 pt)' : '✗ Réponse vide (0 pt)') }}
+              <span :style="{ fontWeight: 700, color: (openEvalResults[q.id]?.points || 0) >= q.points * 0.75 ? '#10b981' : ((openEvalResults[q.id]?.points || 0) > 0 ? '#f59e0b' : '#ef4444') }">
+                {{ openEvalResults[q.id] ? `${openEvalResults[q.id].points} / ${q.points} pts` : '0 pt' }}
               </span>
             </div>
+            <p v-if="openEvalResults[q.id]?.feedback" style="margin: 0.25rem 0 0.6rem 0; font-size: 0.88rem; font-weight: 600; color: var(--vp-c-text-1);">
+              {{ openEvalResults[q.id].feedback }}
+            </p>
 
             <p style="margin: 0.3rem 0 0.6rem 0; font-size: 0.88rem; color: var(--vp-c-text-2);">
               Vérifiez que votre réflexion personnelle a bien pris en compte les 4 critères professionnels suivants :
