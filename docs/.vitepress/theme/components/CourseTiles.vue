@@ -44,15 +44,23 @@ const tiles = [
   },
   {
     id: "05",
-    title: "05. Agents & Applications IA dans le Sport",
+    title: "05. Notion pour la Préparation Physique",
+    desc: "Centraliser le suivi des athlètes, la planification des séances, les bases de données terrain et la veille scientifique avec Notion.",
+    link: "/modules/05b-notion-preparation-physique",
+    image: "/images/tile-03-excel.jpg",
+    tag: "Organisation"
+  },
+  {
+    id: "06",
+    title: "06. Agents & Applications IA dans le Sport",
     desc: "Différence entre modèle génératif et agent autonome. Création de copilotes sur mesure avec Google Antigravity pour le staff.",
     link: "/modules/06-agents-ia-sport",
     image: "/images/tile-06-agents.jpg",
     tag: "IA & Agents"
   },
   {
-    id: "06",
-    title: "06. Mission Professionnelle Finale",
+    id: "07",
+    title: "07. Mission Professionnelle Finale",
     desc: "Mission intégrative du terrain à la décision : collecte, nettoyage, analyse TCD, visualisation et préconisations d'entraînement.",
     link: "/modules/07-mission-finale",
     image: "/images/tile-07-mission.jpg",
