@@ -1500,6 +1500,27 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   const isPdf = (file?.originalFileName || '').toLowerCase().endsWith('.pdf') || (file?.fileType || '').includes('pdf')
   const needsTeacherVisualCheck = (isXlsx || isPdf) && (file?.fileSize || 0) >= 10000 && contentWordCount < 50
 
+  // 3 dimensions explicites demandées :
+  // 1) Pertinence métier de préparateur physique
+  const ppTerms = ['preparateur', 'athlete', 'joueur', 'sportif', 'staff', 'entraineur', 'coach', 'seance', 'microcycle', 'entrainement', 'recuperation', 'fatigue', 'blessure', 'prevention', 'individualisation', 'charge', 'affutage', 'tapering', 'terrain', 'match', 'competition']
+  const matchedPpTerms = ppTerms.filter(t => matchesKeyword(normalizedFull, t))
+  const r_pp_metier = Math.min(1.0, matchedPpTerms.length / 5.0)
+
+  // 2) Maîtrise des logiciels (Excel, Power Query, formules, TCD, outils numériques)
+  const excelSoftwareTerms = ['excel', 'power query', 'powerquery', 'tcd', 'tableau croise', 'formule', 'moyenne', 'somme', 'si', 'recherchev', 'recherchex', 'xlookup', 'vlookup', 'conditionnelle', 'validation', 'segment', 'slicer', 'graphique', 'requete', 'csv', 'fit', 'gpx', 'wko5', 'kinovea', 'nolio', 'trainingpeaks', 'intervals', 'catapult', 'notebooklm', 'antigravity', 'python', 'google forms']
+  const matchedSoftwareTerms = excelSoftwareTerms.filter(t => matchesKeyword(normalizedFull, t))
+  const hasExcelFormulas = /=(?:somme|sum|moyenne|average|si|if|recherchev|vlookup|xlookup|nb\.si|countif|max|min|stdev|ecartype)/i.test(rawContent)
+  const requiresExcelFocus = ['exercice-02a', 'exercice-03', 'exercice-04', 'exercice-07'].includes(targetExId)
+  const r_software = requiresExcelFocus
+    ? Math.min(1.0, (matchedSoftwareTerms.length + (hasExcelFormulas ? 2 : 0) + (isXlsx ? 1.5 : 0)) / 5.0)
+    : Math.min(1.0, (matchedSoftwareTerms.length + (hasExcelFormulas ? 1 : 0)) / 3.5)
+
+  // 3) Bonne interprétation des données pour un préparateur physique
+  const interpTerms = ['interpretation', 'interpreter', 'signifie', 'suggere', 'indique', 'tendance', 'evolution', 'comparer', 'croiser', 'baseline', 'reference', 'individuel', 'alerte', 'decision', 'ajuster', 'reduire', 'augmenter', 'maintenir', 'adapter', 'decharge', 'surcharge', 'surmenage', 'recuperation']
+  const matchedInterpTerms = interpTerms.filter(t => matchesKeyword(normalizedFull, t))
+  const hasDataInterpretation = matchedInterpTerms.length >= 2 || (hasJustifications && matchedInterpTerms.length >= 1)
+  const r_interp = Math.min(1.0, (matchedInterpTerms.length + (hasJustifications ? 1.5 : 0) + (hasLimits ? 1.0 : 0)) / 5.5)
+
   // Ratio de profondeur et densité (sans plancher artificiel sur .xlsx)
   const r_depth = isXlsx
     ? Math.min(1.0, contentWordCount / 60.0)
@@ -1507,28 +1528,28 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
 
   const criteriaTable: AiCriterion[] = []
 
-  // CRITÈRE 1 – COMPRÉHENSION ET RESPECT DE LA CONSIGNE (15 %)
-  const q1 = 0.65 * r_concept + 0.20 * r_depth + 0.15 * r_core
+  // CRITÈRE 1 – COMPRÉHENSION, CONSIGNE & PERTINENCE MÉTIER PRÉPARATEUR PHYSIQUE (15 %)
+  const q1 = 0.50 * r_concept + 0.25 * r_pp_metier + 0.15 * r_depth + 0.10 * r_core
   const c1_score = Math.min(15.0, Math.round(15.0 * q1 * 10) / 10)
   const c1_ratio = c1_score / 15.0
   let c1_level = 1
   let c1_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-  let c1_comment = `Consigne partiellement abordée : ${matchedClusters.length}/${totalClusters} composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce.`
+  let c1_comment = `Consigne et ancrage métier partiels (${matchedClusters.length}/${totalClusters} composantes, ${matchedPpTerms.length} repère(s) métier). Relier davantage au rôle du préparateur physique.`
   if (c1_ratio >= 0.85) {
     c1_level = 4
     c1_label = "Niveau 4 – Maîtrise excellente"
-    c1_comment = `Excellente maîtrise de la consigne : ${matchedClusters.length}/${totalClusters} composantes attendues sont rigoureusement explorées et contextualisées.`
+    c1_comment = `Excellente maîtrise de la consigne et forte pertinence métier (${matchedClusters.length}/${totalClusters} composantes) : réponses directement ancrées dans la pratique du préparateur physique.`
   } else if (c1_ratio >= 0.70) {
     c1_level = 3
     c1_label = "Niveau 3 – Maîtrise satisfaisante"
-    c1_comment = `Consigne bien respectée : ${matchedClusters.length}/${totalClusters} composantes sont traitées avec cohérence et structure.`
+    c1_comment = `Consigne bien respectée (${matchedClusters.length}/${totalClusters} composantes) et posture cohérente avec le métier de préparateur physique.`
   } else if (c1_ratio >= 0.50) {
     c1_level = 2
     c1_label = "Niveau 2 – Maîtrise partielle (En cours)"
-    c1_comment = `Consigne globalement comprise : ${matchedClusters.length}/${totalClusters} composantes abordées. Plusieurs aspects clés demandent à être complétés.`
+    c1_comment = `Consigne globalement comprise (${matchedClusters.length}/${totalClusters} composantes). Préciser les implications concrètes pour l'athlète et le staff.`
   }
   criteriaTable.push({
-    name: "Critère 1 – Compréhension et respect de la consigne",
+    name: "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
     weightPct: 15,
     level: c1_level,
     levelLabel: c1_label,
@@ -1597,28 +1618,28 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     comment: c3_comment
   })
 
-  // CRITÈRE 4 – MAÎTRISE TECHNIQUE ET NUMÉRIQUE (20 %)
-  const q4 = 0.50 * r_concept + 0.35 * r_tech + 0.15 * r_core
+  // CRITÈRE 4 – MAÎTRISE DES LOGICIELS (EXCEL) & OUTILS NUMÉRIQUES (20 %)
+  const q4 = 0.40 * r_concept + 0.35 * r_software + 0.25 * r_tech
   const c4_score = Math.min(20.0, Math.round(20.0 * q4 * 10) / 10)
   const c4_ratio = c4_score / 20.0
   let c4_level = 1
   let c4_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-  let c4_comment = "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+  let c4_comment = `Maîtrise logicielle/Excel initiale (${matchedSoftwareTerms.length} outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs).`
   if (c4_ratio >= 0.85) {
     c4_level = 4
     c4_label = "Niveau 4 – Maîtrise excellente"
-    c4_comment = "Maîtrise technologique remarquable : grande précision sur les outils numériques, formats et protocoles d'acquisition."
+    c4_comment = `Excellente maîtrise des logiciels et outils numériques (${matchedSoftwareTerms.slice(0, 4).join(', ')}${hasExcelFormulas ? ', formules Excel' : ''}) : structuration fiable et automatisée.`
   } else if (c4_ratio >= 0.70) {
     c4_level = 3
     c4_label = "Niveau 3 – Maîtrise satisfaisante"
-    c4_comment = "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+    c4_comment = `Bonne maîtrise des logiciels (${matchedSoftwareTerms.slice(0, 3).join(', ') || 'outils terrain'}) et des traitements numériques attendus.`
   } else if (c4_ratio >= 0.50) {
     c4_level = 2
     c4_label = "Niveau 2 – Maîtrise partielle (En cours)"
-    c4_comment = "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+    c4_comment = "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
   }
   criteriaTable.push({
-    name: "Critère 4 – Maîtrise technique et numérique",
+    name: "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
     weightPct: 20,
     level: c4_level,
     levelLabel: c4_label,
@@ -1627,28 +1648,28 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     comment: c4_comment
   })
 
-  // CRITÈRE 5 – ANALYSE, INTERPRÉTATION ET JUSTIFICATION (15 %)
-  const q5 = 0.45 * r_concept + 0.35 * r_tech + 0.20 * r_domain
+  // CRITÈRE 5 – INTERPRÉTATION DES DONNÉES & PRISE DE DÉCISION (15 %)
+  const q5 = 0.35 * r_concept + 0.40 * r_interp + 0.25 * r_pp_metier
   const c5_score = Math.min(15.0, Math.round(15.0 * q5 * 10) / 10)
   const c5_ratio = c5_score / 15.0
   let c5_level = 1
   let c5_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-  let c5_comment = `Argumentation en amorce : ${hasJustifications ? 'intentions présentes mais' : 'justifications absentes,'} ${rubric.requiresLimits && !hasLimits ? 'limites de mesure non abordées.' : 'approfondir le lien physiologique.'}`
+  let c5_comment = `Interprétation des données en amorce (${matchedInterpTerms.length} marqueur(s) d'analyse). ${rubric.requiresLimits && !hasLimits ? 'Limites de mesure non abordées.' : 'Traduire les chiffres en décisions concrètes pour le préparateur physique.'}`
   if (c5_ratio >= 0.85) {
     c5_level = 4
     c5_label = "Niveau 4 – Maîtrise excellente"
-    c5_comment = `Lucidité critique exemplaire : justifications étayées${hasLimits ? ' et limites métrologiques explicitement identifiées' : ''}.`
+    c5_comment = `Excellente interprétation des données pour un préparateur physique : croisement pertinent, décisions argumentées${hasLimits ? ' et recul critique sur les limites' : ''}.`
   } else if (c5_ratio >= 0.70) {
     c5_level = 3
     c5_label = "Niveau 3 – Maîtrise satisfaisante"
-    c5_comment = `Bonne capacité d'analyse${hasJustifications ? ' avec justifications cohérentes' : ''}${rubric.requiresLimits && !hasLimits ? ' (À vérifier : préciser davantage les limites de mesure)' : ''}.`
+    c5_comment = `Bonne interprétation des données terrain${hasDataInterpretation ? ' avec orientation décisionnelle claire' : ''}${rubric.requiresLimits && !hasLimits ? ' (À vérifier : préciser les limites de mesure)' : ''}.`
   } else if (c5_ratio >= 0.50) {
     c5_level = 2
     c5_label = "Niveau 2 – Maîtrise partielle (En cours)"
-    c5_comment = `Justification partielle : ${hasLimits ? 'limites évoquées mais' : 'biais de mesure absents et'} lien avec le terrain à approfondir.`
+    c5_comment = `Interprétation partielle : relier davantage les indicateurs chiffrés aux ajustements d'entraînement${hasLimits ? '' : ' et mentionner les limites d\'interprétation'}.`
   }
   criteriaTable.push({
-    name: "Critère 5 – Analyse, interprétation et justification",
+    name: "Critère 5 – Interprétation des données & prise de décision",
     weightPct: 15,
     level: c5_level,
     levelLabel: c5_label,
@@ -1782,7 +1803,7 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     nextSteps,
     detailedFeedback: summary,
     correctedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-    modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)'
+    modelUsed: 'Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)'
   }
 }
 
@@ -1912,9 +1933,9 @@ export const userStore = {
       })
     }
 
-    // Recalcul objectif automatique et précis de tous les devoirs avec la grille équilibrée
+    // Recalcul objectif automatique et précis de tous les devoirs avec la grille v2.2 (Métier PP, Excel & Interprétation)
     state.submittedFiles.forEach(f => {
-      if (!f.aiCorrection || !f.aiCorrection.modelUsed?.includes('Grille 6 Critères Équilibrée')) {
+      if (!f.aiCorrection || !f.aiCorrection.modelUsed?.includes('v2.2')) {
         f.aiCorrection = generateCriteriaBasedAiCorrection(f, f.extractedText || '', '')
         filesChanged = true
       }
@@ -3233,6 +3254,20 @@ export const userStore = {
 
   findUserByQuery(query: string): User | undefined {
     return findUserByQuery(query)
+  },
+
+  regradeAllSubmittedWorks(): { count: number } {
+    let count = 0
+    state.submittedFiles.forEach(f => {
+      if (!f) return
+      const sub = state.submissions.find(
+        s => s && (s.userEmail || '').toLowerCase().trim() === (f.userEmail || '').toLowerCase().trim() && s.exerciseId === f.exerciseId
+      )
+      f.aiCorrection = generateCriteriaBasedAiCorrection(f, f.extractedText || '', sub?.answer || '')
+      count++
+    })
+    setStorage(STORAGE_KEY_FILES, state.submittedFiles)
+    return { count }
   },
 
   saveQuizAttempt(attempt: Omit<QuizAttempt, 'id' | 'submittedAt'>) {

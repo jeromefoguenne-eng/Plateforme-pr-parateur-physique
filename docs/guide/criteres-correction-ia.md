@@ -17,11 +17,11 @@ L'IA agit comme un **évaluateur pédagogique objectif**, critérié, transparen
 
 | Critère | Pondération | Niveaux de maîtrise | Points attribués | Éléments évalués |
 |---|:---:|:---:|:---:|---|
-| **CRITÈRE 1 – Compréhension et respect de la consigne** | **15 %** | 0 à 4 | /15 pts | Compréhension de la tâche, respect des contraintes techniques, présence de tous les éléments demandés, adéquation de la production avec l'objectif professionnel. |
-| **CRITÈRE 2 – Exactitude des contenus** | **25 %** | 0 à 4 | /25 pts | Exactitude des connaissances scientifiques et physiologiques, pertinence des informations, absence d'erreurs conceptuelles, maîtrise du vocabulaire disciplinaire. |
+| **CRITÈRE 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)** | **15 %** | 0 à 4 | /15 pts | Compréhension de la tâche, respect des contraintes, présence des éléments demandés et **pertinence concrète des réponses en lien avec le métier de préparateur physique** (réalité de terrain, staff, athlète). |
+| **CRITÈRE 2 – Exactitude des contenus scientifiques** | **25 %** | 0 à 4 | /25 pts | Exactitude des connaissances scientifiques et physiologiques, pertinence des informations, absence d'erreurs conceptuelles, maîtrise du vocabulaire disciplinaire du préparateur physique. |
 | **CRITÈRE 3 – Maîtrise de la méthode** | **20 %** | 0 à 4 | /20 pts | Pertinence de la démarche d'analyse, respect des étapes nécessaires, capacité à appliquer une méthode avec rigueur, cohérence globale du raisonnement, autonomie. |
-| **CRITÈRE 4 – Maîtrise technique et numérique** | **20 %** | 0 à 4 | /20 pts | Utilisation correcte des outils numériques (Excel, capteurs, logiciels), pertinence des fonctionnalités mobilisées, structuration des données, automatisation, fiabilité. |
-| **CRITÈRE 5 – Analyse, interprétation et justification** | **15 %** | 0 à 4 | /15 pts | Capacité à interpréter les données chiffrées, pertinence des conclusions, recul critique, justification raisonnée des choix d'entraînement sans dérives déterministes. |
+| **CRITÈRE 4 – Maîtrise des logiciels (Excel) & outils numériques** | **20 %** | 0 à 4 | /20 pts | **Maîtrise opérationnelle des logiciels (Excel, Power Query, formules, TCD, mise en forme conditionnelle)**, capteurs et outils numériques spécialisés, structuration fiable des données et automatisation. |
+| **CRITÈRE 5 – Interprétation des données & prise de décision** | **15 %** | 0 à 4 | /15 pts | **Bonne interprétation des données pour un préparateur physique** : croisement des indicateurs, recul critique sans dérive déterministe, et traduction en décisions d'entraînement argumentées. |
 | **CRITÈRE 6 – Qualité et clarté de la production** | **5 %** | 0 à 4 | /5 pts | Lisibilité du document, organisation visuelle, précision, clarté de la mise en page, facilité d'exploitation par un tiers (entraîneur, sportif, staff médical). |
 | **TOTAL GÉNÉRAL** | **100 %** | | **/100 pts** | **Note finale convertie automatiquement sur 20** |
 

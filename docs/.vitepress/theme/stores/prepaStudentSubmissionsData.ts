@@ -4,7 +4,7 @@
 // =========================================================================
 import type { User, SubmittedFile, Submission, QuizAttempt } from './userStore'
 
-export const INITIAL_REAL_USERS: User[] = [
+export const INITIAL_REAL_USERS = [
   {
     "id": "user-prepa-01",
     "firstName": "Maxim",
@@ -105,7 +105,7 @@ export const INITIAL_REAL_USERS: User[] = [
   }
 ];
 
-export const INITIAL_REAL_PROGRESS: Record<string, string[]> = {
+export const INITIAL_REAL_PROGRESS = {
   "maxim.legentil@student.hech.be": [
     "exercice-01",
     "exercice-02a",
@@ -156,7 +156,7 @@ export const INITIAL_REAL_PROGRESS: Record<string, string[]> = {
   "melissa.laurent@student.hech.be": []
 };
 
-export const INITIAL_REAL_SUBMISSIONS: Submission[] = [
+export const INITIAL_REAL_SUBMISSIONS = [
   {
     "id": "sub-legentil-ex01",
     "userEmail": "maxim.legentil@student.hech.be",
@@ -321,7 +321,7 @@ export const INITIAL_REAL_SUBMISSIONS: Submission[] = [
   }
 ];
 
-export const INITIAL_REAL_QUIZZES: QuizAttempt[] = [
+export const INITIAL_REAL_QUIZZES = [
   {
     "id": "quiz-legentil-01",
     "userEmail": "maxim.legentil@student.hech.be",
@@ -654,7 +654,7 @@ export const INITIAL_REAL_QUIZZES: QuizAttempt[] = [
   }
 ];
 
-export const INITIAL_REAL_FILES: SubmittedFile[] = [
+export const INITIAL_REAL_FILES = [
   {
     "id": "file-legentil-ex01",
     "userId": "user-prepa-01",
@@ -672,82 +672,82 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "RAPPORT CAPTEURS ET INSTRUMENTATION DU PRÉPARATEUR PHYSIQUE\nMaxim Legentil\n10 situations analysées : GPS 15Hz football Catapult, IMU rugby, cellules photoélectriques sprint Witty, LPT Vitruve VBT, plateformes de force ForceDecks Kistler CMJ, capteurs de puissance Favero Assioma, Polar H10 HRV rMSSD, analyseur de lactate Lactate Scout, Biodex dynamomètre isocinétique, impédancemètre InBody.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 16.6,
+      "suggestedScore": 15.8,
       "maxScore": 20,
-      "totalPoints100": 83.2,
+      "totalPoints100": 78.8,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 4,
-          "levelLabel": "Niveau 4 – Maîtrise excellente",
-          "score": 12.9,
+          "level": 3,
+          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
+          "score": 11.2,
           "maxScore": 15,
-          "comment": "Excellente maîtrise de la consigne : 10/10 composantes attendues sont rigoureusement explorées et contextualisées."
+          "comment": "Consigne bien respectée (10/10 composantes) et posture cohérente avec le métier de préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 4,
           "levelLabel": "Niveau 4 – Maîtrise excellente",
-          "score": 21.5,
+          "score": 24.3,
           "maxScore": 25,
           "comment": "Richesse terminologique et exactitude remarquable : notions mobilisées avec justesse et rigueur scientifique."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 16.2,
+          "level": 4,
+          "levelLabel": "Niveau 4 – Maîtrise excellente",
+          "score": 17.5,
           "maxScore": 20,
-          "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
+          "comment": "Excellente démarche méthodologique : articulation logique éprouvée, justifications étayées et recul professionnel."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 16.6,
+          "score": 14.1,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Bonne maîtrise des logiciels (catapult) et des traitements numériques attendus."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 12.2,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 7.6,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation partielle : relier davantage les indicateurs chiffrés aux ajustements d'entraînement et mentionner les limites d'interprétation."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 3.8,
+          "score": 4.1,
           "maxScore": 5,
           "comment": "Bonne lisibilité globale, document clair, bien organisé et exploitable."
         }
       ],
-      "summary": "🌟 Devoir remarquable et d'une grande rigueur professionnelle pour Exercice 01 — Quel capteur choisir ? (16.6/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.",
+      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (15.8/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
       "strengths": [
-        "Validation de 10/10 composantes clés : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Accéléromètre / IMU inertiel (Rugby, chocs, orientation), Cellules photoélectriques (Sprint, vitesse Witty) et autres.",
-        "Rigueur dans la sélection des outils et l'argumentation physiologique.",
-        "Livrable propre et directement exploitable par le staff technique."
+        "Bonne couverture des attendus (10/10 composantes identifiées) : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Accéléromètre / IMU inertiel (Rugby, chocs, orientation), Cellules photoélectriques (Sprint, vitesse Witty).",
+        "Choix technologiques adaptés aux contraintes des athlètes.",
+        "Document lisible et cohérent."
       ],
       "improvements": [
-        "Poursuivre cette même rigueur méthodologique dans la mission finale intégratrice.",
-        "Enrichir avec des retours d'expérience vécus de club."
+        "Affiner la distinction entre mesure directe et indice dérivé d'algorithme.",
+        "Préciser les fréquences d'échantillonnage (Hz) et protocoles d'étalonnage."
       ],
       "nextSteps": [
-        "Intégrer ces protocoles dans votre boîte à outils décisionnelle personnelle.",
-        "Partager cette méthodologie avec le staff technique en situation réelle."
+        "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
+        "Consolider le reporting vers le tableau de bord de charge."
       ],
-      "detailedFeedback": "🌟 Devoir remarquable et d'une grande rigueur professionnelle pour Exercice 01 — Quel capteur choisir ? (16.6/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (15.8/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -767,82 +767,82 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "POWER QUERY ET MONITORING NUTRITIONNEL NATATION\nMaxim Legentil\nRequête Power Query active nettoyant les 12 nageurs sur 7 jours. Colonnes calculées : Glucides_g_kg (cible 7-10 g/kg) et Proteines_g_kg (1.8 g/kg). Détection d'un déficit énergétique chronique les mercredi/jeudi sur les séances biquotidiennes.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 17.2,
+      "suggestedScore": 15.7,
       "maxScore": 20,
-      "totalPoints100": 85.9,
+      "totalPoints100": 78.4,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 4,
-          "levelLabel": "Niveau 4 – Maîtrise excellente",
-          "score": 13.2,
+          "level": 3,
+          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
+          "score": 11.6,
           "maxScore": 15,
-          "comment": "Excellente maîtrise de la consigne : 5/5 composantes attendues sont rigoureusement explorées et contextualisées."
+          "comment": "Consigne bien respectée (5/5 composantes) et posture cohérente avec le métier de préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 20,
+          "level": 4,
+          "levelLabel": "Niveau 4 – Maîtrise excellente",
+          "score": 22.3,
           "maxScore": 25,
-          "comment": "Bonne exactitude scientifique (5 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
+          "comment": "Richesse terminologique et exactitude remarquable : notions mobilisées avec justesse et rigueur scientifique."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
           "level": 4,
           "levelLabel": "Niveau 4 – Maîtrise excellente",
-          "score": 18.5,
+          "score": 17.7,
           "maxScore": 20,
           "comment": "Excellente démarche méthodologique : articulation logique éprouvée, justifications étayées et recul professionnel."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 4,
-          "levelLabel": "Niveau 4 – Maîtrise excellente",
-          "score": 18.3,
-          "maxScore": 20,
-          "comment": "Maîtrise technologique remarquable : grande précision sur les outils numériques, formats et protocoles d'acquisition."
-        },
-        {
-          "name": "Critère 5 – Analyse, interprétation et justification",
-          "weightPct": 15,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 11.7,
+          "score": 16,
+          "maxScore": 20,
+          "comment": "Bonne maîtrise des logiciels (power query, requete) et des traitements numériques attendus."
+        },
+        {
+          "name": "Critère 5 – Interprétation des données & prise de décision",
+          "weightPct": 15,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 4.2,
+          "level": 4,
+          "levelLabel": "Niveau 4 – Maîtrise excellente",
+          "score": 4.8,
           "maxScore": 5,
-          "comment": "Bonne lisibilité globale, document clair, bien organisé et exploitable."
+          "comment": "Structure professionnelle soignée, hiérarchie visuelle irréprochable prête pour transmission au staff."
         }
       ],
-      "summary": "🌟 Devoir remarquable et d'une grande rigueur professionnelle pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (17.2/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.",
+      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (15.7/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
       "strengths": [
-        "Validation de 5/5 composantes clés : Requête Power Query & Étapes de transformation, Monitoring nutritionnel glucides & protéines, Colonnes calculées relatives (Glucides_g_kg, Proteines_g_kg) et autres.",
-        "Rigueur dans la sélection des outils et l'argumentation physiologique.",
-        "Livrable propre et directement exploitable par le staff technique."
+        "Bonne couverture des attendus (5/5 composantes identifiées) : Requête Power Query & Étapes de transformation, Monitoring nutritionnel glucides & protéines, Colonnes calculées relatives (Glucides_g_kg, Proteines_g_kg).",
+        "Choix technologiques adaptés aux contraintes des athlètes.",
+        "Document lisible et cohérent."
       ],
       "improvements": [
-        "Poursuivre cette même rigueur méthodologique dans la mission finale intégratrice.",
-        "Enrichir avec des retours d'expérience vécus de club."
+        "Affiner la distinction entre mesure directe et indice dérivé d'algorithme.",
+        "Préciser les fréquences d'échantillonnage (Hz) et protocoles d'étalonnage."
       ],
       "nextSteps": [
-        "Intégrer ces protocoles dans votre boîte à outils décisionnelle personnelle.",
-        "Partager cette méthodologie avec le staff technique en situation réelle."
+        "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
+        "Consolider le reporting vers le tableau de bord de charge."
       ],
-      "detailedFeedback": "🌟 Devoir remarquable et d'une grande rigueur professionnelle pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (17.2/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (15.7/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -862,25 +862,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "ANALYSE LOGICIELS DU PRÉPARATEUR PHYSIQUE\nMaxim Legentil\n10 cas : Athlete Monitoring Kitman Labs, Kinovea vidéo, TeamBuildr musculation, GoldenCheetah WKO5 cyclisme, Excel Power Query, MyJump Lab, Google Forms Hooper, GymAware VBT, Catapult OpenField, Agent IA Python.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 16.1,
+      "suggestedScore": 14.6,
       "maxScore": 20,
-      "totalPoints100": 80.3,
+      "totalPoints100": 72.9,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 12.4,
+          "score": 10.7,
           "maxScore": 15,
-          "comment": "Consigne bien respectée : 10/10 composantes sont traitées avec cohérence et structure."
+          "comment": "Consigne bien respectée (10/10 composantes) et posture cohérente avec le métier de préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 20.5,
+          "score": 20.6,
           "maxScore": 25,
           "comment": "Bonne exactitude scientifique (10 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
@@ -889,55 +889,55 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 15.9,
+          "score": 14.5,
           "maxScore": 20,
           "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 16.6,
+          "level": 4,
+          "levelLabel": "Niveau 4 – Maîtrise excellente",
+          "score": 17.4,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Excellente maîtrise des logiciels et outils numériques (excel, power query, wko5, kinovea) : structuration fiable et automatisée."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 11.5,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6.7,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3.4,
+          "score": 3,
           "maxScore": 5,
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "🌟 Devoir remarquable et d'une grande rigueur professionnelle pour Exercice 02.b — Quel outil pour quelle situation ? (16.1/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.",
+      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (14.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
       "strengths": [
-        "Validation de 10/10 composantes clés : Plateforme centralisée AMS (Kitman Labs, Athlete Monitoring), Analyse vidéo cinématique (Kinovea, Dartfish), Planification musculation (TeamBuildr, BridgeBuildr) et autres.",
-        "Rigueur dans la sélection des outils et l'argumentation physiologique.",
-        "Livrable propre et directement exploitable par le staff technique."
+        "Bonne couverture des attendus (10/10 composantes identifiées) : Plateforme centralisée AMS (Kitman Labs, Athlete Monitoring), Analyse vidéo cinématique (Kinovea, Dartfish), Planification musculation (TeamBuildr, BridgeBuildr).",
+        "Choix technologiques adaptés aux contraintes des athlètes.",
+        "Document lisible et cohérent."
       ],
       "improvements": [
-        "Poursuivre cette même rigueur méthodologique dans la mission finale intégratrice.",
-        "Enrichir avec des retours d'expérience vécus de club."
+        "Affiner la distinction entre mesure directe et indice dérivé d'algorithme.",
+        "Préciser les fréquences d'échantillonnage (Hz) et protocoles d'étalonnage."
       ],
       "nextSteps": [
-        "Intégrer ces protocoles dans votre boîte à outils décisionnelle personnelle.",
-        "Partager cette méthodologie avec le staff technique en situation réelle."
+        "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
+        "Consolider le reporting vers le tableau de bord de charge."
       ],
-      "detailedFeedback": "🌟 Devoir remarquable et d'une grande rigueur professionnelle pour Exercice 02.b — Quel outil pour quelle situation ? (16.1/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (14.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -957,82 +957,79 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "TIDY DATA FOOTBALL U18\nMaxim Legentil\nStructure relationnelle standardisée : Date, ID_Joueur, Poste, Type_Seance, Duree_min, RPE_Borg, Charge_Session_UA, Sommeil, Courbatures, Stress, Fatigue, Hooper_Total. Validation de données et listes déroulantes.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 10.2,
+      "suggestedScore": 0,
       "maxScore": 20,
-      "totalPoints100": 51.1,
+      "totalPoints100": 0,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension et respect de la consigne",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.5,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/5 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Document déposé au mauvais endroit : le contenu correspond à « Exercice 02.b — Quel outil pour quelle situation ? » et non à « Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste »."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 11.4,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 25,
-          "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
+          "comment": "Aucun concept scientifique ou méthodologique attendu pour cet exercice n'est mobilisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 10.5,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
+          "comment": "La démarche ne répond pas aux consignes de l'exercice sélectionné."
         },
         {
           "name": "Critère 4 – Maîtrise technique et numérique",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.7,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Les outils ou traitements attendus pour cet exercice sont absents."
         },
         {
           "name": "Critère 5 – Analyse, interprétation et justification",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Aucune justification pertinente par rapport aux études de cas demandées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document non recevable pour cet exercice (hors-sujet ou mauvais fichier)."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (10.2/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "strengths": [
-        "1/5 composante(s) traitée(s) : Structuration des données & relations (Tidy Data).",
-        "Compréhension générale de la problématique athlétique abordée."
-      ],
+      "summary": "⚠️ MAUVAIS EXERCICE DÉTECTÉ (0.0/20) : Le fichier remis semble correspondre à « Exercice 02.b — Quel outil pour quelle situation ? » (3 notions détectées) plutôt qu'à « Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste ». Veuillez déposer le bon fichier.",
+      "strengths": [],
       "improvements": [
-        "Traiter impérativement : Calculs de puissance relative (W/kg), Identification des profils (FTP, Pmax, 5s, 5min), Typologie Grimpeur vs Sprinteur.",
-        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
-        "Préciser les protocoles de passation et les conditions de validité des mesures."
+        "Vérifier le fichier sélectionné : vous avez déposé un travail correspondant à « Exercice 02.b — Quel outil pour quelle situation ? ».",
+        "Produire le livrable attendu : Transformation Power Query du dataset cyclisme, calculs de puissance relative (W/kg sur 5s, 5min, FTP), ratios nutritionnels (g/kg/j), identification des profils Grimpeur vs Sprinteur et réponses argumentées aux questions d'interprétation pour le staff.",
+        "Déposer le document réellement complété pour cet exercice."
       ],
       "nextSteps": [
-        "Relire attentivement les consignes détaillées de l'exercice.",
-        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
+        "Consulter la fiche d'exercice sur la plateforme.",
+        "Vérifier le contenu du fichier avant un nouveau dépôt."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (10.2/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ MAUVAIS EXERCICE DÉTECTÉ (0.0/20) : Le fichier remis semble correspondre à « Exercice 02.b — Quel outil pour quelle situation ? » (3 notions détectées) plutôt qu'à « Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste ». Veuillez déposer le bon fichier.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)"
     }
   },
   {
@@ -1052,82 +1049,83 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "TABLEAU DE BORD DYNAMIQUE HOOPER ET CHARGE ACWR\nMaxim Legentil\nCalcul charge aiguë 7j, charge chronique 28j, ratio ACWR dynamique, alertes conditionnelles vert/orange/rouge (> 1.5 danger blessure), graphiques avec segments slicers interactifs.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 16.7,
+      "suggestedScore": 15.7,
       "maxScore": 20,
-      "totalPoints100": 83.5,
+      "totalPoints100": 78.4,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 12.5,
+          "score": 11.3,
           "maxScore": 15,
-          "comment": "Consigne bien respectée : 4/4 composantes sont traitées avec cohérence et structure."
+          "comment": "Consigne bien respectée (4/4 composantes) et posture cohérente avec le métier de préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 20,
+          "score": 20.5,
           "maxScore": 25,
           "comment": "Bonne exactitude scientifique (4 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 4,
-          "levelLabel": "Niveau 4 – Maîtrise excellente",
-          "score": 17.4,
+          "level": 3,
+          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
+          "score": 16.9,
           "maxScore": 20,
-          "comment": "Excellente démarche méthodologique : articulation logique éprouvée, justifications étayées et recul professionnel."
+          "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
           "level": 4,
           "levelLabel": "Niveau 4 – Maîtrise excellente",
-          "score": 18.3,
+          "score": 18.1,
           "maxScore": 20,
-          "comment": "Maîtrise technologique remarquable : grande précision sur les outils numériques, formats et protocoles d'acquisition."
+          "comment": "Excellente maîtrise des logiciels et outils numériques (conditionnelle, segment, slicer, graphique) : structuration fiable et automatisée."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 11.7,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 7.8,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation partielle : relier davantage les indicateurs chiffrés aux ajustements d'entraînement et mentionner les limites d'interprétation."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 3.6,
+          "score": 3.8,
           "maxScore": 5,
           "comment": "Bonne lisibilité globale, document clair, bien organisé et exploitable."
         }
       ],
-      "summary": "🌟 Devoir remarquable et d'une grande rigueur professionnelle pour Exercice 04 — Concevoir ses propres outils numériques de suivi (16.7/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.",
+      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 04 — Concevoir ses propres outils numériques de suivi (15.7/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
       "strengths": [
-        "Validation de 4/4 composantes clés : Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures), Quantification de la charge interne & ACWR (Foster, RPE), Alertes conditionnelles de risque blessure (> 1.5) et autres.",
-        "Rigueur dans la sélection des outils et l'argumentation physiologique.",
-        "Livrable propre et directement exploitable par le staff technique."
+        "Bonne couverture des attendus (4/4 composantes identifiées) : Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures), Quantification de la charge interne & ACWR (Foster, RPE), Alertes conditionnelles de risque blessure (> 1.5).",
+        "Choix technologiques adaptés aux contraintes des athlètes.",
+        "Document lisible et cohérent."
       ],
       "improvements": [
-        "Poursuivre cette même rigueur méthodologique dans la mission finale intégratrice.",
-        "Enrichir avec des retours d'expérience vécus de club."
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
+        "Affiner la distinction entre mesure directe et indice dérivé d'algorithme.",
+        "Préciser les fréquences d'échantillonnage (Hz) et protocoles d'étalonnage."
       ],
       "nextSteps": [
-        "Intégrer ces protocoles dans votre boîte à outils décisionnelle personnelle.",
-        "Partager cette méthodologie avec le staff technique en situation réelle."
+        "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
+        "Consolider le reporting vers le tableau de bord de charge."
       ],
-      "detailedFeedback": "🌟 Devoir remarquable et d'une grande rigueur professionnelle pour Exercice 04 — Concevoir ses propres outils numériques de suivi (16.7/20). L'analyse critique et les choix technologiques sont d'un excellent niveau académique et opérationnel.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 04 — Concevoir ses propres outils numériques de suivi (15.7/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -1147,25 +1145,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "ÉTUDE DE CAS : ANALYSE ET AJUSTEMENT THOMAS\nMaxim Legentil\nSurcharge ACWR 1.62 détectée, baisse CMJ -14%, Hooper 18/20. Plan d'action : décharge vélo mardi, repos mercredi, reprise adaptée jeudi, limitation temps de jeu 30 min samedi.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 15.6,
+      "suggestedScore": 14,
       "maxScore": 20,
-      "totalPoints100": 78,
+      "totalPoints100": 70.1,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 12,
+          "score": 11.1,
           "maxScore": 15,
-          "comment": "Consigne bien respectée : 5/5 composantes sont traitées avec cohérence et structure."
+          "comment": "Consigne bien respectée (5/5 composantes) et posture cohérente avec le métier de préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 19.4,
+          "score": 21.2,
           "maxScore": 25,
           "comment": "Bonne exactitude scientifique (5 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
@@ -1174,39 +1172,39 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 15.9,
+          "score": 15,
           "maxScore": 20,
           "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 16.6,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 10.4,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 10.9,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 8.9,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation partielle : relier davantage les indicateurs chiffrés aux ajustements d'entraînement et mentionner les limites d'interprétation."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3.2,
+          "level": 3,
+          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
+          "score": 3.5,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Bonne lisibilité globale, document clair, bien organisé et exploitable."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (15.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (14/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
       "strengths": [
         "Bonne couverture des attendus (5/5 composantes identifiées) : Identification de la surcharge ACWR (Ratio 1.62), Fatigue neuromusculaire & Dégradation CMJ (-14%), Altération du bien-être Hooper (18/20).",
         "Choix technologiques adaptés aux contraintes des athlètes.",
@@ -1220,9 +1218,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
         "Consolider le reporting vers le tableau de bord de charge."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (15.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (14/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -1242,25 +1240,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "AGENT IA DE MONITORING DU PRÉPARATEUR PHYSIQUE\nMaxim Legentil\nPrompt système structuré : analyse JSON Hooper/RPE/GPS, détection Z-score et ACWR, génération automatique de recommandations opérationnelles pour le coach à 8h45.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 12.1,
+      "suggestedScore": 10.4,
       "maxScore": 20,
-      "totalPoints100": 60.4,
+      "totalPoints100": 51.9,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.6,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 8.1,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 2/4 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne globalement comprise (2/4 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 14.4,
+          "score": 14.8,
           "maxScore": 25,
           "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
         },
@@ -1269,39 +1267,39 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 12.4,
+          "score": 11.8,
           "maxScore": 20,
           "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 14.2,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 8.1,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 9.4,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6.5,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 2.4,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 2.6,
           "maxScore": 5,
-          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
+          "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (12.1/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⏳ Travail en cours d'acquisition pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (10.4/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
       "strengths": [
         "2/4 composante(s) traitée(s) : Prompt système & Instructions méthodologiques, Tripartition stricte Données / Analyse / Recommandation.",
         "Compréhension générale de la problématique athlétique abordée."
@@ -1315,9 +1313,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Relire attentivement les consignes détaillées de l'exercice.",
         "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (12.1/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (10.4/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -1337,82 +1335,82 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "MISSION FINALE : MODÈLE INTÉGRATIF DE PRÉVENTION DU SURENTRAÎNEMENT\nMaxim Legentil\nSurveillance à 4 piliers (Externe GPS 15Hz, Interne sRPE & HRV Polar H10, Neuromusculaire CMJ Kistler, Psychologique Hooper/RESTQ). Modélisation de la monotonie et de la contrainte. Arbre décisionnel multidisciplinaire.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 11.6,
+      "suggestedScore": 7.4,
       "maxScore": 20,
-      "totalPoints100": 58.2,
+      "totalPoints100": 36.8,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.2,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 5.6,
           "maxScore": 15,
-          "comment": "Consigne globalement comprise : 4/7 composantes abordées. Plusieurs aspects clés demandent à être complétés."
+          "comment": "Consigne et ancrage métier partiels (3/7 composantes, 1 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 14.2,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 11.9,
           "maxScore": 25,
-          "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
+          "comment": "Vocabulaire scientifique initial (3 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.6,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 8.4,
           "maxScore": 20,
-          "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
+          "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 13.1,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 5.8,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.6,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 3,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 2.5,
+          "score": 2.1,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (11.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (7.4/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "4/7 composante(s) traitée(s) : Modèle algorithmique 20 joueurs & Surentraînement FOR/NFOR, GPS, ACWR Distance, HSR & Sprints.",
-        "Compréhension générale de la problématique athlétique abordée."
+        "Début de réflexion amorcé sur : Modèle algorithmique 20 joueurs & Surentraînement FOR/NFOR, GPS, ACWR Distance, HSR & Sprints.",
+        "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
-        "Traiter impérativement : Matrice des cas critiques (Koulibaly, Claes, etc.), Cockpit staff interactif & Préconisations Semaine 7, Prototypage de l’application mobile terrain.",
-        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
-        "Préciser les protocoles de passation et les conditions de validité des mesures."
+        "Traiter l'ensemble des 7 composantes requises : Découplage charge externe/interne & Dérive cardiaque FC, Matrice des cas critiques (Koulibaly, Claes, etc.), Cockpit staff interactif & Préconisations Semaine 7.",
+        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
+        "Consulter les ressources et documents modèles sur la plateforme."
       ],
       "nextSteps": [
-        "Relire attentivement les consignes détaillées de l'exercice.",
-        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
+        "Consulter le module théorique correspondant sur la plateforme.",
+        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (11.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (7.4/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -1432,66 +1430,66 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "ANALYSE COMPARATIVE DES CAPTEURS\nEmma Lemaire\nGPS Catapult 10Hz, plateformes de force ForceDecks, LPT Vitruve, Polar H10 HRV, Lactate Scout, cellules Microgate Witty, capteurs de puissance Favero, Biodex isocinétique, Kinovea, InBody.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 15,
+      "suggestedScore": 14.3,
       "maxScore": 20,
-      "totalPoints100": 74.9,
+      "totalPoints100": 71.6,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 11.3,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 9,
           "maxScore": 15,
-          "comment": "Consigne bien respectée : 9/10 composantes sont traitées avec cohérence et structure."
+          "comment": "Consigne globalement comprise (9/10 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 19.1,
+          "level": 4,
+          "levelLabel": "Niveau 4 – Maîtrise excellente",
+          "score": 22.1,
           "maxScore": 25,
-          "comment": "Bonne exactitude scientifique (9 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
+          "comment": "Richesse terminologique et exactitude remarquable : notions mobilisées avec justesse et rigueur scientifique."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 14.7,
+          "score": 15.6,
           "maxScore": 20,
           "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 15.8,
+          "score": 15.3,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Bonne maîtrise des logiciels (kinovea, catapult) et des traitements numériques attendus."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 10.9,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6.4,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3.1,
+          "score": 3.2,
           "maxScore": 5,
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (15/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (14.3/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
       "strengths": [
         "Bonne couverture des attendus (9/10 composantes identifiées) : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Cellules photoélectriques (Sprint, vitesse Witty), VBT / Encodeur linéaire (Vitruve, vitesse de barre).",
         "Choix technologiques adaptés aux contraintes des athlètes.",
@@ -1505,9 +1503,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
         "Consolider le reporting vers le tableau de bord de charge."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (15/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (14.3/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -1527,25 +1525,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "POWER QUERY MONITORING NUTRITION\nEmma Lemaire\nTransformation automatisée des données de 12 nageurs, nettoyage des anomalies, calcul des ratios Glucides_g_kg et Proteines_g_kg. Plan de recharge glucidique ciblé.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 15,
+      "suggestedScore": 12.6,
       "maxScore": 20,
-      "totalPoints100": 75.1,
+      "totalPoints100": 63.1,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 10.9,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 9.1,
           "maxScore": 15,
-          "comment": "Consigne bien respectée : 4/5 composantes sont traitées avec cohérence et structure."
+          "comment": "Consigne globalement comprise (4/5 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 17.9,
+          "score": 18.5,
           "maxScore": 25,
           "comment": "Bonne exactitude scientifique (4 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
@@ -1554,27 +1552,27 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 15.6,
+          "score": 14.2,
           "maxScore": 20,
           "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 16.6,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 13,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 10.7,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 4.9,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
@@ -1586,23 +1584,24 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (15/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
       "strengths": [
-        "Bonne couverture des attendus (4/5 composantes identifiées) : Requête Power Query & Étapes de transformation, Monitoring nutritionnel glucides & protéines, Colonnes calculées relatives (Glucides_g_kg, Proteines_g_kg).",
-        "Choix technologiques adaptés aux contraintes des athlètes.",
-        "Document lisible et cohérent."
+        "4/5 composante(s) traitée(s) : Requête Power Query & Étapes de transformation, Monitoring nutritionnel glucides & protéines.",
+        "Compréhension générale de la problématique athlétique abordée."
       ],
       "improvements": [
-        "Compléter les composantes suivantes : Détection du risque de déficit énergétique (RED-S).",
-        "Expliciter davantage les limites métrologiques et les dérives de mesure."
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
+        "Traiter impérativement : Détection du risque de déficit énergétique (RED-S).",
+        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
+        "Préciser les protocoles de passation et les conditions de validité des mesures."
       ],
       "nextSteps": [
-        "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
-        "Consolider le reporting vers le tableau de bord de charge."
+        "Relire attentivement les consignes détaillées de l'exercice.",
+        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (15/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -1622,66 +1621,66 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "ANALYSE DES OUTILS LOGICIELS DU PRÉPARATEUR PHYSIQUE\nEmma Lemaire\n10 cas traités : Smartabase, Dartfish, TeamBuildr, WKO5, Excel Power Query, MyJump Lab, Google Forms, GymAware, Catapult OpenField, Script IA.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 15.6,
+      "suggestedScore": 13.6,
       "maxScore": 20,
-      "totalPoints100": 78.2,
+      "totalPoints100": 68,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 11.9,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 9.2,
           "maxScore": 15,
-          "comment": "Consigne bien respectée : 10/10 composantes sont traitées avec cohérence et structure."
+          "comment": "Consigne globalement comprise (10/10 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 19.9,
+          "score": 19.3,
           "maxScore": 25,
           "comment": "Bonne exactitude scientifique (10 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 15.5,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 13.8,
           "maxScore": 20,
-          "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
+          "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 16.6,
+          "level": 4,
+          "levelLabel": "Niveau 4 – Maîtrise excellente",
+          "score": 17.4,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Excellente maîtrise des logiciels et outils numériques (excel, power query, wko5, catapult) : structuration fiable et automatisée."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 11.2,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3.1,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 2.3,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (15.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (13.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
       "strengths": [
         "Bonne couverture des attendus (10/10 composantes identifiées) : Plateforme centralisée AMS (Kitman Labs, Athlete Monitoring), Analyse vidéo cinématique (Kinovea, Dartfish), Planification musculation (TeamBuildr, BridgeBuildr).",
         "Choix technologiques adaptés aux contraintes des athlètes.",
@@ -1695,9 +1694,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
         "Consolider le reporting vers le tableau de bord de charge."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (15.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.b — Quel outil pour quelle situation ? (13.6/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -1717,25 +1716,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "STRUCTURATION TIDY DATA FOOTBALL U18\nEmma Lemaire\nTableau normalisé sans cellules fusionnées. Variables : Date, ID, Poste, RPE, Durée, Charge UA, Hooper. Validation des données par liste déroulante.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 9.4,
+      "suggestedScore": 5.6,
       "maxScore": 20,
-      "totalPoints100": 47.2,
+      "totalPoints100": 27.8,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5.8,
+          "score": 3.3,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/5 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (1/5 composantes, 1 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.9,
+          "score": 5.6,
           "maxScore": 25,
           "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
@@ -1744,44 +1743,45 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.2,
+          "score": 7.5,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.7,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 8.2,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (1 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7,
+          "score": 1.8,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 2.6,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 1.4,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (9.4/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.6/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
         "Début de réflexion amorcé sur : Structuration des données & relations (Tidy Data).",
         "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
         "Traiter l'ensemble des 5 composantes requises : Calculs de puissance relative (W/kg), Identification des profils (FTP, Pmax, 5s, 5min), Typologie Grimpeur vs Sprinteur.",
         "Étoffer le contenu rédactionnel et les justifications physiologiques.",
         "Consulter les ressources et documents modèles sur la plateforme."
@@ -1790,9 +1790,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (9.4/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.6/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -1812,82 +1812,83 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "DASHBOARD CHARGE AIGUË / CHRONIQUE ET HOOPER\nEmma Lemaire\nModèle ACWR dynamique avec mise en forme conditionnelle et alertes précoces de surentraînement.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 12.3,
+      "suggestedScore": 9.1,
       "maxScore": 20,
-      "totalPoints100": 61.3,
+      "totalPoints100": 45.4,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.4,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 5.9,
           "maxScore": 15,
-          "comment": "Consigne globalement comprise : 2/4 composantes abordées. Plusieurs aspects clés demandent à être complétés."
+          "comment": "Consigne et ancrage métier partiels (2/4 composantes, 1 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 13.9,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 12.3,
           "maxScore": 25,
-          "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
+          "comment": "Vocabulaire scientifique initial (2 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 12.9,
+          "score": 10.1,
           "maxScore": 20,
           "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 14.2,
-          "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
-        },
-        {
-          "name": "Critère 5 – Analyse, interprétation et justification",
-          "weightPct": 15,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.9,
+          "score": 10.6,
+          "maxScore": 20,
+          "comment": "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
+        },
+        {
+          "name": "Critère 5 – Interprétation des données & prise de décision",
+          "weightPct": 15,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 4.5,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (1 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 2,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 04 — Concevoir ses propres outils numériques de suivi (12.3/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (9.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "2/4 composante(s) traitée(s) : Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures), Quantification de la charge interne & ACWR (Foster, RPE).",
-        "Compréhension générale de la problématique athlétique abordée."
+        "Début de réflexion amorcé sur : Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures), Quantification de la charge interne & ACWR (Foster, RPE).",
+        "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
-        "Traiter impérativement : Alertes conditionnelles de risque blessure (> 1.5), Formules Excel & Interactivité (Segments Slicers, validation).",
-        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
-        "Préciser les protocoles de passation et les conditions de validité des mesures."
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
+        "Traiter l'ensemble des 4 composantes requises : Alertes conditionnelles de risque blessure (> 1.5), Formules Excel & Interactivité (Segments Slicers, validation).",
+        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
+        "Consulter les ressources et documents modèles sur la plateforme."
       ],
       "nextSteps": [
-        "Relire attentivement les consignes détaillées de l'exercice.",
-        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
+        "Consulter le module théorique correspondant sur la plateforme.",
+        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 04 — Concevoir ses propres outils numériques de suivi (12.3/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (9.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -1907,25 +1908,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "ÉTUDE DE CAS THOMAS : DÉCISION DU PRÉPARATEUR PHYSIQUE\nEmma Lemaire\nAnalyse multifactorielle : ACWR à 1.58, baisse CMJ, Hooper élevé. Prescription de décharge active et régulation du temps de jeu.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 15.9,
+      "suggestedScore": 13.1,
       "maxScore": 20,
-      "totalPoints100": 79.4,
+      "totalPoints100": 65.7,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 12.1,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 9.7,
           "maxScore": 15,
-          "comment": "Consigne bien respectée : 5/5 composantes sont traitées avec cohérence et structure."
+          "comment": "Consigne globalement comprise (5/5 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 20.5,
+          "score": 20.6,
           "maxScore": 25,
           "comment": "Bonne exactitude scientifique (5 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
@@ -1934,39 +1935,39 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 15.5,
+          "score": 14.1,
           "maxScore": 20,
           "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 16.6,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 10.4,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 11.5,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 8.2,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation partielle : relier davantage les indicateurs chiffrés aux ajustements d'entraînement et mentionner les limites d'interprétation."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3.2,
+          "score": 2.7,
           "maxScore": 5,
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (15.9/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (13.1/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
       "strengths": [
         "Bonne couverture des attendus (5/5 composantes identifiées) : Identification de la surcharge ACWR (Ratio 1.62), Fatigue neuromusculaire & Dégradation CMJ (-14%), Altération du bien-être Hooper (18/20).",
         "Choix technologiques adaptés aux contraintes des athlètes.",
@@ -1980,9 +1981,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
         "Consolider le reporting vers le tableau de bord de charge."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (15.9/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (13.1/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -2002,25 +2003,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "AGENT INTELLIGENT DE CONSEIL EN CHARGE D'ENTRAÎNEMENT\nEmma Lemaire\nDéfinition du persona IA, filtrage des valeurs aberrantes et synthèse matinale pour le staff.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 10,
+      "suggestedScore": 7,
       "maxScore": 20,
-      "totalPoints100": 50,
+      "totalPoints100": 35.1,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.6,
+          "score": 7,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 2/4 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (2/4 composantes, 3 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 12.7,
+          "score": 10.1,
           "maxScore": 25,
           "comment": "Vocabulaire scientifique initial (2 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
@@ -2029,55 +2030,55 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.3,
+          "score": 6.8,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 10.8,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 4.7,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.2,
+          "score": 4.9,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 2.4,
+          "score": 1.6,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (10/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "2/4 composante(s) traitée(s) : Prompt système & Instructions méthodologiques, Interface & Tableau de bord terrain pour le staff.",
-        "Compréhension générale de la problématique athlétique abordée."
+        "Début de réflexion amorcé sur : Prompt système & Instructions méthodologiques, Interface & Tableau de bord terrain pour le staff.",
+        "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
-        "Traiter impérativement : Tripartition stricte Données / Analyse / Recommandation, Tests de cohérence & Contrôle des hallucinations.",
-        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
-        "Préciser les protocoles de passation et les conditions de validité des mesures."
+        "Traiter l'ensemble des 4 composantes requises : Tripartition stricte Données / Analyse / Recommandation, Tests de cohérence & Contrôle des hallucinations.",
+        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
+        "Consulter les ressources et documents modèles sur la plateforme."
       ],
       "nextSteps": [
-        "Relire attentivement les consignes détaillées de l'exercice.",
-        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
+        "Consulter le module théorique correspondant sur la plateforme.",
+        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (10/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -2097,25 +2098,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "MISSION FINALE : PRÉVENTION DU SURENTRAÎNEMENT EN FOOTBALL PROFESSIONNEL\nEmma Lemaire\nApproche intégrée GPS, HRV, Hooper et CMJ. Algorithme de détection du surmenage non fonctionnel et arbre de décision.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 9.9,
+      "suggestedScore": 8.3,
       "maxScore": 20,
-      "totalPoints100": 49.5,
+      "totalPoints100": 41.7,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.5,
+          "score": 7,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 3/7 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (3/7 composantes, 3 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 11.8,
+          "score": 11.9,
           "maxScore": 25,
           "comment": "Vocabulaire scientifique initial (3 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
@@ -2124,27 +2125,27 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.9,
+          "score": 8.3,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.9,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 5.8,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.4,
+          "score": 6.7,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (2 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
@@ -2156,7 +2157,7 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (9.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (8.3/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
         "Début de réflexion amorcé sur : Modèle algorithmique 20 joueurs & Surentraînement FOR/NFOR, GPS, ACWR Distance, HSR & Sprints.",
         "Volonté d'aborder les outils numériques de préparation physique."
@@ -2170,9 +2171,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (9.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (8.3/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -2192,66 +2193,66 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "SÉLECTION DES CAPTEURS EN PRÉPARATION PHYSIQUE\nAntoine Daltin\n10 situations : GPS 15Hz, plateformes de force CMJ, VBT GymAware, cellules sprint Witty, Polar H10, analyseur de lactate.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 12,
+      "suggestedScore": 10.6,
       "maxScore": 20,
-      "totalPoints100": 60.2,
+      "totalPoints100": 53.1,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.5,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6.7,
           "maxScore": 15,
-          "comment": "Consigne globalement comprise : 6/10 composantes abordées. Plusieurs aspects clés demandent à être complétés."
+          "comment": "Consigne et ancrage métier partiels (6/10 composantes, 0 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 15.1,
+          "level": 3,
+          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
+          "score": 17.8,
           "maxScore": 25,
-          "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
+          "comment": "Bonne exactitude scientifique (6 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.7,
+          "score": 12.2,
           "maxScore": 20,
           "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 13.3,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 8.9,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 9.1,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 4.8,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 2.5,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 2.7,
           "maxScore": 5,
-          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
+          "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (12/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (10.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
       "strengths": [
         "6/10 composante(s) traitée(s) : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Cellules photoélectriques (Sprint, vitesse Witty).",
         "Compréhension générale de la problématique athlétique abordée."
@@ -2265,9 +2266,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Relire attentivement les consignes détaillées de l'exercice.",
         "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (12/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (10.6/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -2287,82 +2288,83 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "TRAITEMENT POWER QUERY NUTRITION NATATION\nAntoine Daltin\nNettoyage des données, typage, suppression des valeurs nulles, calcul des ratios glucides et protéines par kg de masse corporelle.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 14.8,
+      "suggestedScore": 12.2,
       "maxScore": 20,
-      "totalPoints100": 74.1,
+      "totalPoints100": 61,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 10.8,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 8.2,
           "maxScore": 15,
-          "comment": "Consigne bien respectée : 4/5 composantes sont traitées avec cohérence et structure."
+          "comment": "Consigne globalement comprise (4/5 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 17.4,
+          "level": 3,
+          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
+          "score": 18.5,
           "maxScore": 25,
-          "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
+          "comment": "Bonne exactitude scientifique (4 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 15.6,
-          "maxScore": 20,
-          "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
-        },
-        {
-          "name": "Critère 4 – Maîtrise technique et numérique",
-          "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 16.6,
-          "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
-        },
-        {
-          "name": "Critère 5 – Analyse, interprétation et justification",
-          "weightPct": 15,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 10.4,
+          "score": 13.9,
+          "maxScore": 20,
+          "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
+        },
+        {
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
+          "weightPct": 20,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 13,
+          "maxScore": 20,
+          "comment": "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
+        },
+        {
+          "name": "Critère 5 – Interprétation des données & prise de décision",
+          "weightPct": 15,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 4.2,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3.3,
+          "score": 3.2,
           "maxScore": 5,
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (14.8/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.2/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
       "strengths": [
-        "Bonne couverture des attendus (4/5 composantes identifiées) : Requête Power Query & Étapes de transformation, Monitoring nutritionnel glucides & protéines, Colonnes calculées relatives (Glucides_g_kg, Proteines_g_kg).",
-        "Choix technologiques adaptés aux contraintes des athlètes.",
-        "Document lisible et cohérent."
+        "4/5 composante(s) traitée(s) : Requête Power Query & Étapes de transformation, Monitoring nutritionnel glucides & protéines.",
+        "Compréhension générale de la problématique athlétique abordée."
       ],
       "improvements": [
-        "Compléter les composantes suivantes : Détection du risque de déficit énergétique (RED-S).",
-        "Expliciter davantage les limites métrologiques et les dérives de mesure."
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
+        "Traiter impérativement : Détection du risque de déficit énergétique (RED-S).",
+        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
+        "Préciser les protocoles de passation et les conditions de validité des mesures."
       ],
       "nextSteps": [
-        "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
-        "Consolider le reporting vers le tableau de bord de charge."
+        "Relire attentivement les consignes détaillées de l'exercice.",
+        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (14.8/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.2/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -2382,82 +2384,80 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "LOGICIELS ET APPLICATIONS EN PRÉPARATION PHYSIQUE\nAntoine Daltin\nRevue des 10 solutions logicielles professionnelles.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 6.7,
+      "suggestedScore": 0,
       "maxScore": 20,
-      "totalPoints100": 33.6,
+      "totalPoints100": 0,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension et respect de la consigne",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 3.5,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Non rendu / Document vide",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/10 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Document vide, illisible ou non rendu : aucun travail exploitable remis. Aucun point attribué (0 pt)."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.4,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Non rendu / Document vide",
+          "score": 0,
           "maxScore": 25,
-          "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
+          "comment": "Aucun concept scientifique ou physiologique mobilisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.7,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Non rendu / Document vide",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
+          "comment": "Démarche méthodologique absente ou non évaluable."
         },
         {
           "name": "Critère 4 – Maîtrise technique et numérique",
           "weightPct": 20,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.2,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Non rendu / Document vide",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+          "comment": "Aucun outil technologique, capteur ni traitement numérique exploité."
         },
         {
           "name": "Critère 5 – Analyse, interprétation et justification",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5.4,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Non rendu / Document vide",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Aucune analyse critique, justification physiologique ni recul observable."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 1.4,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Non rendu / Document vide",
+          "score": 0,
           "maxScore": 5,
-          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
+          "comment": "Fichier non remis, vide ou sans texte extractible."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 02.b — Quel outil pour quelle situation ? (6.7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "strengths": [
-        "Début de réflexion amorcé sur : Applications de tests terrain (MyJump Lab, MySprint).",
-        "Volonté d'aborder les outils numériques de préparation physique."
-      ],
+      "summary": "❌ AUCUN POINT ATTRIBUÉ (0.0/20) : Document vide ou sans texte extractible (14 mot(s)). Conformément au barème académique officiel, un travail non rendu ou vide reçoit strictement 0/20.",
+      "strengths": [],
       "improvements": [
-        "Traiter l'ensemble des 10 composantes requises : Plateforme centralisée AMS (Kitman Labs, Athlete Monitoring), Analyse vidéo cinématique (Kinovea, Dartfish), Planification musculation (TeamBuildr, BridgeBuildr).",
-        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
-        "Consulter les ressources et documents modèles sur la plateforme."
+        "Déposer un document complété contenant l'intégralité du travail rédigé pour Exercice 02.b — Quel outil pour quelle situation ?.",
+        "Vérifier que votre fichier (.docx, .xlsx ou .pdf textuel) contient bien du texte ou des données lisibles avant soumission.",
+        "Consulter les consignes et le document modèle sur la plateforme."
       ],
       "nextSteps": [
-        "Consulter le module théorique correspondant sur la plateforme.",
-        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
+        "Télécharger le modèle de travail officiel (.docx, .xlsx ou Google Docs).",
+        "Rédiger les réponses aux questions et études de cas.",
+        "Déposer à nouveau le livrable complété pour analyse formative."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 02.b — Quel outil pour quelle situation ? (6.7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "❌ AUCUN POINT ATTRIBUÉ (0.0/20) : Document vide ou sans texte extractible (14 mot(s)). Conformément au barème académique officiel, un travail non rendu ou vide reçoit strictement 0/20.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Barème Strict)"
     }
   },
   {
@@ -2477,25 +2477,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "BASE DE DONNÉES TIDY DATA FOOTBALL\nAntoine Daltin\nFormat tabulaire propre, colonnes typées, menu déroulant de validation.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 9.2,
+      "suggestedScore": 3.9,
       "maxScore": 20,
-      "totalPoints100": 46.1,
+      "totalPoints100": 19.7,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5.6,
+          "score": 2.1,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/5 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (1/5 composantes, 0 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.4,
+          "score": 4.3,
           "maxScore": 25,
           "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
@@ -2504,44 +2504,45 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.2,
+          "score": 4.8,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.7,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6.5,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (1 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.7,
+          "score": 1,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 2.5,
+          "score": 1,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (9.2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (3.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
         "Début de réflexion amorcé sur : Structuration des données & relations (Tidy Data).",
         "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
         "Traiter l'ensemble des 5 composantes requises : Calculs de puissance relative (W/kg), Identification des profils (FTP, Pmax, 5s, 5min), Typologie Grimpeur vs Sprinteur.",
         "Étoffer le contenu rédactionnel et les justifications physiologiques.",
         "Consulter les ressources et documents modèles sur la plateforme."
@@ -2550,9 +2551,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (9.2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (3.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -2572,71 +2573,72 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "OUTIL DE SUIVI CHARGE ET RATIO ACWR\nAntoine Daltin\nCalcul des moyennes mobiles 7j et 28j, détection visuelle des pics de charge.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 9.7,
+      "suggestedScore": 5.9,
       "maxScore": 20,
-      "totalPoints100": 48.5,
+      "totalPoints100": 29.6,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6,
+          "score": 3.5,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/4 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (1/4 composantes, 1 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.1,
+          "score": 6.4,
           "maxScore": 25,
           "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 10.7,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 7.7,
           "maxScore": 20,
-          "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
+          "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 12.1,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 8.6,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (1 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7,
+          "score": 2.1,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 2.6,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 1.3,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (9.7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (5.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
         "Début de réflexion amorcé sur : Quantification de la charge interne & ACWR (Foster, RPE).",
         "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
         "Traiter l'ensemble des 4 composantes requises : Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures), Alertes conditionnelles de risque blessure (> 1.5), Formules Excel & Interactivité (Segments Slicers, validation).",
         "Étoffer le contenu rédactionnel et les justifications physiologiques.",
         "Consulter les ressources et documents modèles sur la plateforme."
@@ -2645,9 +2647,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (9.7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (5.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -2667,68 +2669,68 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "ANALYSE DU CAS THOMAS\nAntoine Daltin\nDiagnostic de surmenage aigu, ajustement du microcycle et réduction des impacts.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 6.5,
+      "suggestedScore": 2,
       "maxScore": 20,
-      "totalPoints100": 32.4,
+      "totalPoints100": 9.8,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 4.4,
+          "score": 1.9,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/5 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (0/5 composantes, 1 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.2,
+          "score": 3,
           "maxScore": 25,
-          "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
+          "comment": "Vocabulaire scientifique initial (0 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.5,
+          "score": 1.5,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 8.3,
+          "score": 0.7,
           "maxScore": 20,
-          "comment": "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 4.4,
+          "score": 1.8,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (1 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 1.6,
+          "score": 0.9,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (6.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "Début de réflexion amorcé sur : Ajustement opérationnel du temps de jeu staff (30 min).",
+        "Dépôt effectif enregistré.",
         "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
@@ -2740,9 +2742,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (6.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -2762,82 +2764,79 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "CAHIER DES CHARGES D'UN AGENT IA EN CHARGE PHYSIQUE\nAntoine Daltin\nPrompting expert et automatisation du rapport de fatigue.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 7.5,
+      "suggestedScore": 0,
       "maxScore": 20,
-      "totalPoints100": 37.7,
+      "totalPoints100": 0,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension et respect de la consigne",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5.3,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/4 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Document déposé au mauvais endroit : le contenu correspond à « Exercice 02.b — Quel outil pour quelle situation ? » et non à « Exercice 06 — Créer une application et un agent IA pour le préparateur physique »."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.4,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 25,
-          "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
+          "comment": "Aucun concept scientifique ou méthodologique attendu pour cet exercice n'est mobilisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.8,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
+          "comment": "La démarche ne répond pas aux consignes de l'exercice sélectionné."
         },
         {
           "name": "Critère 4 – Maîtrise technique et numérique",
           "weightPct": 20,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 8.7,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+          "comment": "Les outils ou traitements attendus pour cet exercice sont absents."
         },
         {
           "name": "Critère 5 – Analyse, interprétation et justification",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5.6,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Aucune justification pertinente par rapport aux études de cas demandées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 1.9,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 5,
-          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
+          "comment": "Document non recevable pour cet exercice (hors-sujet ou mauvais fichier)."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (7.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "strengths": [
-        "Début de réflexion amorcé sur : Prompt système & Instructions méthodologiques.",
-        "Volonté d'aborder les outils numériques de préparation physique."
-      ],
+      "summary": "⚠️ MAUVAIS EXERCICE DÉTECTÉ (0.0/20) : Le fichier remis semble correspondre à « Exercice 02.b — Quel outil pour quelle situation ? » (3 notions détectées) plutôt qu'à « Exercice 06 — Créer une application et un agent IA pour le préparateur physique ». Veuillez déposer le bon fichier.",
+      "strengths": [],
       "improvements": [
-        "Traiter l'ensemble des 4 composantes requises : Tripartition stricte Données / Analyse / Recommandation, Tests de cohérence & Contrôle des hallucinations, Interface & Tableau de bord terrain pour le staff.",
-        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
-        "Consulter les ressources et documents modèles sur la plateforme."
+        "Vérifier le fichier sélectionné : vous avez déposé un travail correspondant à « Exercice 02.b — Quel outil pour quelle situation ? ».",
+        "Produire le livrable attendu : Prototype d'application avec agent IA sous Antigravity : prompt système, distinction stricte Données/Analyse/Recommandation, tests de cohérence.",
+        "Déposer le document réellement complété pour cet exercice."
       ],
       "nextSteps": [
-        "Consulter le module théorique correspondant sur la plateforme.",
-        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
+        "Consulter la fiche d'exercice sur la plateforme.",
+        "Vérifier le contenu du fichier avant un nouveau dépôt."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (7.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ MAUVAIS EXERCICE DÉTECTÉ (0.0/20) : Le fichier remis semble correspondre à « Exercice 02.b — Quel outil pour quelle situation ? » (3 notions détectées) plutôt qu'à « Exercice 06 — Créer une application et un agent IA pour le préparateur physique ». Veuillez déposer le bon fichier.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)"
     }
   },
   {
@@ -2857,82 +2856,82 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "CHOIX DE CAPTEURS EN PRÉPARATION PHYSIQUE\nMatteo Manno\nÉtude comparative de 10 technologies : GPS haute fréquence, radar Doppler, dynamomètres, plateformes de force et capteurs de puissance.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 10.7,
+      "suggestedScore": 7.1,
       "maxScore": 20,
-      "totalPoints100": 53.3,
+      "totalPoints100": 35.5,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.2,
+          "score": 5.4,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 4/10 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (4/10 composantes, 1 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 13.5,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 11.4,
           "maxScore": 25,
-          "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
+          "comment": "Vocabulaire scientifique initial (4 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.9,
+          "score": 8.2,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.7,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 5.6,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.5,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 2.9,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 2.5,
+          "score": 2,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (10.7/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⚠️ Travail amorcé pour Exercice 01 — Quel capteur choisir ? (7.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "4/10 composante(s) traitée(s) : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Plateformes de force / CMJ (ForceDecks, Kistler).",
-        "Compréhension générale de la problématique athlétique abordée."
+        "Début de réflexion amorcé sur : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Plateformes de force / CMJ (ForceDecks, Kistler).",
+        "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
-        "Traiter impérativement : Accéléromètre / IMU inertiel (Rugby, chocs, orientation), Cellules photoélectriques (Sprint, vitesse Witty), VBT / Encodeur linéaire (Vitruve, vitesse de barre).",
-        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
-        "Préciser les protocoles de passation et les conditions de validité des mesures."
+        "Traiter l'ensemble des 10 composantes requises : Accéléromètre / IMU inertiel (Rugby, chocs, orientation), Cellules photoélectriques (Sprint, vitesse Witty), VBT / Encodeur linéaire (Vitruve, vitesse de barre).",
+        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
+        "Consulter les ressources et documents modèles sur la plateforme."
       ],
       "nextSteps": [
-        "Relire attentivement les consignes détaillées de l'exercice.",
-        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
+        "Consulter le module théorique correspondant sur la plateforme.",
+        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (10.7/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 01 — Quel capteur choisir ? (7.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -2952,82 +2951,83 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "REQUÊTE POWER QUERY ET ANALYSE NUTRITIONNELLE\nMatteo Manno\nAutomatisation de l'import des macronutriments et calcul des besoins énergétiques par nageur.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 13.5,
+      "suggestedScore": 8.9,
       "maxScore": 20,
-      "totalPoints100": 67.5,
+      "totalPoints100": 44.4,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 10.6,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6,
           "maxScore": 15,
-          "comment": "Consigne bien respectée : 4/5 composantes sont traitées avec cohérence et structure."
+          "comment": "Consigne et ancrage métier partiels (3/5 composantes, 0 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 15.8,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 12,
           "maxScore": 25,
-          "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
+          "comment": "Vocabulaire scientifique initial (3 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 14.2,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 9.7,
           "maxScore": 20,
-          "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
+          "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 14.9,
-          "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
-        },
-        {
-          "name": "Critère 5 – Analyse, interprétation et justification",
-          "weightPct": 15,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.8,
+          "score": 11.1,
+          "maxScore": 20,
+          "comment": "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
+        },
+        {
+          "name": "Critère 5 – Interprétation des données & prise de décision",
+          "weightPct": 15,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 3.2,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3.2,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 2.4,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (13.5/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "⚠️ Travail amorcé pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (8.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "Bonne couverture des attendus (4/5 composantes identifiées) : Requête Power Query & Étapes de transformation, Monitoring nutritionnel glucides & protéines, Détection du risque de déficit énergétique (RED-S).",
-        "Choix technologiques adaptés aux contraintes des athlètes.",
-        "Document lisible et cohérent."
+        "Début de réflexion amorcé sur : Requête Power Query & Étapes de transformation, Détection du risque de déficit énergétique (RED-S).",
+        "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
-        "Compléter les composantes suivantes : Colonnes calculées relatives (Glucides_g_kg, Proteines_g_kg).",
-        "Expliciter davantage les limites métrologiques et les dérives de mesure."
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
+        "Traiter l'ensemble des 5 composantes requises : Monitoring nutritionnel glucides & protéines, Colonnes calculées relatives (Glucides_g_kg, Proteines_g_kg).",
+        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
+        "Consulter les ressources et documents modèles sur la plateforme."
       ],
       "nextSteps": [
-        "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
-        "Consolider le reporting vers le tableau de bord de charge."
+        "Consulter le module théorique correspondant sur la plateforme.",
+        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (13.5/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (8.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -3047,82 +3047,79 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "ÉCOSYSTÈME LOGICIEL DU PRÉPARATEUR PHYSIQUE\nMatteo Manno\nSolutions logicielles adaptées aux 10 cas de figure.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 4.9,
+      "suggestedScore": 0,
       "maxScore": 20,
-      "totalPoints100": 24.7,
+      "totalPoints100": 0,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension et respect de la consigne",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 2.9,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 0/10 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Contenu hors-sujet : aucun concept spécifique attendu pour « Exercice 02.b — Quel outil pour quelle situation ? » n'a été détecté."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5.5,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 25,
-          "comment": "Vocabulaire scientifique initial (0 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
+          "comment": "Aucun concept scientifique ou méthodologique attendu pour cet exercice n'est mobilisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 4.4,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
+          "comment": "La démarche ne répond pas aux consignes de l'exercice sélectionné."
         },
         {
           "name": "Critère 4 – Maîtrise technique et numérique",
           "weightPct": 20,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.7,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+          "comment": "Les outils ou traitements attendus pour cet exercice sont absents."
         },
         {
           "name": "Critère 5 – Analyse, interprétation et justification",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 3.8,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Aucune justification pertinente par rapport aux études de cas demandées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 1.4,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 5,
-          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
+          "comment": "Document non recevable pour cet exercice (hors-sujet ou mauvais fichier)."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 02.b — Quel outil pour quelle situation ? (4.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "strengths": [
-        "Dépôt effectif enregistré.",
-        "Volonté d'aborder les outils numériques de préparation physique."
-      ],
+      "summary": "⚠️ ALERTE HORS-SUJET (0.0/20) : Le document remis ne correspond pas aux consignes de « Exercice 02.b — Quel outil pour quelle situation ? ». Aucun des concepts attendus (10 composantes) n'a été identifié.",
+      "strengths": [],
       "improvements": [
-        "Traiter l'ensemble des 10 composantes requises : Plateforme centralisée AMS (Kitman Labs, Athlete Monitoring), Analyse vidéo cinématique (Kinovea, Dartfish), Planification musculation (TeamBuildr, BridgeBuildr).",
-        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
-        "Consulter les ressources et documents modèles sur la plateforme."
+        "Relire attentivement les consignes de « Exercice 02.b — Quel outil pour quelle situation ? ».",
+        "Produire le livrable attendu : 10 cas décisionnels avec sélection de logiciel adapté (Nolio, WKO5, Kinovea, TrainingPeaks...), alternative et limites.",
+        "Déposer le document réellement complété pour cet exercice."
       ],
       "nextSteps": [
-        "Consulter le module théorique correspondant sur la plateforme.",
-        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
+        "Consulter la fiche d'exercice sur la plateforme.",
+        "Vérifier le contenu du fichier avant un nouveau dépôt."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 02.b — Quel outil pour quelle situation ? (4.9/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ ALERTE HORS-SUJET (0.0/20) : Le document remis ne correspond pas aux consignes de « Exercice 02.b — Quel outil pour quelle situation ? ». Aucun des concepts attendus (10 composantes) n'a été identifié.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)"
     }
   },
   {
@@ -3142,25 +3139,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "STRUCTURATION DES DONNÉES EN CENTRE DE FORMATION\nMatteo Manno\nTable Tidy Data avec colonnes individuelles et calcul automatique de la charge de séance.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 9.7,
+      "suggestedScore": 5.5,
       "maxScore": 20,
-      "totalPoints100": 48.4,
+      "totalPoints100": 27.5,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6,
+          "score": 3.9,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/5 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (1/5 composantes, 2 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.4,
+          "score": 5.6,
           "maxScore": 25,
           "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
@@ -3169,44 +3166,45 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.2,
+          "score": 7.3,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.7,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6.8,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.4,
+          "score": 2.6,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 2.7,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 1.3,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (9.7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
         "Début de réflexion amorcé sur : Structuration des données & relations (Tidy Data).",
         "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
         "Traiter l'ensemble des 5 composantes requises : Calculs de puissance relative (W/kg), Identification des profils (FTP, Pmax, 5s, 5min), Typologie Grimpeur vs Sprinteur.",
         "Étoffer le contenu rédactionnel et les justifications physiologiques.",
         "Consulter les ressources et documents modèles sur la plateforme."
@@ -3215,9 +3213,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (9.7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -3237,71 +3235,72 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "TABLEAU DE BORD DE CHARGE EXCEL\nMatteo Manno\nSuivi du ratio ACWR et alertes de vigilance.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 9.7,
+      "suggestedScore": 6.1,
       "maxScore": 20,
-      "totalPoints100": 48.5,
+      "totalPoints100": 30.7,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6,
+          "score": 3.4,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/4 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (1/4 composantes, 1 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.1,
+          "score": 7,
           "maxScore": 25,
           "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 10.7,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 7.3,
           "maxScore": 20,
-          "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
+          "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 12.1,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 8.6,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (1 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7,
+          "score": 3.2,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (1 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 2.6,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 1.2,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (9.7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (6.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
         "Début de réflexion amorcé sur : Quantification de la charge interne & ACWR (Foster, RPE).",
         "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
         "Traiter l'ensemble des 4 composantes requises : Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures), Alertes conditionnelles de risque blessure (> 1.5), Formules Excel & Interactivité (Segments Slicers, validation).",
         "Étoffer le contenu rédactionnel et les justifications physiologiques.",
         "Consulter les ressources et documents modèles sur la plateforme."
@@ -3310,9 +3309,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (9.7/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 04 — Concevoir ses propres outils numériques de suivi (6.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -3332,68 +3331,68 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "ANALYSE DE CAS : RÉGULATION DE CHARGE DE THOMAS\nMatteo Manno\nIdentification de la fatigue et recommandations d'allègement d'entraînement.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 8.2,
+      "suggestedScore": 3.6,
       "maxScore": 20,
-      "totalPoints100": 41.2,
+      "totalPoints100": 17.9,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 4.9,
+          "score": 3.3,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/5 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (0/5 composantes, 3 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.8,
+          "score": 3.7,
           "maxScore": 25,
-          "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
+          "comment": "Vocabulaire scientifique initial (0 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.9,
+          "score": 3.7,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.1,
+          "score": 2.4,
           "maxScore": 20,
-          "comment": "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.6,
+          "score": 3.9,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 1.9,
+          "score": 0.9,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (8.2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (3.6/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "Début de réflexion amorcé sur : Ajustement opérationnel du temps de jeu staff (30 min).",
+        "Dépôt effectif enregistré.",
         "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
@@ -3405,9 +3404,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (8.2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (3.6/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -3427,82 +3426,82 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "SÉLECTION ET PROTOCOLE DES CAPTEURS EN SPORTS COLLECTIFS ET INDIVIDUELS\nAchile Capitaine\nPrésentation exhaustive des 10 capteurs : GNSS Catapult 10Hz, centrale inertielle IMU, cellules photoélectriques sprint, dynamomètre isocinétique, encodeur linéaire GymAware, plateforme ForceDecks, cardiofréquencemètre Polar.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 14.7,
+      "suggestedScore": 11.4,
       "maxScore": 20,
-      "totalPoints100": 73.3,
+      "totalPoints100": 57,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 9.9,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6.9,
           "maxScore": 15,
-          "comment": "Consigne globalement comprise : 7/10 composantes abordées. Plusieurs aspects clés demandent à être complétés."
+          "comment": "Consigne et ancrage métier partiels (6/10 composantes, 0 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 18.6,
+          "score": 17.8,
           "maxScore": 25,
-          "comment": "Bonne exactitude scientifique (7 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
+          "comment": "Bonne exactitude scientifique (6 composantes techniques mobilisées). Vocabulaire de préparation physique bien maîtrisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 14.3,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 12.6,
           "maxScore": 20,
-          "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
+          "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 15.9,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 10.9,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 11.6,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 5.9,
           "maxScore": 15,
-          "comment": "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+          "comment": "Interprétation des données en amorce (1 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3,
+          "score": 2.9,
           "maxScore": 5,
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (14.7/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (11.4/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
       "strengths": [
-        "Bonne couverture des attendus (7/10 composantes identifiées) : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Accéléromètre / IMU inertiel (Rugby, chocs, orientation), Cellules photoélectriques (Sprint, vitesse Witty).",
-        "Choix technologiques adaptés aux contraintes des athlètes.",
-        "Document lisible et cohérent."
+        "6/10 composante(s) traitée(s) : GPS / GNSS Outdoor (Catapult, Statsports, WIMU), Accéléromètre / IMU inertiel (Rugby, chocs, orientation).",
+        "Compréhension générale de la problématique athlétique abordée."
       ],
       "improvements": [
-        "Compléter les composantes suivantes : Capteur de puissance cyclisme (Favero Assioma, SRM), Analyseur de lactate (Lactate Scout, filière anaérobie), Impédancemétrie / Composition corporelle (InBody, plis).",
-        "Expliciter davantage les limites métrologiques et les dérives de mesure."
+        "Traiter impérativement : Capteur de puissance cyclisme (Favero Assioma, SRM), Cardiofréquencemètre & VRC/HRV (Polar H10, rMSSD), Analyseur de lactate (Lactate Scout, filière anaérobie).",
+        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
+        "Préciser les protocoles de passation et les conditions de validité des mesures."
       ],
       "nextSteps": [
-        "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
-        "Consolider le reporting vers le tableau de bord de charge."
+        "Relire attentivement les consignes détaillées de l'exercice.",
+        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 01 — Quel capteur choisir ? (14.7/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 01 — Quel capteur choisir ? (11.4/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -3522,82 +3521,83 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "OPTIMISATION NUTRITIONNELLE PAR POWER QUERY\nAchile Capitaine\nNettoyage automatisé de la base alimentaire, détection des carences en glycogène et propositions stratégiques pour le microcycle de compétition.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 12.1,
+      "suggestedScore": 9.5,
       "maxScore": 20,
-      "totalPoints100": 60.7,
+      "totalPoints100": 47.5,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.9,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 7.1,
           "maxScore": 15,
-          "comment": "Consigne globalement comprise : 3/5 composantes abordées. Plusieurs aspects clés demandent à être complétés."
+          "comment": "Consigne et ancrage métier partiels (2/5 composantes, 3 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 13.6,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 10.7,
           "maxScore": 25,
-          "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
+          "comment": "Vocabulaire scientifique initial (2 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 13,
+          "score": 10.1,
           "maxScore": 20,
           "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 14,
-          "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
-        },
-        {
-          "name": "Critère 5 – Analyse, interprétation et justification",
-          "weightPct": 15,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.2,
+          "score": 11.2,
+          "maxScore": 20,
+          "comment": "Outils identifiés mais la maîtrise technique (formules Excel, Power Query, formats, fréquences Hz) mérite d'être approfondie."
+        },
+        {
+          "name": "Critère 5 – Interprétation des données & prise de décision",
+          "weightPct": 15,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 2.4,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.1/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⚠️ Travail amorcé pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (9.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "3/5 composante(s) traitée(s) : Requête Power Query & Étapes de transformation, Monitoring nutritionnel glucides & protéines.",
-        "Compréhension générale de la problématique athlétique abordée."
+        "Début de réflexion amorcé sur : Requête Power Query & Étapes de transformation, Détection du risque de déficit énergétique (RED-S).",
+        "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
-        "Traiter impérativement : Colonnes calculées relatives (Glucides_g_kg, Proteines_g_kg), Contextualisation sportive natation.",
-        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
-        "Préciser les protocoles de passation et les conditions de validité des mesures."
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
+        "Traiter l'ensemble des 5 composantes requises : Monitoring nutritionnel glucides & protéines, Colonnes calculées relatives (Glucides_g_kg, Proteines_g_kg), Contextualisation sportive natation.",
+        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
+        "Consulter les ressources et documents modèles sur la plateforme."
       ],
       "nextSteps": [
-        "Relire attentivement les consignes détaillées de l'exercice.",
-        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
+        "Consulter le module théorique correspondant sur la plateforme.",
+        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (12.1/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 02.a — Extraction Power Query & Monitoring Nutritionnel (Natation) (9.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -3617,82 +3617,79 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "ÉCOSYSTÈME LOGICIEL ET DIGITAL EN PRÉPARATION PHYSIQUE\nAchile Capitaine\nCartographie des 10 solutions logicielles et intégration dans le flux de données.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 7.2,
+      "suggestedScore": 0,
       "maxScore": 20,
-      "totalPoints100": 36.2,
+      "totalPoints100": 0,
       "criteriaTable": [
         {
           "name": "Critère 1 – Compréhension et respect de la consigne",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 3,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 0/10 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Contenu hors-sujet : aucun concept spécifique attendu pour « Exercice 02.b — Quel outil pour quelle situation ? » n'a été détecté."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.7,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 25,
-          "comment": "Vocabulaire scientifique initial (0 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
+          "comment": "Aucun concept scientifique ou méthodologique attendu pour cet exercice n'est mobilisé."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7.5,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
+          "comment": "La démarche ne répond pas aux consignes de l'exercice sélectionné."
         },
         {
           "name": "Critère 4 – Maîtrise technique et numérique",
           "weightPct": 20,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.1,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 20,
-          "comment": "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+          "comment": "Les outils ou traitements attendus pour cet exercice sont absents."
         },
         {
           "name": "Critère 5 – Analyse, interprétation et justification",
           "weightPct": 15,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.4,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Aucune justification pertinente par rapport aux études de cas demandées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 1,
-          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 1.5,
+          "level": 0,
+          "levelLabel": "Niveau 0 – Hors-sujet / Non conforme",
+          "score": 0,
           "maxScore": 5,
-          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
+          "comment": "Document non recevable pour cet exercice (hors-sujet ou mauvais fichier)."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 02.b — Quel outil pour quelle situation ? (7.2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "strengths": [
-        "Dépôt effectif enregistré.",
-        "Volonté d'aborder les outils numériques de préparation physique."
-      ],
+      "summary": "⚠️ ALERTE HORS-SUJET (0.0/20) : Le document remis ne correspond pas aux consignes de « Exercice 02.b — Quel outil pour quelle situation ? ». Aucun des concepts attendus (10 composantes) n'a été identifié.",
+      "strengths": [],
       "improvements": [
-        "Traiter l'ensemble des 10 composantes requises : Plateforme centralisée AMS (Kitman Labs, Athlete Monitoring), Analyse vidéo cinématique (Kinovea, Dartfish), Planification musculation (TeamBuildr, BridgeBuildr).",
-        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
-        "Consulter les ressources et documents modèles sur la plateforme."
+        "Relire attentivement les consignes de « Exercice 02.b — Quel outil pour quelle situation ? ».",
+        "Produire le livrable attendu : 10 cas décisionnels avec sélection de logiciel adapté (Nolio, WKO5, Kinovea, TrainingPeaks...), alternative et limites.",
+        "Déposer le document réellement complété pour cet exercice."
       ],
       "nextSteps": [
-        "Consulter le module théorique correspondant sur la plateforme.",
-        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
+        "Consulter la fiche d'exercice sur la plateforme.",
+        "Vérifier le contenu du fichier avant un nouveau dépôt."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 02.b — Quel outil pour quelle situation ? (7.2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ ALERTE HORS-SUJET (0.0/20) : Le document remis ne correspond pas aux consignes de « Exercice 02.b — Quel outil pour quelle situation ? ». Aucun des concepts attendus (10 composantes) n'a été identifié.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères — Détection Hors-Sujet Stricte)"
     }
   },
   {
@@ -3712,25 +3709,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "NORMALISATION DE LA BASE DE DONNÉES DE CHARGE FOOTBALL U18\nAchile Capitaine\nTable Tidy Data, vérification des types de données, formules sans erreur.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 9.4,
+      "suggestedScore": 5.5,
       "maxScore": 20,
-      "totalPoints100": 47.2,
+      "totalPoints100": 27.3,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5.8,
+          "score": 3.1,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/5 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (1/5 composantes, 1 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.9,
+          "score": 5.6,
           "maxScore": 25,
           "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
@@ -3739,44 +3736,45 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.2,
+          "score": 7.3,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.7,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 8.2,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (1 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7,
+          "score": 1.8,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 2.6,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 1.3,
           "maxScore": 5,
-          "comment": "Document lisible et compréhensible, structure générale correcte."
+          "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (9.4/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
         "Début de réflexion amorcé sur : Structuration des données & relations (Tidy Data).",
         "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
         "Traiter l'ensemble des 5 composantes requises : Calculs de puissance relative (W/kg), Identification des profils (FTP, Pmax, 5s, 5min), Typologie Grimpeur vs Sprinteur.",
         "Étoffer le contenu rédactionnel et les justifications physiologiques.",
         "Consulter les ressources et documents modèles sur la plateforme."
@@ -3785,9 +3783,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (9.4/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 03 — Power Query : Optimisation Poids-Puissance & Profilage Cycliste (5.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -3807,82 +3805,83 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "TABLEAU DE BORD INTÉGRÉ HOOPER ET ACWR\nAchile Capitaine\nFormules SOMME.SI.ENS, calcul glissant des charges 7j et 28j, alertes visuelles automatisées.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 14.4,
+      "suggestedScore": 12.3,
       "maxScore": 20,
-      "totalPoints100": 71.8,
+      "totalPoints100": 61.6,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 10.3,
+          "score": 8,
           "maxScore": 15,
-          "comment": "Consigne globalement comprise : 3/4 composantes abordées. Plusieurs aspects clés demandent à être complétés."
+          "comment": "Consigne globalement comprise (3/4 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 16.7,
+          "score": 17,
           "maxScore": 25,
           "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 3,
-          "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 15.2,
+          "level": 2,
+          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
+          "score": 12.8,
           "maxScore": 20,
-          "comment": "Bonne démarche de terrain : logique d'intervention structurée sur l'ensemble des cas traités."
+          "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
           "level": 3,
           "levelLabel": "Niveau 3 – Maîtrise satisfaisante",
-          "score": 16.2,
+          "score": 15.4,
           "maxScore": 20,
-          "comment": "Bonne appropriation technique des capteurs, logiciels et tableurs de traitement sportif."
+          "comment": "Bonne maîtrise des logiciels (formule, somme, si) et des traitements numériques attendus."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 10.1,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 5.8,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (1 marqueur(s) d'analyse). Traduire les chiffres en décisions concrètes pour le préparateur physique."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 3.3,
+          "score": 2.6,
           "maxScore": 5,
           "comment": "Document lisible et compréhensible, structure générale correcte."
         }
       ],
-      "summary": "✅ Travail satisfaisant et opérationnel pour Exercice 04 — Concevoir ses propres outils numériques de suivi (14.4/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
+      "summary": "⏳ Travail en cours d'acquisition pour Exercice 04 — Concevoir ses propres outils numériques de suivi (12.3/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
       "strengths": [
-        "Bonne couverture des attendus (3/4 composantes identifiées) : Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures), Quantification de la charge interne & ACWR (Foster, RPE), Formules Excel & Interactivité (Segments Slicers, validation).",
-        "Choix technologiques adaptés aux contraintes des athlètes.",
-        "Document lisible et cohérent."
+        "3/4 composante(s) traitée(s) : Tableau de bord Hooper (Sommeil, stress, fatigue, courbatures), Quantification de la charge interne & ACWR (Foster, RPE).",
+        "Compréhension générale de la problématique athlétique abordée."
       ],
       "improvements": [
-        "Compléter les composantes suivantes : Alertes conditionnelles de risque blessure (> 1.5).",
-        "Expliciter davantage les limites métrologiques et les dérives de mesure."
+        "À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.",
+        "Traiter impérativement : Alertes conditionnelles de risque blessure (> 1.5).",
+        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
+        "Préciser les protocoles de passation et les conditions de validité des mesures."
       ],
       "nextSteps": [
-        "Compléter les fiches protocolaires pour transmission aux entraîneurs.",
-        "Consolider le reporting vers le tableau de bord de charge."
+        "Relire attentivement les consignes détaillées de l'exercice.",
+        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
       ],
-      "detailedFeedback": "✅ Travail satisfaisant et opérationnel pour Exercice 04 — Concevoir ses propres outils numériques de suivi (14.4/20). La démarche professionnelle est maîtrisée, le vocabulaire est pertinent et les arbitrages répondent aux exigences de terrain.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 04 — Concevoir ses propres outils numériques de suivi (12.3/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -3902,68 +3901,68 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "GESTION DE LA FATIGUE DE THOMAS\nAchile Capitaine\nAnalyse croisée des charges GPS et des scores de bien-être, protocole d'ajustement personnalisé.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 8.1,
+      "suggestedScore": 3.5,
       "maxScore": 20,
-      "totalPoints100": 40.5,
+      "totalPoints100": 17.4,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 4.9,
+          "score": 2.7,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/5 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (0/5 composantes, 2 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 9.3,
+          "score": 4.3,
           "maxScore": 25,
-          "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
+          "comment": "Vocabulaire scientifique initial (0 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 8,
+          "score": 3.8,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 10.1,
+          "score": 2.4,
           "maxScore": 20,
-          "comment": "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 6.3,
+          "score": 3.1,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 1.9,
+          "score": 1.1,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (8.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (3.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "Début de réflexion amorcé sur : Ajustement opérationnel du temps de jeu staff (30 min).",
+        "Dépôt effectif enregistré.",
         "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
@@ -3975,9 +3974,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (8.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 05 — De la donnée à la décision : analyser et ajuster un entraînement (3.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -3997,25 +3996,25 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "DÉVELOPPEMENT D'UN ASSISTANT IA POUR LE MONITORING DU SPORTIF\nAchile Capitaine\nPrompting système, règles d'arbitrage et format de restitution pour les entraîneurs.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 7.2,
+      "suggestedScore": 4.1,
       "maxScore": 20,
-      "totalPoints100": 36,
+      "totalPoints100": 20.3,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5.1,
+          "score": 4.1,
           "maxScore": 15,
-          "comment": "Consigne partiellement abordée : 1/4 composante(s) identifiée(s). Le périmètre attendu est en cours d'amorce."
+          "comment": "Consigne et ancrage métier partiels (1/4 composantes, 2 repère(s) métier). Relier davantage au rôle du préparateur physique."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 8.4,
+          "score": 5.3,
           "maxScore": 25,
           "comment": "Vocabulaire scientifique initial (1 composante(s) validée(s)). Approfondir les grandeurs physiologiques et métrologiques."
         },
@@ -4024,39 +4023,39 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 7,
+          "score": 4.3,
           "maxScore": 20,
           "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 8.7,
+          "score": 2.7,
           "maxScore": 20,
-          "comment": "Maîtrise technique initiale : outils et capteurs nommés sans détails sur les spécifications métrologiques."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 5,
+          "score": 2.8,
           "maxScore": 15,
-          "comment": "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+          "comment": "Interprétation des données en amorce (0 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 1.8,
+          "score": 1.1,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (7.2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "summary": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (4.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
         "Début de réflexion amorcé sur : Prompt système & Instructions méthodologiques.",
         "Volonté d'aborder les outils numériques de préparation physique."
@@ -4070,9 +4069,9 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
         "Consulter le module théorique correspondant sur la plateforme.",
         "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (7.2/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 06 — Créer une application et un agent IA pour le préparateur physique (4.1/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   },
   {
@@ -4092,82 +4091,82 @@ export const INITIAL_REAL_FILES: SubmittedFile[] = [
     "extractedText": "MODÈLE DE PRÉVENTION DU SURENTRAÎNEMENT ET GESTION DE LA CHARGE EN FOOTBALL\nAchile Capitaine\nApproche intégrée : Charge externe (GPS), charge interne (sRPE), état de fatigue (Hooper) et tests neuromusculaires (CMJ). Arbre décisionnel de décharge.",
     "aiCorrection": {
       "status": "analyzed",
-      "suggestedScore": 12,
+      "suggestedScore": 9.5,
       "maxScore": 20,
-      "totalPoints100": 59.8,
+      "totalPoints100": 47.7,
       "criteriaTable": [
         {
-          "name": "Critère 1 – Compréhension et respect de la consigne",
+          "name": "Critère 1 – Compréhension, consigne & pertinence métier (Préparateur Physique)",
           "weightPct": 15,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 8.4,
+          "score": 8.2,
           "maxScore": 15,
-          "comment": "Consigne globalement comprise : 4/7 composantes abordées. Plusieurs aspects clés demandent à être complétés."
+          "comment": "Consigne globalement comprise (4/7 composantes). Préciser les implications concrètes pour l'athlète et le staff."
         },
         {
           "name": "Critère 2 – Exactitude des contenus",
           "weightPct": 25,
           "level": 2,
           "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 15.3,
+          "score": 14.2,
           "maxScore": 25,
           "comment": "Notions techniques identifiées, exactitude globale correcte avec des points de précision à consolider."
         },
         {
           "name": "Critère 3 – Maîtrise de la méthode",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 11.3,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 9.8,
           "maxScore": 20,
-          "comment": "Démarche cohérente mais perfectible : les protocoles et étapes d'arbitrage méritent d'être approfondis."
+          "comment": "Démarche en amorce : choix formulés sans explicitation complète de la chaîne de décision méthodique."
         },
         {
-          "name": "Critère 4 – Maîtrise technique et numérique",
+          "name": "Critère 4 – Maîtrise des logiciels (Excel) & outils numériques",
           "weightPct": 20,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 13.1,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 7,
           "maxScore": 20,
-          "comment": "Outils techniques adéquats mais les fonctionnalités avancées (fréquences Hz, formules, requêtes) gagnent à être davantage exploitées."
+          "comment": "Maîtrise logicielle/Excel initiale (0 outil(s) repéré(s)). Détailler les fonctionnalités (Excel, Power Query, formules, capteurs)."
         },
         {
-          "name": "Critère 5 – Analyse, interprétation et justification",
+          "name": "Critère 5 – Interprétation des données & prise de décision",
           "weightPct": 15,
-          "level": 2,
-          "levelLabel": "Niveau 2 – Maîtrise partielle (En cours)",
-          "score": 9.2,
+          "level": 1,
+          "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
+          "score": 6.3,
           "maxScore": 15,
-          "comment": "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+          "comment": "Interprétation des données en amorce (1 marqueur(s) d'analyse). Limites de mesure non abordées."
         },
         {
           "name": "Critère 6 – Qualité et clarté de la production",
           "weightPct": 5,
           "level": 1,
           "levelLabel": "Niveau 1 – Maîtrise insuffisante (Amorcée)",
-          "score": 2.5,
+          "score": 2.2,
           "maxScore": 5,
           "comment": "Document minimal, manque de lisibilité et de structuration visuelle."
         }
       ],
-      "summary": "⏳ Travail en cours d'acquisition pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (12/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
+      "summary": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (9.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
       "strengths": [
-        "4/7 composante(s) traitée(s) : Modèle algorithmique 20 joueurs & Surentraînement FOR/NFOR, GPS, ACWR Distance, HSR & Sprints.",
-        "Compréhension générale de la problématique athlétique abordée."
+        "Début de réflexion amorcé sur : Modèle algorithmique 20 joueurs & Surentraînement FOR/NFOR, GPS, ACWR Distance, HSR & Sprints.",
+        "Volonté d'aborder les outils numériques de préparation physique."
       ],
       "improvements": [
-        "Traiter impérativement : Matrice des cas critiques (Koulibaly, Claes, etc.), Cockpit staff interactif & Préconisations Semaine 7, Prototypage de l’application mobile terrain.",
-        "Développer systématiquement une justification physiologique pour chaque choix d'outil.",
-        "Préciser les protocoles de passation et les conditions de validité des mesures."
+        "Traiter l'ensemble des 7 composantes requises : Matrice des cas critiques (Koulibaly, Claes, etc.), Cockpit staff interactif & Préconisations Semaine 7, Prototypage de l’application mobile terrain.",
+        "Étoffer le contenu rédactionnel et les justifications physiologiques.",
+        "Consulter les ressources et documents modèles sur la plateforme."
       ],
       "nextSteps": [
-        "Relire attentivement les consignes détaillées de l'exercice.",
-        "Compléter le travail en intégrant les composantes manquantes avant réévaluation."
+        "Consulter le module théorique correspondant sur la plateforme.",
+        "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
       ],
-      "detailedFeedback": "⏳ Travail en cours d'acquisition pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (12/20). Les démarches et outils proposés sont cohérents, mais l'analyse technique et le recul critique méritent d'être approfondis.",
-      "correctedAt": "2026-11-23 11:21",
-      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères Équilibrée)"
+      "detailedFeedback": "⚠️ Travail amorcé pour Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football (9.5/20). Le document déposé aborde le thème mais reste trop succinct ou incomplet pour valider l'ensemble des compétences visées.",
+      "correctedAt": "2026-12-07 10:24",
+      "modelUsed": "Évaluateur Pédagogique IA (HECh Sport Sciences — Grille 6 Critères v2.2 — Métier PP, Excel & Interprétation)"
     }
   }
 ];

@@ -919,6 +919,17 @@ function handleResetAllStudents() {
   }
 }
 
+function handleRegradeAllWorks() {
+  const res = userStore.regradeAllSubmittedWorks()
+  saveGridStatus.value = `🤖 ${res.count} travail(aux) recorrigé(s) avec la grille v2.2 (Métier PP, Excel & Interprétation) !`
+  if (selectedGridStudentEmail.value) {
+    loadStudentGrid(selectedGridStudentEmail.value)
+  }
+  setTimeout(() => {
+    saveGridStatus.value = ''
+  }, 5000)
+}
+
 function handleForceRestoreCertifiedData() {
   const res = userStore.forceRestoreCertifiedData()
   closeStudentDossier()
@@ -1225,6 +1236,9 @@ function handleForceRestoreCertifiedData() {
               Q1 (Quiz + Ex 01 à 04 = 100 pts → /20) • Q2 (Ex 05 à 07 = 100 pts → /20) • <strong>Seule la note de l'enseignant est prise en compte</strong>
             </p>
           </div>
+          <button @click="handleRegradeAllWorks" type="button" style="padding: 8px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;" title="Recorriger tous les devoirs déposés selon les nouveaux critères IA">
+            🤖 Recorriger tous les travaux
+          </button>
           <button @click="exportAllResultsToExcel" class="btn-export-excel-highlight" title="Télécharger le fichier Excel officiel avec les notes Q1 et Q2 sur 20 de toute la classe">
             📊 Exporter tous les résultats (Excel)
           </button>
