@@ -1223,6 +1223,102 @@ function matchesKeyword(normalizedText: string, kw: string): boolean {
   return new RegExp(`(?:^|\\s)${escaped}${suffix}(?:\\s|$)`).test(normalizedText)
 }
 
+const QUIZ_STOPWORDS = new Set([
+  'dans', 'avec', 'pour', 'sans', 'plus', 'etre', 'avoir', 'faire', 'comme', 'entre',
+  'tout', 'tous', 'toute', 'toutes', 'cette', 'sont', 'etre', 'plus', 'moins', 'leur',
+  'leurs', 'elle', 'elles', 'nous', 'vous', 'mais', 'donc', 'alors', 'ainsi', 'chez',
+  'dont', 'quand', 'quel', 'quelle', 'quels', 'quelles', 'vers', 'sous', 'tres', 'bien',
+  'plutot', 'suite', 'partir', 'niveau', 'cours', 'terrain', 'situation', 'reponse'
+])
+
+export function evaluateOpenQuizAnswer(
+  studentText: string,
+  expectedCriteria: string[] = [],
+  maxPoints: number = 2,
+  questionText: string = ''
+): { points: number; isCorrect: boolean; feedback: string; matchedCount: number; totalCriteria: number } {
+  const clean = (studentText || '').trim()
+  const words = clean ? clean.split(/\s+/).filter(Boolean).length : 0
+
+  if (words < 6) {
+    return {
+      points: 0,
+      isCorrect: false,
+      feedback: `Réponse insuffisante (${words} mot(s)). Développez votre réflexion en mobilisant les concepts du module.`,
+      matchedCount: 0,
+      totalCriteria: expectedCriteria.length
+    }
+  }
+
+  const normAnswer = normalizeTextForAi(clean)
+  const matchedCriteriaLabels: string[] = []
+  const missingCriteriaLabels: string[] = []
+
+  expectedCriteria.forEach(crit => {
+    const critTitle = crit.split(':')[0].trim()
+    const tokens = normalizeTextForAi(crit)
+      .split(' ')
+      .filter(t => t.length >= 4 && !QUIZ_STOPWORDS.has(t))
+    const uniqueTokens = Array.from(new Set(tokens))
+    const hitCount = uniqueTokens.filter(tok => matchesKeyword(normAnswer, tok)).length
+    // Un critère est validé s'il y a au moins 2 mots-clés distincts du critère (ou 1 si le critère est très court)
+    const threshold = uniqueTokens.length <= 3 ? 1 : 2
+    if (hitCount >= threshold) {
+      matchedCriteriaLabels.push(critTitle)
+    } else {
+      missingCriteriaLabels.push(critTitle)
+    }
+  })
+
+  // Vérifier aussi les termes généraux du sport/question en cas de formulation très libre
+  const qTokens = Array.from(new Set(normalizeTextForAi(questionText).split(' ').filter(t => t.length >= 5 && !QUIZ_STOPWORDS.has(t))))
+  const qHits = qTokens.filter(t => matchesKeyword(normAnswer, t)).length
+  const domainHits = GENERIC_SPORT_TERMS.filter(t => matchesKeyword(normAnswer, t)).length
+  const hasReasoning = /parce que|car|donc|afin de|permet de|ce qui|implique|cependant|toutefois|limite|contexte|adapter|croiser|comparer/i.test(clean)
+
+  const totalCrit = expectedCriteria.length
+  const matchedCount = matchedCriteriaLabels.length
+
+  // Hors-sujet strict sur question ouverte
+  if (totalCrit > 0 && matchedCount === 0 && domainHits === 0 && qHits === 0) {
+    return {
+      points: 0,
+      isCorrect: false,
+      feedback: `⚠️ Hors-sujet détecté (${words} mots) : aucun des concepts attendus (${expectedCriteria.map(c => c.split(':')[0].trim()).join(', ')}) n'apparaît dans votre réponse.`,
+      matchedCount: 0,
+      totalCriteria: totalCrit
+    }
+  }
+
+  let ratio = 0
+  if (totalCrit > 0) {
+    const critRatio = matchedCount / totalCrit
+    const depthRatio = Math.min(1, words / 35)
+    const reasonBonus = hasReasoning ? 0.12 : 0
+    ratio = Math.min(1, 0.72 * critRatio + 0.16 * depthRatio + reasonBonus)
+  } else {
+    ratio = Math.min(1, (words >= 20 ? 0.7 : 0.4) + (hasReasoning ? 0.3 : 0))
+  }
+
+  // Arrondi au demi-point (0, 0.5, 1.0, 1.5, 2.0)
+  const rawPts = maxPoints * ratio
+  const points = Math.min(maxPoints, Math.max(0, Math.round(rawPts * 2) / 2))
+  const isCorrect = points >= maxPoints * 0.75
+
+  let feedback = ''
+  if (points >= maxPoints) {
+    feedback = `🌟 Excellente réflexion (${words} mots, ${matchedCount}/${totalCrit} critères validés : ${matchedCriteriaLabels.join(', ')}). Raisonnement structuré et nuancé.`
+  } else if (points >= maxPoints * 0.75) {
+    feedback = `✅ Bonne réflexion (${words} mots, ${matchedCount}/${totalCrit} critères validés : ${matchedCriteriaLabels.join(', ')}).${missingCriteriaLabels.length ? ' À compléter sur : ' + missingCriteriaLabels[0] + '.' : ''}`
+  } else if (points > 0) {
+    feedback = `⏳ Réponse partielle (${words} mots, ${matchedCount}/${totalCrit} critère(s) validé(s)).${missingCriteriaLabels.length ? ' Pistes à développer : ' + missingCriteriaLabels.slice(0, 2).join(', ') + '.' : ' Précisez votre justification.'}`
+  } else {
+    feedback = `⚠️ Réponse trop superficielle ou décalée (${words} mots) : 0 critère attendu validé. Appuyez-vous sur les concepts clés du module.`
+  }
+
+  return { points, isCorrect, feedback, matchedCount, totalCriteria: totalCrit }
+}
+
 function buildZeroCriteria(
   levelLabel: string,
   comments: [string, string, string, string, string, string]
@@ -1401,6 +1497,9 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
     0.40 * (hasJustifications ? 1.0 : 0.15) +
     0.20 * (rubric.requiresLimits ? (hasLimits ? 1.0 : 0.10) : 0.80)
 
+  const isPdf = (file?.originalFileName || '').toLowerCase().endsWith('.pdf') || (file?.fileType || '').includes('pdf')
+  const needsTeacherVisualCheck = (isXlsx || isPdf) && (file?.fileSize || 0) >= 10000 && contentWordCount < 50
+
   // Ratio de profondeur et densité (sans plancher artificiel sur .xlsx)
   const r_depth = isXlsx
     ? Math.min(1.0, contentWordCount / 60.0)
@@ -1534,19 +1633,19 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
   const c5_ratio = c5_score / 15.0
   let c5_level = 1
   let c5_label = "Niveau 1 – Maîtrise insuffisante (Amorcée)"
-  let c5_comment = "Argumentation en amorce : choix affirmés sans justification physiologique suffisante."
+  let c5_comment = `Argumentation en amorce : ${hasJustifications ? 'intentions présentes mais' : 'justifications absentes,'} ${rubric.requiresLimits && !hasLimits ? 'limites de mesure non abordées.' : 'approfondir le lien physiologique.'}`
   if (c5_ratio >= 0.85) {
     c5_level = 4
     c5_label = "Niveau 4 – Maîtrise excellente"
-    c5_comment = "Lucidité critique exemplaire : distinction claire entre signaux bruts, calculs dérivés et décisions d'ajustement du staff."
+    c5_comment = `Lucidité critique exemplaire : justifications étayées${hasLimits ? ' et limites métrologiques explicitement identifiées' : ''}.`
   } else if (c5_ratio >= 0.70) {
     c5_level = 3
     c5_label = "Niveau 3 – Maîtrise satisfaisante"
-    c5_comment = "Bonne capacité d'analyse et recul critique manifeste sur les données de terrain."
+    c5_comment = `Bonne capacité d'analyse${hasJustifications ? ' avec justifications cohérentes' : ''}${rubric.requiresLimits && !hasLimits ? ' (À vérifier : préciser davantage les limites de mesure)' : ''}.`
   } else if (c5_ratio >= 0.50) {
     c5_level = 2
     c5_label = "Niveau 2 – Maîtrise partielle (En cours)"
-    c5_comment = "Justification présente mais perfectible : les biais de mesure ou contraintes écologiques doivent être approfondis."
+    c5_comment = `Justification partielle : ${hasLimits ? 'limites évoquées mais' : 'biais de mesure absents et'} lien avec le terrain à approfondir.`
   }
   criteriaTable.push({
     name: "Critère 5 – Analyse, interprétation et justification",
@@ -1665,6 +1764,10 @@ export function generateCriteriaBasedAiCorrection(file: SubmittedFile, extracted
       "Consulter le module théorique correspondant sur la plateforme.",
       "Compléter et ré-enrichir le livrable avant de le soumettre à nouveau."
     ]
+  }
+
+  if (needsTeacherVisualCheck) {
+    improvements.unshift("À vérifier par l'enseignant : le fichier (tableur ou PDF) contient peu de texte brut extractible ; des graphiques, formules ou visuels non lus par l'IA peuvent mériter des points complémentaires.")
   }
 
   return {

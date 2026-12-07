@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { withBase } from 'vitepress'
-import { userStore, isQuizMatch } from '../stores/userStore'
+import { userStore, isQuizMatch, evaluateOpenQuizAnswer } from '../stores/userStore'
 
 const currentUser = computed(() => userStore.currentUser)
 
@@ -520,22 +520,19 @@ function submitQuiz() {
   currentQuestions.value.forEach(q => {
     if (q.type === 'open') {
       const studentText = (openAnswers.value[q.id] || '').trim()
-      const words = studentText ? studentText.split(/\s+/).filter(Boolean).length : 0
-      // Barème formatif : 2 pts si réflexion substantielle (>= 18 mots), 1 pt si amorce (>= 6 mots), 0 sinon
-      const isSubstantive = words >= 18
-      const earned = isSubstantive ? q.points : (words >= 6 ? 1 : 0)
-      score += earned
+      const evalOpen = evaluateOpenQuizAnswer(studentText, q.expectedCriteria || [], q.points, q.text)
+      score += evalOpen.points
 
       answers.push({
         questionId: q.id,
         questionText: q.text,
         type: 'open',
         userAnswer: studentText,
-        isCorrect: isSubstantive,
-        points: earned,
+        isCorrect: evalOpen.isCorrect,
+        points: evalOpen.points,
         maxPoints: q.points,
         explanation: q.explanation,
-        openFeedback: `Réflexion analysée (${words} mots). Alignement avec les critères méthodologiques du cours.`
+        openFeedback: evalOpen.feedback
       })
     } else {
       const userAns = selectedAnswers.value[q.id]
