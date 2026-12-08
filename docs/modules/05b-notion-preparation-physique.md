@@ -240,7 +240,23 @@ Mettez en pratique l'ensemble des applications Notion vues dans ce chapitre en c
     <a href="/Plateforme-pr-parateur-physique/documents/Exercice-Notion-Donnees-Brutes.xlsx" download="Exercice-Notion-Donnees-Brutes.xlsx" style="display: inline-block; padding: 10px 16px; background: #059669; color: #fff; border-radius: 8px; font-weight: 700; text-decoration: none;">
       📊 Données brutes de l'athlète (.xlsx)
     </a>
+    <a href="/Plateforme-pr-parateur-physique/documents/Exercice-Notion-Tutoriel.docx" download="Tutoriel-Pas-a-Pas-Exercice-Notion.docx" style="display: inline-block; padding: 10px 16px; background: #7c3aed; color: #fff; border-radius: 8px; font-weight: 700; text-decoration: none;">
+      📘 Tutoriel pas-à-pas (.docx)
+    </a>
   </div>
 </div>
+
+::: details 📘 Tutoriel pas-à-pas en ligne : Comment créer chaque élément dans Notion
+1. **Page d'accueil & Dossier individuel** : créez une page « *Espace Préparation Physique — Clara Martin (Triathlon)* », tapez `/encadré` (Callout) pour son profil physiologique (VMA 18,4 km/h, FTP 245 W, vigilance tendon rotulien gauche) et `/tableau` pour ses zones d'entraînement.
+2. **Base RPE / Hooper + Import CSV** : dans Excel, exportez l'onglet `Suivi_Quotidien_RPE_Hooper` en `.csv` (UTF-8). Dans Notion, tapez `/base de données intégrée`, puis cliquez sur `•••` → **Importer → CSV**. Ajoutez ensuite 3 colonnes de type **Formule** :
+   - `Score_Hooper_28` : `prop("Qualite_Sommeil_1_7") + prop("Fatigue_1_7") + prop("Stress_1_7") + prop("Courbatures_1_7")`
+   - `Charge_UA` : `prop("RPE_Seance_1_10") * prop("Duree_min")`
+   - `Alerte_Feu_Tricolore` : `if(prop("Douleur_Genou_0_10") >= 4 or prop("Score_Hooper_28") >= 18 or prop("Sommeil_h") < 6.5, "🔴 Décharge", if(prop("Douleur_Genou_0_10") >= 3 or prop("Score_Hooper_28") >= 13 or prop("Sommeil_h") < 7, "🟠 Vigilance", "🟢 Feu vert"))`
+   - Ajoutez les consignes athlète dans la description sous le titre de la base et préparez 7 lignes datées pour la semaine suivante.
+3. **Formulaire mobile (Quiz Quotidien)** : à côté de l'onglet `Tableau` de votre base, cliquez sur **`+` → Formulaire**. Masquez les champs réservés au staff (`Score_Hooper_28`, `Charge_UA`, `Alerte_Feu_Tricolore`, `Decision_Staff`) via `••• → Supprimer du formulaire`, puis cliquez sur **Partager le formulaire** pour copier le lien mobile.
+4. **Bases relationnelles (Exercices, Planification, Tests)** : créez les bases *Bibliothèque d'Exercices* et *Planification des Séances* (en vue **Calendrier**), puis ajoutez une propriété **Relation** dans *Planification* pointant vers *Bibliothèque d'Exercices*. Importez également `Tests_Physiques` pour suivre VMA, FTP et CMJ.
+5. **Sous-page Nutrition & Récupération** : tapez `/page` pour créer la sous-page nutrition, insérez un `/tableau` pour le menu du Lundi au Dimanche, rédigez 2 à 3 recettes et tapez `/image` pour intégrer vos photos.
+6. **Partage** : cliquez sur **Partager → Publier → Publier sur le web** en haut à droite de la page principale pour obtenir le lien de rendu.
+:::
 
 </div>
