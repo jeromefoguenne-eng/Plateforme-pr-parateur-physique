@@ -13,6 +13,21 @@ Son intérêt principal ne réside pas dans la mesure directe de la performance,
 
 * 🔗 **Site officiel** : [https://www.notion.com/](https://www.notion.com/)
 
+<div style="margin: 1.5rem 0; padding: 1.25rem 1.5rem; background: linear-gradient(135deg, rgba(2, 132, 199, 0.08) 0%, rgba(16, 185, 129, 0.08) 100%); border: 1px solid var(--vp-c-brand-1); border-radius: 12px;">
+  <h3 style="margin-top: 0; color: var(--vp-c-brand-1);">🔗 Exemple complet du cours : Espace Notion de Serge Dupont (28 ans, 10 000 m)</h3>
+  <p style="margin-bottom: 1rem;">
+    Explorez directement l'espace Notion complet conçu pour illustrer ce chapitre (dossier individuel, bases relationnelles, suivi RPE/Hooper, formulaire mobile et nutrition) :
+  </p>
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+    <a href="https://handsome-hat-8b3.notion.site/Espace-Pr-paration-Physique-Serge-Dupont-28-ans-10-000-m-42f749ed801381bc8f0ed3dd697219b1" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 18px; background: var(--vp-c-brand-1); color: #fff; border-radius: 8px; font-weight: 700; text-decoration: none;">
+      🚀 Ouvrir l'Espace Notion Serge Dupont →
+    </a>
+    <a href="https://app.notion.com/p/430749ed80138045a448c6aa495b87bb?pvs=106" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 18px; background: var(--vp-c-bg); color: var(--vp-c-brand-1); border: 1px solid var(--vp-c-brand-1); border-radius: 8px; font-weight: 700; text-decoration: none;">
+      📝 Tester le Formulaire Quiz Quotidien →
+    </a>
+  </div>
+</div>
+
 ---
 
 ## 1. Qu'est-ce que Notion ?
@@ -50,6 +65,11 @@ Le préparateur physique peut créer une fiche individuelle pour chaque athlète
 ::: tip 🎯 Intérêt professionnel
 Disposer d'un historique structuré permettant d'individualiser la préparation physique et de suivre l'évolution du sportif.
 :::
+
+<div class="course-image-block">
+  <img src="/images/notion-serge-dupont-accueil.png" alt="Page d'accueil de l'espace Notion Serge Dupont et dossier individuel" class="course-img" loading="lazy" />
+  <span class="img-caption">Illustration — Page d'accueil de l'Espace Préparation Physique de Serge Dupont : dossier individuel, synthèse de semaine et architecture relationnelle.</span>
+</div>
 
 ---
 
@@ -126,6 +146,16 @@ Ces informations peuvent être mises en relation avec les séances réalisées e
 Repérer des évolutions dans les indicateurs de bien-être et de récupération et alimenter la réflexion sur la gestion de la charge d'entraînement. *(Ces indicateurs subjectifs ne remplacent cependant pas une évaluation clinique ou physiologique.)*
 :::
 
+<div class="course-image-block">
+  <img src="/images/notion-serge-dupont-rpe.png" alt="Base de données Suivi Quotidien RPE et Hooper avec consignes et dates préparées" class="course-img" loading="lazy" />
+  <span class="img-caption">Illustration — Base E. Suivi Quotidien Charge & Récupération (RPE / Hooper) : consignes athlète en haut de page, dates à venir pré-préparées et feu tricolore du staff.</span>
+</div>
+
+<div class="course-image-block">
+  <img src="/images/notion-serge-dupont-quiz.png" alt="Formulaire interactif Notion pour le Quiz Quotidien Athlète" class="course-img" loading="lazy" />
+  <span class="img-caption">Illustration — Formulaire mobile « Questionnaire Quotidien Athlète — Serge Dupont » connecté à la base de récolte des données (colonnes staff masquées).</span>
+</div>
+
 ---
 
 ### F. Faciliter la communication et la collaboration avec le staff
@@ -151,6 +181,17 @@ Le préparateur physique peut également utiliser Notion pour organiser sa veill
 ::: tip 🎯 Intérêt professionnel
 Disposer d'une bibliothèque documentaire personnelle, organisée et facilement consultable.
 :::
+
+---
+
+### H. Centraliser la nutrition et les protocoles de récupération
+
+Notion permet également d'offrir au sportif un portail clair regroupant son **menu hebdomadaire** calibré selon les séances (recharge glucidique avant séance clé ou sortie longue, récupération protéique, oméga-3 et hydratation) ainsi que des **recettes illustrées**.
+
+<div class="course-image-block">
+  <img src="/images/notion-serge-dupont-nutrition.png" alt="Page Nutrition et Récupération avec menu hebdomadaire et recettes illustrées" class="course-img" loading="lazy" />
+  <span class="img-caption">Illustration — Page Nutrition & Récupération de Serge Dupont : menu hebdomadaire et fiches recettes illustrées.</span>
+</div>
 
 ---
 
@@ -180,5 +221,26 @@ L'IA constitue une **aide à la rédaction et à l'organisation**. Elle ne rempl
 | Suivi individualisé des sportifs | Certaines fonctionnalités dépendent de l'abonnement souscrit |
 | Collaboration facilitée avec le staff | La collecte de données personnelles (notamment de santé) impose une attention particulière à la confidentialité, à la sécurité et au respect du **RGPD** |
 | Conservation d'un historique des interventions | |
+
+---
+
+## 5. Travail pratique associé : Concevoir l'espace Notion de Clara Martin
+
+Mettez en pratique l'ensemble des applications Notion vues dans ce chapitre en créant un espace personnalisé complet pour **Clara Martin (23 ans, Triathlon Distance Olympique)** à partir de ses données brutes réelles :
+
+<div style="margin: 1.25rem 0; padding: 1.25rem; background: var(--vp-c-bg-soft); border-radius: 12px; border: 1px solid var(--vp-c-divider);">
+  <h3 style="margin-top: 0;">📦 Fichiers de travail à télécharger</h3>
+  <p style="margin-bottom: 1rem; color: var(--vp-c-text-2);">
+    Téléchargez la fiche de consignes complètes (Word) et le classeur Excel contenant les données brutes de Clara Martin (profil, 14 jours RPE/Hooper, tests physiques, exercices de prophylaxie) à intégrer dans votre espace Notion :
+  </p>
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+    <a href="/Plateforme-pr-parateur-physique/documents/Exercice-Notion.docx" download="Exercice-Notion-Espace-Athlete.docx" style="display: inline-block; padding: 10px 16px; background: var(--vp-c-brand-1); color: #fff; border-radius: 8px; font-weight: 700; text-decoration: none;">
+      📄 Consignes de l'exercice (.docx)
+    </a>
+    <a href="/Plateforme-pr-parateur-physique/documents/Exercice-Notion-Donnees-Brutes.xlsx" download="Exercice-Notion-Donnees-Brutes.xlsx" style="display: inline-block; padding: 10px 16px; background: #059669; color: #fff; border-radius: 8px; font-weight: 700; text-decoration: none;">
+      📊 Données brutes de l'athlète (.xlsx)
+    </a>
+  </div>
+</div>
 
 </div>
