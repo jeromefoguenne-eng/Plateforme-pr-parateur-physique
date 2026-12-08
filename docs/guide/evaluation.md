@@ -52,13 +52,14 @@ Le cours du **Quadrimestre 1** évalue **6 composantes complémentaires** (quiz 
 
 ## 📊 Tableau Officiel de Pondération — Cours du Quadrimestre 2 (Q2)
 
-Le cours du **Quadrimestre 2** porte sur la veille scientifique, l'intelligence artificielle appliquée et la mission d'expertise finale (**Exercices 05 à 07**) pour un total de **100 points**, ramené sur **20** :
+Le cours du **Quadrimestre 2** porte sur la veille scientifique, l'organisation Notion, l'intelligence artificielle appliquée et la mission d'expertise finale (**Exercices 05, 05.b, 06 et 07**) pour un total de **100 points**, ramené sur **20** :
 
 | Composante d'Évaluation (Q2) | Pondération (%) | Barème (/100) | Contribution sur 20 | Modalité & Consignes |
 | :--- | :---: | :---: | :---: | :--- |
-| **🔬 Exercice 5** : De la donnée à la décision *(Veille & Science)* | **25 %** | **25 pts** | 5,0 pts | Veille scientifique avec NotebookLM, esprit critique et ajustement argumenté de l'entraînement |
-| **🤖 Exercice 6** : Créer une application IA et un agent | **25 %** | **25 pts** | 5,0 pts | Conception et prototypage d'un assistant IA dédié à l'optimisation de l'entraînement |
-| **🏆 Exercice 7 (Mission Finale)** : Modèle anti-surentraînement | **50 %** | **50 pts** | 10,0 pts | **Projet intégrateur d'expertise** : Modélisation algorithmique et cockpit décisionnel en football professionnel à partir de télémétrie GPS, cardio, RPE et Hooper |
+| **🔬 Exercice 5** : De la donnée à la décision *(Veille & Science)* | **20 %** | **20 pts** | 4,0 pts | Veille scientifique avec NotebookLM, esprit critique et ajustement argumenté de l'entraînement |
+| **🗂️ Exercice 5.b** : Notion — Espace de suivi athlète *(Clara Martin)* | **20 %** | **20 pts** | 4,0 pts | Conception d'un espace Notion personnalisé (dossier athlète, base RPE/Hooper avec formules, formulaire mobile, bases relationnelles & nutrition) |
+| **🤖 Exercice 6** : Créer une application IA et un agent | **20 %** | **20 pts** | 4,0 pts | Conception et prototypage d'un assistant IA dédié à l'optimisation de l'entraînement |
+| **🏆 Exercice 7 (Mission Finale)** : Modèle anti-surentraînement | **40 %** | **40 pts** | 8,0 pts | **Projet intégrateur d'expertise** : Modélisation algorithmique et cockpit décisionnel en football professionnel à partir de télémétrie GPS, cardio, RPE et Hooper |
 | **TOTAL COURS Q2 (/100)** | **100 %** | **100 pts** | — | **Total des points acquis au Quadrimestre 2** |
 | **NOTE FINALE Q2 RAMENÉE SUR 20** | — | — | **20,0 pts** | **Note officielle Q2 = Total Q2 ÷ 5 (Seuil de réussite : 10/20)** |
 
@@ -75,9 +76,10 @@ Le cours du **Quadrimestre 2** porte sur la veille scientifique, l'intelligence 
 * **Exercice 4 (20 % — 20 pts)** : Élaboration d'outils opérationnels de recueil de fatigue et de charge subjective perçue avec graphiques dynamiques.
 
 ### Quadrimestre 2 (Q2 — 100 points / 20)
-* **Exercice 5 (25 % — 25 pts)** : Confrontation des données de terrain aux publications scientifiques récentes (PubMed, Consensus) via NotebookLM et décision argumentée.
-* **Exercice 6 (25 % — 25 pts)** : Implémentation d'un agent conversationnel orienté préparation physique avec règles d'arbitrage.
-* **Exercice 7 — Mission Finale (50 % — 50 pts)** : À partir d'une base multisource de 20 footballeurs professionnels suivis pendant 6 semaines (télémétrie GPS Catapult/Apex, fréquences cardiaques, RPE de Foster, questionnaires Hooper et tests neuromusculaires), vous concevez **votre propre modèle algorithmique de détection et prévention du surentraînement (OTS / NFOR)**, le cockpit exécutif pour le staff et la maquette mobile athlète.
+* **Exercice 5 (20 % — 20 pts)** : Confrontation des données de terrain aux publications scientifiques récentes (PubMed, Consensus) via NotebookLM et décision argumentée.
+* **Exercice 5.b — Notion (20 % — 20 pts)** : Conception d'un portail athlète tout-en-un sous Notion (dossier individuel, suivi RPE/Hooper avec formules, formulaire mobile de récolte, bases relationnelles et nutrition) sur le cas de Clara Martin (Triathlon).
+* **Exercice 6 (20 % — 20 pts)** : Implémentation d'un agent conversationnel orienté préparation physique avec règles d'arbitrage.
+* **Exercice 7 — Mission Finale (40 % — 40 pts)** : À partir d'une base multisource de 20 footballeurs professionnels suivis pendant 6 semaines (télémétrie GPS Catapult/Apex, fréquences cardiaques, RPE de Foster, questionnaires Hooper et tests neuromusculaires), vous concevez **votre propre modèle algorithmique de détection et prévention du surentraînement (OTS / NFOR)**, le cockpit exécutif pour le staff et la maquette mobile athlète.
 
 ---
 

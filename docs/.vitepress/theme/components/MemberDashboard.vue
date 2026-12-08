@@ -668,7 +668,7 @@ function getWordDownloadUrl(fileBase) {
         <div
           v-for="courseGroup in [
             { key: 'Q1', label: '📘 Cours du Quadrimestre 1 (Q1) — Exercices 01 à 04', bg: '#eff6ff', border: '#bfdbfe', color: '#1e3a8a', items: exercisesList.filter(e => e.semester === 'Q1') },
-            { key: 'Q2', label: '📗 Cours du Quadrimestre 2 (Q2) — Exercices 05 à 07', bg: '#ecfdf5', border: '#a7f3d0', color: '#065f46', items: exercisesList.filter(e => e.semester === 'Q2') }
+            { key: 'Q2', label: '📗 Cours du Quadrimestre 2 (Q2) — Exercices 05, 05.b, 06 et 07', bg: '#ecfdf5', border: '#a7f3d0', color: '#065f46', items: exercisesList.filter(e => e.semester === 'Q2') }
           ]"
           :key="courseGroup.key"
           style="margin-bottom: 2rem;"
@@ -909,7 +909,7 @@ function getWordDownloadUrl(fileBase) {
           <div
             v-for="course in [
               { key: 'Q1', label: '📘 Cours du Quadrimestre 1 (Q1) — Quiz &amp; Exercices 01 à 04', data: studentEvaluation?.q1 },
-              { key: 'Q2', label: '📗 Cours du Quadrimestre 2 (Q2) — Exercices 05 à 07', data: studentEvaluation?.q2 }
+              { key: 'Q2', label: '📗 Cours du Quadrimestre 2 (Q2) — Exercices 05, 05.b, 06 et 07', data: studentEvaluation?.q2 }
             ]"
             :key="course.key"
             style="margin-bottom: 1.75rem;"

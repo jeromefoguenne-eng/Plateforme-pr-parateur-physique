@@ -224,7 +224,7 @@ L'IA constitue une **aide à la rédaction et à l'organisation**. Elle ne rempl
 
 ---
 
-## 5. Travail pratique associé : Concevoir l'espace Notion de Clara Martin
+## 5. Travail pratique associé : Exercice 05.b — Espace Notion de Clara Martin
 
 Mettez en pratique l'ensemble des applications Notion vues dans ce chapitre en créant un espace personnalisé complet pour **Clara Martin (23 ans, Triathlon Distance Olympique)** à partir de ses données brutes réelles :
 
@@ -258,5 +258,14 @@ Mettez en pratique l'ensemble des applications Notion vues dans ce chapitre en c
 5. **Sous-page Nutrition & Récupération** : tapez `/page` pour créer la sous-page nutrition, insérez un `/tableau` pour le menu du Lundi au Dimanche, rédigez 2 à 3 recettes et tapez `/image` pour intégrer vos photos.
 6. **Partage** : cliquez sur **Partager → Publier → Publier sur le web** en haut à droite de la page principale pour obtenir le lien de rendu.
 :::
+
+<ClientOnly>
+  <ExerciseBox 
+    exerciseId="exercice-05b" 
+    exerciseTitle="Exercice 05.b — Notion : Espace de suivi athlète (Clara Martin)" 
+    googleDriveLink="" 
+    description="Déposez ici votre rapport (.docx ou .pdf) contenant le lien public de votre espace Notion Clara Martin, vos captures d'écran et vos réponses aux 3 questions d'analyse." 
+  />
+</ClientOnly>
 
 </div>

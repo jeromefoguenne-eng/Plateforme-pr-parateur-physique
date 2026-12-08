@@ -875,7 +875,7 @@ function exportAllResultsToExcel() {
   }
 
   // En-têtes CSV avec point-virgule (compatible avec toutes les versions d'Excel en français)
-  let csv = `"Nom";"Prénom";"Email";"Statut Retard";"Quiz (/10)";"Ex 01 - Capteurs (/20)";"Ex 02.a - Power Query (/15)";"Ex 02.b - Logiciels & Cas (/15)";"Ex 03 - Power Query Cyclisme (/20)";"Ex 04 - Outils de suivi (/20)";"Total Q1 (/100)";"Note Q1 (/20)";"Mention Q1";"Ex 05 - Recherche & Décision (/25)";"Ex 06 - IA & Agents (/25)";"Ex 07 - Mission Finale (/50)";"Total Q2 (/100)";"Note Q2 (/20)";"Mention Q2";"Commentaire Général Enseignant"\n`
+  let csv = `"Nom";"Prénom";"Email";"Statut Retard";"Quiz (/10)";"Ex 01 - Capteurs (/20)";"Ex 02.a - Power Query (/15)";"Ex 02.b - Logiciels & Cas (/15)";"Ex 03 - Power Query Cyclisme (/20)";"Ex 04 - Outils de suivi (/20)";"Total Q1 (/100)";"Note Q1 (/20)";"Mention Q1";"Ex 05 - Recherche & Décision (/20)";"Ex 05.b - Notion Athlète (/20)";"Ex 06 - IA & Agents (/20)";"Ex 07 - Mission Finale (/40)";"Total Q2 (/100)";"Note Q2 (/20)";"Mention Q2";"Commentaire Général Enseignant"\n`
 
   activeStudents.forEach(u => {
     const ev = userStore.getStudentEvaluation(u.email)
@@ -889,12 +889,13 @@ function exportAllResultsToExcel() {
     const ex3 = items.find(i => i.id === 'exercice-03')?.teacherScore ?? 0
     const ex4 = items.find(i => i.id === 'exercice-04')?.teacherScore ?? 0
     const ex5 = items.find(i => i.id === 'exercice-05')?.teacherScore ?? 0
+    const ex5b = items.find(i => i.id === 'exercice-05b')?.teacherScore ?? 0
     const ex6 = items.find(i => i.id === 'exercice-06')?.teacherScore ?? 0
     const ex7 = items.find(i => i.id === 'exercice-07')?.teacherScore ?? 0
 
     const cleanFb = (ev.feedback || '').replace(/"/g, '""').replace(/\r?\n/g, ' ')
 
-    csv += `"${u.lastName || ''}";"${u.firstName || ''}";"${u.email}";"${late}";"${q}";"${ex1}";"${ex2a}";"${ex2b}";"${ex3}";"${ex4}";"${ev.q1.totalScore}";"${ev.q1.totalOutOf20}";"${ev.q1.mention}";"${ex5}";"${ex6}";"${ex7}";"${ev.q2.totalScore}";"${ev.q2.totalOutOf20}";"${ev.q2.mention}";"${cleanFb}"\n`
+    csv += `"${u.lastName || ''}";"${u.firstName || ''}";"${u.email}";"${late}";"${q}";"${ex1}";"${ex2a}";"${ex2b}";"${ex3}";"${ex4}";"${ev.q1.totalScore}";"${ev.q1.totalOutOf20}";"${ev.q1.mention}";"${ex5}";"${ex5b}";"${ex6}";"${ex7}";"${ev.q2.totalScore}";"${ev.q2.totalOutOf20}";"${ev.q2.mention}";"${cleanFb}"\n`
   })
 
   // Encodage UTF-8 BOM pour ouverture directe parfaite dans Microsoft Excel
@@ -1233,7 +1234,7 @@ function handleForceRestoreCertifiedData() {
           <div>
             <h3 style="margin: 0; font-size: 1.3rem;">🏆 Grille d'Évaluation & Relevé Officiel (Cours Q1 &amp; Cours Q2)</h3>
             <p class="eval-toolbar-sub">
-              Q1 (Quiz + Ex 01 à 04 = 100 pts → /20) • Q2 (Ex 05 à 07 = 100 pts → /20) • <strong>Seule la note de l'enseignant est prise en compte</strong>
+              Q1 (Quiz + Ex 01 à 04 = 100 pts → /20) • Q2 (Ex 05, 05.b, 06, 07 = 100 pts → /20) • <strong>Seule la note de l'enseignant est prise en compte</strong>
             </p>
           </div>
           <button @click="handleRegradeAllWorks" type="button" style="padding: 8px 14px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;" title="Recorriger tous les devoirs déposés selon les nouveaux critères IA">
@@ -1375,7 +1376,7 @@ function handleForceRestoreCertifiedData() {
                 <template
                   v-for="course in [
                     { key: 'Q1', label: '📘 COURS DU QUADRIMESTRE 1 (Q1) — Quiz &amp; Exercices 01 à 04', items: activeGridQ1Items, totals: activeGridQ1Totals, mention: activeGridQ1Mention },
-                    { key: 'Q2', label: '📗 COURS DU QUADRIMESTRE 2 (Q2) — Exercices 05 à 07', items: activeGridQ2Items, totals: activeGridQ2Totals, mention: activeGridQ2Mention }
+                    { key: 'Q2', label: '📗 COURS DU QUADRIMESTRE 2 (Q2) — Exercices 05, 05.b, 06 et 07', items: activeGridQ2Items, totals: activeGridQ2Totals, mention: activeGridQ2Mention }
                   ]"
                   :key="course.key"
                 >

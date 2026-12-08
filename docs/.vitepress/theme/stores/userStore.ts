@@ -325,12 +325,29 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 05 — De la donnée à la décision (analyse & ajustement)',
     shortTitle: 'Ex 05 (Décision)',
     description: "Étude du cas réel de Thomas : analyse des charges et de la fatigue, formulation de questions scientifiques, constitution d'un corpus sur NotebookLM, validation critique des sources et décision d'ajustement argumentée.",
-    weightPct: 25,
-    points: 25,
+    weightPct: 20,
+    points: 20,
     semester: 'Q2',
     category: 'exercice',
     companionFiles: [
       { name: 'Données de suivi de Thomas (.xlsx)', fileBase: 'Exercice 05 - Donnees de suivi Thomas.xlsx', icon: '📈', downloadName: 'Exercice-05-Donnees-Suivi-Thomas.xlsx' }
+    ]
+  },
+  'exercice-05b': {
+    id: 'exercice-05b',
+    docId: '',
+    fileBase: 'Exercice-Notion.docx',
+    title: 'Exercice 05.b — Notion : Espace de suivi athlète (Clara Martin)',
+    shortTitle: 'Ex 05.b (Notion)',
+    description: "Conception d'un espace Notion complet pour Clara Martin (Triathlon) : dossier individuel, base RPE/Hooper automatisée par formules, formulaire mobile de récolte, bases relationnelles (exercices, planification, tests) et page nutrition hebdomadaire.",
+    weightPct: 20,
+    points: 20,
+    semester: 'Q2',
+    category: 'exercice',
+    companionFiles: [
+      { name: 'Données brutes de l\'athlète (.xlsx)', fileBase: 'Exercice-Notion-Donnees-Brutes.xlsx', icon: '📊', downloadName: 'Exercice-Notion-Donnees-Brutes.xlsx' },
+      { name: 'Consignes de l\'exercice (.docx)', fileBase: 'Exercice-Notion.docx', icon: '📄', downloadName: 'Exercice-Notion-Espace-Athlete.docx' },
+      { name: 'Tutoriel pas-à-pas (.docx)', fileBase: 'Exercice-Notion-Tutoriel.docx', icon: '📘', downloadName: 'Tutoriel-Pas-a-Pas-Exercice-Notion.docx' }
     ]
   },
   'exercice-06': {
@@ -340,8 +357,8 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 06 — Créer une application et un agent IA pour le préparateur',
     shortTitle: 'Ex 06 (Application IA)',
     description: "Création guidée d'un prototype d'application et d'un agent IA d'assistance au staff avec Antigravity : distinction stricte Données → Analyse → Recommandation, intégration de calculs et tests de cohérence.",
-    weightPct: 25,
-    points: 25,
+    weightPct: 20,
+    points: 20,
     semester: 'Q2',
     category: 'exercice'
   },
@@ -352,8 +369,8 @@ export const EXERCISE_DOCS_DATA: Record<string, ExerciseDocInfo> = {
     title: 'Exercice 07 — Mission finale : Modèle de lutte contre le surentraînement en football',
     shortTitle: 'Ex 07 (Anti-Surentraînement)',
     description: "Conception et implémentation d'un modèle décisionnel et algorithmique pour lutter contre le surentraînement dans une équipe de football (20 joueurs, 6 semaines) : croisement de télémétrie GPS, fréquence cardiaque, RPE de Foster, score Hooper et tests CMJ, cockpit décisionnel pour le staff et prototype mobile.",
-    weightPct: 50,
-    points: 50,
+    weightPct: 40,
+    points: 40,
     semester: 'Q2',
     category: 'final',
     companionFiles: [
@@ -370,9 +387,10 @@ export const OFFICIAL_EVALUATION_ITEMS: EvaluationItemDefinition[] = [
   { id: 'exercice-02', title: "Exercice 02.b : Quel outil pour quelle situation ? (10 cas)", shortTitle: "Ex 02.b (Logiciels)", maxPoints: 15, weightPct: 15, category: 'exercice', semester: 'Q1', googleDriveLink: "https://docs.google.com/document/d/1BjJKttNRbCntatiEF2yeM7G01dt0_aAq/preview" },
   { id: 'exercice-03', title: "Exercice 03 : Power Query - Poids-Puissance & Cyclisme", shortTitle: "Ex 03 (Power Query Cyclisme)", maxPoints: 20, weightPct: 20, category: 'exercice', semester: 'Q1' },
   { id: 'exercice-04', title: "Exercice 04 : Excel - Créer ses propres outils de suivi", shortTitle: "Ex 04 (Outils Excel)", maxPoints: 20, weightPct: 20, category: 'exercice', semester: 'Q1', googleDriveLink: "https://docs.google.com/document/d/142nATrt_U63k22rUvviCtAM-6lDGzwP7/preview" },
-  { id: 'exercice-05', title: "Exercice 05 : De la donnée à la décision (analyse & ajustement)", shortTitle: "Ex 05 (Décision)", maxPoints: 25, weightPct: 25, category: 'exercice', semester: 'Q2', googleDriveLink: "https://docs.google.com/document/d/1gZaNazzuep1Y965zZ9PJRTD13DGU1W5S/preview" },
-  { id: 'exercice-06', title: "Exercice 06 : Créer une application IA et un agent", shortTitle: "Ex 06 (Application IA)", maxPoints: 25, weightPct: 25, category: 'exercice', semester: 'Q2', googleDriveLink: "https://docs.google.com/document/d/1ln-MM2329wbYlZ9PnG9I173Yz7IGXqvn/preview" },
-  { id: 'exercice-07', title: "Exercice 07 : Modèle de lutte contre le surentraînement en football", shortTitle: "Ex 07 (Anti-Surentraînement)", maxPoints: 50, weightPct: 50, category: 'final', semester: 'Q2', googleDriveLink: "https://docs.google.com/document/d/16JPuDWgZtbV9iDg3gokRc8RzGM1iq5J-/preview" }
+  { id: 'exercice-05', title: "Exercice 05 : De la donnée à la décision (analyse & ajustement)", shortTitle: "Ex 05 (Décision)", maxPoints: 20, weightPct: 20, category: 'exercice', semester: 'Q2', googleDriveLink: "https://docs.google.com/document/d/1gZaNazzuep1Y965zZ9PJRTD13DGU1W5S/preview" },
+  { id: 'exercice-05b', title: "Exercice 05.b : Notion — Espace de suivi athlète (Clara Martin)", shortTitle: "Ex 05.b (Notion)", maxPoints: 20, weightPct: 20, category: 'exercice', semester: 'Q2' },
+  { id: 'exercice-06', title: "Exercice 06 : Créer une application IA et un agent", shortTitle: "Ex 06 (Application IA)", maxPoints: 20, weightPct: 20, category: 'exercice', semester: 'Q2', googleDriveLink: "https://docs.google.com/document/d/1ln-MM2329wbYlZ9PnG9I173Yz7IGXqvn/preview" },
+  { id: 'exercice-07', title: "Exercice 07 : Modèle de lutte contre le surentraînement en football", shortTitle: "Ex 07 (Anti-Surentraînement)", maxPoints: 40, weightPct: 40, category: 'final', semester: 'Q2', googleDriveLink: "https://docs.google.com/document/d/16JPuDWgZtbV9iDg3gokRc8RzGM1iq5J-/preview" }
 ]
 
 export interface EvaluationRecord {
@@ -1041,6 +1059,21 @@ export const EXERCISE_RUBRICS: Record<string, ExerciseRubricConfig> = {
     ],
     coreTopics: ['thomas', 'charge', 'rpe', 'sommeil', 'fatigue', 'sprint', 'saut', 'cmj', 'douleur', 'hypothese', 'question', 'pubmed', 'consensus', 'notebooklm', 'corpus', 'verification', 'decision', '4 jours', 'limites', 'reevaluation'],
     requiresLimits: true,
+    minExpectedWords: 100
+  },
+  'exercice-05b': {
+    title: "Exercice 05.b — Notion : Espace de suivi athlète (Clara Martin)",
+    expectedDeliverable: "Espace Notion complet pour Clara Martin (Triathlon) : dossier individuel, base RPE/Hooper automatisée par formules, formulaire mobile de récolte, bases relationnelles (exercices, planification, tests), page nutrition hebdomadaire et réponses aux 3 questions d'analyse.",
+    conceptClusters: [
+      { id: 'dossier_athlete', label: 'Dossier individuel & profil physiologique (Clara Martin)', keywords: ['clara', 'martin', 'triathlon', 'vma', 'ftp', 'dossier', 'rotulien'] },
+      { id: 'base_rpe_formules', label: 'Base RPE / Hooper avec formules Notion (Hooper, Charge UA, Feu)', keywords: ['hooper', 'charge', 'rpe', 'formule', 'prop(', 'feu', 'vigilance', 'sommeil'] },
+      { id: 'formulaire_mobile', label: 'Formulaire mobile (Quiz Quotidien) & page de récolte', keywords: ['formulaire', 'quiz', 'recolte', 'mobile', 'masquer', 'staff'] },
+      { id: 'bases_relationnelles', label: 'Bases relationnelles (Bibliothèque, Planification, Tests CMJ)', keywords: ['relation', 'bibliotheque', 'planification', 'tests', 'cmj', 'calendrier'] },
+      { id: 'nutrition_menu', label: 'Page Nutrition & récupération hebdomadaire', keywords: ['nutrition', 'menu', 'recette', 'hydratation', 'glucides'] },
+      { id: 'analyse_decision', label: 'Analyse de fatigue (CMJ 31,8 cm, genou 4/10) & décision staff', keywords: ['31,8', '31.8', 'genou', 'decharge', 'recuperation', 'fatigue'] }
+    ],
+    coreTopics: ['notion', 'clara', 'triathlon', 'hooper', 'rpe', 'formulaire', 'relation', 'cmj', 'genou', 'nutrition', 'decharge', 'formule'],
+    requiresLimits: false,
     minExpectedWords: 100
   },
   'exercice-06': {
@@ -2882,6 +2915,9 @@ export const userStore = {
     }
     if (combined.includes('04') || combined.includes('hooper') || combined.includes('rpe') || combined.includes('outils de suivi') || combined.includes('ex4') || combined.includes('ex04')) {
       return 'exercice-04'
+    }
+    if (combined.includes('05b') || combined.includes('5.b') || combined.includes('5b') || combined.includes('notion') || combined.includes('clara martin')) {
+      return 'exercice-05b'
     }
     if (combined.includes('05') || combined.includes('decision') || combined.includes('thomas') || combined.includes('ajustement') || combined.includes('ex5') || combined.includes('ex05')) {
       return 'exercice-05'
