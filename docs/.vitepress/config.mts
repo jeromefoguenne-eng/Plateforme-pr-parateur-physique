@@ -54,6 +54,7 @@ export default defineConfig({
             { text: "01. Récolte de données & Capteurs", link: "/modules/01-capteurs" },
             { text: "02. Importation & Logiciels dédiés", link: "/modules/02-importation-logiciels" },
             { text: "03. Créer ses propres outils de suivi", link: "/modules/04-propres-outils-collecte" },
+            { text: "03.b. Notion : Espace Tout-en-Un Athlète", link: "/modules/04b-notion-suivi-athlete" },
             { text: "04. Données & Recherche scientifique", link: "/modules/05-veille-recherche-scientifique" },
             { text: "05. Notion pour la préparation physique", link: "/modules/05b-notion-preparation-physique" },
             { text: "06. Agents & Applications IA dans le sport", link: "/modules/06-agents-ia-sport" },
